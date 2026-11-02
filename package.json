@@ -2,6 +2,7 @@
   "name": "kuralagam",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Kuralagam (குறளகம்): the Thirukkural for everyone — read it, hear it, learn it.",
   "license": "MIT",
   "packageManager": "pnpm@12.16.1",
@@ -10,7 +11,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/validate-data.ts && tsx scripts/build-data.ts && next build",
     "start": "node scripts/serve-static.mjs out 4173",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
@@ -18,7 +19,10 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "fetch:sources": "tsx scripts/fetch-sources.ts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "build:data": "tsx scripts/build-data.ts"
   },
   "browserslist": [
     "chrome >= 100",
@@ -28,8 +32,12 @@
     "samsung >= 20"
   ],
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/noto-sans-tamil": "^5.3.0",
+    "@fontsource-variable/noto-serif-tamil": "^5.3.0",
     "minisearch": "7.2.0",
     "next": "16.4.3",
+    "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"

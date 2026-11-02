@@ -1,10 +1,51 @@
 # Sources and provenance
 
-Every data source used by Kuralagam, with URL, pinned commit, retrieval date, license and how it is used. Filled in during Phase 1.
+Every data source used by Kuralagam, with URL, pin, retrieval date, license and use. Raw downloads live in `data/raw/` (git-ignored, untrusted, parsed as data only) and are re-fetched with `pnpm fetch:sources`.
 
-| Id  | What | URL | Pinned | Retrieved | License | Used for |
-| --- | ---- | --- | ------ | --------- | ------- | -------- |
+## Tamil base text (public domain)
 
-## Cross-check differences
+| Id             | What                                                                                                         | URL                                                          | Pinned                                                                            | Retrieved  | License                                                                                                                                                                     | Used for                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| tk120404       | thirukkural.json (Line1/Line2, transliteration), detail.json (structure)                                     | https://github.com/tk120404/thirukkural                      | commit `cf3ff6c5a73c23b4092913156830457caab65fd4`                                 | 2026-11-02 | Apache-2.0 (repo label). Its commentary/translation fields (mv, sp, mk, explanation, Translation, couplet) have no stated source or license and are **not shipped or read** | Primary text witness, structure, transliteration |
+| projectmadurai | Project Madurai etext #1, Unicode HTML                                                                       | https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html | sha256 `1d1704d1f2e6dd649d40f29253bb6cb1ac8a0e316841601e3b3223feac548f18`         | 2026-11-02 | "You are welcome to freely distribute this file, provided this header page is kept intact"                                                                                  | Cross-check witness only (not redistributed)     |
+| wikisource     | Tamil Wikisource "திருக்குறள், மூலம்" (proofread transcription of a 1997 printed edition), 133 chapter pages | https://ta.wikisource.org/wiki/திருக்குறள்,_மூலம்            | page revision ids 1531581–1892622 (per page in data/raw/wikisource/manifest.json) | 2026-11-02 | CC BY-SA 4.0 (transcription); text public domain                                                                                                                            | Cross-check witness and tie-breaker              |
+
+Rejected: `vijayanandrp/Thirukkural-Tamil-Dataset` (commit f04ebce5) — its JSON duplicates tk120404 field for field, so it is not an independent witness.
+
+### How the canonical text was built
+
+See docs/DECISIONS.md ("Cross-check method"). Summary: invalid readings (unassigned code points from old font conversion) are disqualified; a two-level majority vote on letters, then spacing; Wikisource breaks ties; two reviewed overrides. Output: `data/canonical/kurals.ta.json`, checksummed in `data/CHECKSUMS.txt`.
+
+### Cross-check differences
+
+80 of 2,660 lines were not identical in all three sources (full list with every reading: `data/crosscheck.json`). By decision basis: exact 66, letters 5, tie-breaker 6, reviewed 2, single 1 ("exact" = two sources identical; "letters" = two agree on every letter, spacing differs).
+
+Lines decided without a two-source majority:
+
+| Line   | Basis       | Shipped                                       | tk120404                                      | Project Madurai                              | Wikisource                               | Note                                                                                                                                     |
+| ------ | ----------- | --------------------------------------------- | --------------------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 50.1   | tie-breaker | வையத்துள் வாழ்வாங்கு வாழ்பவன் வானுறையும்      | வையத்துள் வாழ்வாங்கு வாழ்பவன் வான்உறையும்     | வையத்துள் வாழ்வாங்கு வாழ்பவன் வான்உநற்யும்   | வையத்துள் வாழ்வாங்கு வாழ்பவன் வானுறையும் |                                                                                                                                          |
+| 154.1  | tie-breaker | நிறையுடைமை நீங்காமை வேண்டின் பொறையுடைமை       | நிறையுடைமை நீங்காமை வேண்டின் பொற்யுடைமை       | நிறையுடைமை நீங்காமை வேண்டின் பொநற்யுடைமை     | நிறையுடைமை நீங்காமை வேண்டின் பொறையுடைமை  |                                                                                                                                          |
+| 254.1  | reviewed    | அருளல்ல தியாதெனிற் கொல்லாமை கோறல்             | அருளல்ல தியாதெனிற் கொல்லாமை கோறல்             | ருளல்லது யாதெனின் கொல்லாமை கோறல்             | அருளல்லது யாதெனில் கொல்லாமை கோறல்        | Wikisource has யாதெனில் (ல்/ன் slip); Project Madurai lost the initial அ in font conversion; tk120404 is the intact traditional reading. |
+| 360.1  | tie-breaker | காமம் வெகுளி மயக்கம் இவைமூன்றன்               | காமம் வெகுளி மயக்கம் இவ்மூன்றன்               | காமம் வெகுளி மயக்கம் இநவ்முன்றன்             | காமம் வெகுளி மயக்கம் இவைமூன்றன்          |                                                                                                                                          |
+| 599.2  | single      | வெரூஉம் புலிதாக் குறின்                       | ஦வ்ருஉம் புலிதாக் குறின்                      | ஦வ்ருஉம் புலிதாக் குறின்                     | வெரூஉம் புலிதாக் குறின்                  |                                                                                                                                          |
+| 650.1  | tie-breaker | இணர்ஊழ்த்தும் நாறா மலரனையர் கற்றது            | இணருழ்த்தும் நாறா மலரனையர் கற்றது             | இண்ருழ்த்தும் நாறா மலரனையர் கற்றது           | இணர்ஊழ்த்தும் நாறா மலரனையர் கற்றது       |                                                                                                                                          |
+| 812.1  | tie-breaker | உறின்நட்டு அறின்ஒருஉம் ஒப்பிலார் கேண்மை       | உறின்நட்டு அறினொருஉம் ஒப்பிலார் கேண்மை        | உறின்நட்டு அறின்ஙருஉம் ஒப்பிலார் கேண்மை      | உறின்நட்டு அறின்ஒருஉம் ஒப்பிலார் கேண்மை  |                                                                                                                                          |
+| 895.1  | reviewed    | யாண்டுச்சென்று யாண்டும் உளராகார் வெந்துப்பின் | யாண்டுச்சென்று யாண்டும் உளராகார் வெந்துப்பின் | யாண்டுச்சென் றியாண்டு முளராகார் வெந்துப்பின் | யாண்டுச்சென்று யாண்டும் உளராகார்         | Wikisource's line 1 omits வெந்துப்பின்; tk120404 and Project Madurai both carry it (Project Madurai with split spacing).                 |
+| 1202.1 | tie-breaker | எனைத்தொன்று இனிதேகாண் காமம்தாம் வீழ்வார்      | எனைத்தொனறு இனிதேகாண் காமம்தாம் வீழ்வார்       | எனைத்தொனறு ஏனிதேகாண் காமம்தாம் வீழ்வார்      | எனைத்தொன்று இனிதேகாண் காமம்தாம் வீழ்வார் |                                                                                                                                          |
+
+## Meanings
+
+| Id                                | Language                          | Kind          | Method                                                                                                   | Quality  | License   |
+| --------------------------------- | --------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------- | -------- | --------- |
+| kuralagam-plain-en                | English                           | plain-meaning | ai (Claude), grounded in the Tamil text; classical (Parimelazhagar) interpretation for disputed couplets | standard | CC BY 4.0 |
+| kuralagam-plain-ta                | Tamil                             | plain-meaning | ai (Claude), as above                                                                                    | standard | CC BY 4.0 |
+| kuralagam-mt-hi / -te / -ml / -kn | Hindi, Telugu, Malayalam, Kannada | translation   | ai (Claude) from the Tamil kural + English and Tamil plain meanings                                      | standard | CC BY 4.0 |
+
+Not shipped (licence not verified or known restrictive): Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi commentaries; CICT translations; all commentary/translation fields in tk120404. Public-domain translations (Pope 1886, Drew & Lazarus, V. V. S. Aiyar 1916) are **not yet shipped**: no source has been matched against the real printed text yet (CLAUDE.md §6.3).
+
+### Interpretive choices in disputed couplets (plain meanings)
+
+Where readings differ, the plain meaning follows Parimelazhagar. Notable choices: 3, 8 (பிறவாழி as "other oceans" of wealth/pleasure), 20 (ஒழுக்கு = flow of water), 37, 41, 49, 63, 76 (மறம் = wrongdoing), 114, 168, 223, 234, 235 (நத்தம் = gain), 246, 297, 338 (குடம்பை = egg), 350, 364, 372, 378, 425, 456, 506, 508, 519, 530, 543, 548, 550, 570, 579, 602, 606, 610, 639, 680, 703, 716, 725, 766, 773, 808, 813, 829, 846, 849, 870, 876, 883, 928, 940, 989, 1043, 1050, 1060, 1070, 1115, 1137, 1141–1145 (speaker: the man), 1220, 1229, 1270, 1279 (speaker: the friend), 1287. In the Love book the speaker is named only where the couplet makes it clear.
 
 ## Spot-check log (plain meanings and translations)

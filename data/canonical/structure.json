@@ -1,0 +1,1479 @@
+{
+ "paals": [
+  {
+   "n": 1,
+   "ta": "அறத்துப்பால்",
+   "en": "Virtue",
+   "tr": "Araththuppaal",
+   "firstChapter": 1,
+   "lastChapter": 38
+  },
+  {
+   "n": 2,
+   "ta": "பொருட்பால்",
+   "en": "Wealth",
+   "tr": "Porutpaal",
+   "firstChapter": 39,
+   "lastChapter": 108
+  },
+  {
+   "n": 3,
+   "ta": "காமத்துப்பால்",
+   "en": "Love",
+   "tr": "Kaamaththuppaal",
+   "firstChapter": 109,
+   "lastChapter": 133
+  }
+ ],
+ "iyals": [
+  {
+   "n": 1,
+   "ta": "பாயிரவியல்",
+   "en": "Prologue",
+   "tr": "Paayiraviyal",
+   "paal": 1,
+   "firstChapter": 1,
+   "lastChapter": 4
+  },
+  {
+   "n": 2,
+   "ta": "இல்லறவியல்",
+   "en": "Domestic Virtue",
+   "tr": "Illaraviyal",
+   "paal": 1,
+   "firstChapter": 5,
+   "lastChapter": 24
+  },
+  {
+   "n": 3,
+   "ta": "துறவறவியல்",
+   "en": "Ascetic Virtue",
+   "tr": "Thuravaraviyal",
+   "paal": 1,
+   "firstChapter": 25,
+   "lastChapter": 37
+  },
+  {
+   "n": 4,
+   "ta": "ஊழியல்",
+   "en": "Fate",
+   "tr": "Oozhiyal",
+   "paal": 1,
+   "firstChapter": 38,
+   "lastChapter": 38
+  },
+  {
+   "n": 5,
+   "ta": "அரசியல்",
+   "en": "Royalty",
+   "tr": "Arasiyal",
+   "paal": 2,
+   "firstChapter": 39,
+   "lastChapter": 63
+  },
+  {
+   "n": 6,
+   "ta": "அமைச்சியல்",
+   "en": "Minister of State",
+   "tr": "Amaichiyal",
+   "paal": 2,
+   "firstChapter": 64,
+   "lastChapter": 73
+  },
+  {
+   "n": 7,
+   "ta": "அரணியல்",
+   "en": "The Essentials of a State",
+   "tr": "Araniyal",
+   "paal": 2,
+   "firstChapter": 74,
+   "lastChapter": 75
+  },
+  {
+   "n": 8,
+   "ta": "கூழியல்",
+   "en": "Way of Making Wealth",
+   "tr": "Koozhiyal",
+   "paal": 2,
+   "firstChapter": 76,
+   "lastChapter": 76
+  },
+  {
+   "n": 9,
+   "ta": "படையியல்",
+   "en": "The Excellence of an Army",
+   "tr": "Padaiyil",
+   "paal": 2,
+   "firstChapter": 77,
+   "lastChapter": 78
+  },
+  {
+   "n": 10,
+   "ta": "நட்பியல்",
+   "en": "Friendship",
+   "tr": "Natpiyal",
+   "paal": 2,
+   "firstChapter": 79,
+   "lastChapter": 95
+  },
+  {
+   "n": 11,
+   "ta": "குடியியல்",
+   "en": "Miscellaneous",
+   "tr": "Kudiyiyal",
+   "paal": 2,
+   "firstChapter": 96,
+   "lastChapter": 108
+  },
+  {
+   "n": 12,
+   "ta": "களவியல்",
+   "en": "The Pre-marital love",
+   "tr": "Kalaviyal",
+   "paal": 3,
+   "firstChapter": 109,
+   "lastChapter": 116
+  },
+  {
+   "n": 13,
+   "ta": "கற்பியல்",
+   "en": "The Post-marital love",
+   "tr": "Karpiyal",
+   "paal": 3,
+   "firstChapter": 117,
+   "lastChapter": 133
+  }
+ ],
+ "chapters": [
+  {
+   "n": 1,
+   "ta": "கடவுள் வாழ்த்து",
+   "en": "The Praise of God",
+   "tr": "Katavul Vaazhththu",
+   "paal": 1,
+   "iyal": 1,
+   "first": 1,
+   "last": 10
+  },
+  {
+   "n": 2,
+   "ta": "வான்சிறப்பு",
+   "en": "The Blessing of Rain",
+   "tr": "Vaansirappu",
+   "paal": 1,
+   "iyal": 1,
+   "first": 11,
+   "last": 20
+  },
+  {
+   "n": 3,
+   "ta": "நீத்தார் பெருமை",
+   "en": "The Greatness of Ascetics",
+   "tr": "Neeththaar Perumai",
+   "paal": 1,
+   "iyal": 1,
+   "first": 21,
+   "last": 30
+  },
+  {
+   "n": 4,
+   "ta": "அறன் வலியுறுத்தல்",
+   "en": "Assertion of the Strength of Virtue",
+   "tr": "Aran Valiyuruththal",
+   "paal": 1,
+   "iyal": 1,
+   "first": 31,
+   "last": 40
+  },
+  {
+   "n": 5,
+   "ta": "இல்வாழ்க்கை",
+   "en": "Domestic Life",
+   "tr": "Ilvaazhkkai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 41,
+   "last": 50
+  },
+  {
+   "n": 6,
+   "ta": "வாழ்க்கைத் துணைநலம்",
+   "en": "The Worth of a Wife",
+   "tr": "Vaazhkkaith Thunainalam",
+   "paal": 1,
+   "iyal": 2,
+   "first": 51,
+   "last": 60
+  },
+  {
+   "n": 7,
+   "ta": "மக்கட்பேறு",
+   "en": "The Wealth of Children",
+   "tr": "Pudhalvaraip Perudhal",
+   "paal": 1,
+   "iyal": 2,
+   "first": 61,
+   "last": 70
+  },
+  {
+   "n": 8,
+   "ta": "அன்புடைமை",
+   "en": "The Possession of Love",
+   "tr": "Anputaimai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 71,
+   "last": 80
+  },
+  {
+   "n": 9,
+   "ta": "விருந்தோம்பல்",
+   "en": "Hospitality",
+   "tr": "Virundhompal",
+   "paal": 1,
+   "iyal": 2,
+   "first": 81,
+   "last": 90
+  },
+  {
+   "n": 10,
+   "ta": "இனியவை கூறல்",
+   "en": "The Utterance of Pleasant Words",
+   "tr": "Iniyavaikooral",
+   "paal": 1,
+   "iyal": 2,
+   "first": 91,
+   "last": 100
+  },
+  {
+   "n": 11,
+   "ta": "செய்ந்நன்றியறிதல்",
+   "en": "Gratitude",
+   "tr": "Seynnandri Aridhal",
+   "paal": 1,
+   "iyal": 2,
+   "first": 101,
+   "last": 110
+  },
+  {
+   "n": 12,
+   "ta": "நடுவு நிலைமை",
+   "en": "Impartiality",
+   "tr": "Natuvu Nilaimai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 111,
+   "last": 120
+  },
+  {
+   "n": 13,
+   "ta": "அடக்கம் உடைமை",
+   "en": "The Possession of Self-restraint",
+   "tr": "Atakkamutaimai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 121,
+   "last": 130
+  },
+  {
+   "n": 14,
+   "ta": "ஒழுக்கம் உடைமை",
+   "en": "The Possession of Decorum",
+   "tr": "Ozhukkamutaimai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 131,
+   "last": 140
+  },
+  {
+   "n": 15,
+   "ta": "பிறனில் விழையாமை",
+   "en": "Not coveting another\"s Wife",
+   "tr": "Piranil Vizhaiyaamai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 141,
+   "last": 150
+  },
+  {
+   "n": 16,
+   "ta": "பொறையுடைமை",
+   "en": "The Possession of Patience, Forbearance",
+   "tr": "Poraiyutaimai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 151,
+   "last": 160
+  },
+  {
+   "n": 17,
+   "ta": "அழுக்காறாமை",
+   "en": "Not Envying",
+   "tr": "Azhukkaaraamai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 161,
+   "last": 170
+  },
+  {
+   "n": 18,
+   "ta": "வெஃகாமை",
+   "en": "Not Coveting",
+   "tr": "Veqkaamai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 171,
+   "last": 180
+  },
+  {
+   "n": 19,
+   "ta": "புறங்கூறாமை",
+   "en": "Not Backbiting",
+   "tr": "Purangooraamai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 181,
+   "last": 190
+  },
+  {
+   "n": 20,
+   "ta": "பயனில சொல்லாமை",
+   "en": "Against Vain Speaking",
+   "tr": "Payanila Sollaamai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 191,
+   "last": 200
+  },
+  {
+   "n": 21,
+   "ta": "தீவினையச்சம்",
+   "en": "Dread of Evil Deeds",
+   "tr": "Theevinaiyachcham",
+   "paal": 1,
+   "iyal": 2,
+   "first": 201,
+   "last": 210
+  },
+  {
+   "n": 22,
+   "ta": "ஒப்புரவறிதல்",
+   "en": "Duty to Society",
+   "tr": "Oppuravaridhal",
+   "paal": 1,
+   "iyal": 2,
+   "first": 211,
+   "last": 220
+  },
+  {
+   "n": 23,
+   "ta": "ஈகை",
+   "en": "Giving",
+   "tr": "Eekai",
+   "paal": 1,
+   "iyal": 2,
+   "first": 221,
+   "last": 230
+  },
+  {
+   "n": 24,
+   "ta": "புகழ்",
+   "en": "Renown",
+   "tr": "Pukazh",
+   "paal": 1,
+   "iyal": 2,
+   "first": 231,
+   "last": 240
+  },
+  {
+   "n": 25,
+   "ta": "அருளுடைமை",
+   "en": "Compassion",
+   "tr": "Arulutaimai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 241,
+   "last": 250
+  },
+  {
+   "n": 26,
+   "ta": "புலால் மறுத்தல்",
+   "en": "Abstinence from Flesh",
+   "tr": "Pulaanmaruththal",
+   "paal": 1,
+   "iyal": 3,
+   "first": 251,
+   "last": 260
+  },
+  {
+   "n": 27,
+   "ta": "தவம்",
+   "en": "Penance",
+   "tr": "Thavam",
+   "paal": 1,
+   "iyal": 3,
+   "first": 261,
+   "last": 270
+  },
+  {
+   "n": 28,
+   "ta": "கூடா ஒழுக்கம்",
+   "en": "Imposture",
+   "tr": "Kootaavozhukkam",
+   "paal": 1,
+   "iyal": 3,
+   "first": 271,
+   "last": 280
+  },
+  {
+   "n": 29,
+   "ta": "கள்ளாமை",
+   "en": "The Absence of Fraud",
+   "tr": "Kallaamai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 281,
+   "last": 290
+  },
+  {
+   "n": 30,
+   "ta": "வாய்மை",
+   "en": "Veracity",
+   "tr": "Vaaimai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 291,
+   "last": 300
+  },
+  {
+   "n": 31,
+   "ta": "வெகுளாமை",
+   "en": "Restraining Anger",
+   "tr": "Vekulaamai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 301,
+   "last": 310
+  },
+  {
+   "n": 32,
+   "ta": "இன்னா செய்யாமை",
+   "en": "Not doing Evil",
+   "tr": "Innaaseyyaamai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 311,
+   "last": 320
+  },
+  {
+   "n": 33,
+   "ta": "கொல்லாமை",
+   "en": "Not killing",
+   "tr": "Kollaamai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 321,
+   "last": 330
+  },
+  {
+   "n": 34,
+   "ta": "நிலையாமை",
+   "en": "Instability",
+   "tr": "Nilaiyaamai",
+   "paal": 1,
+   "iyal": 3,
+   "first": 331,
+   "last": 340
+  },
+  {
+   "n": 35,
+   "ta": "துறவு",
+   "en": "Renunciation",
+   "tr": "Thuravu",
+   "paal": 1,
+   "iyal": 3,
+   "first": 341,
+   "last": 350
+  },
+  {
+   "n": 36,
+   "ta": "மெய்யுணர்தல்",
+   "en": "Truth-Conciousness",
+   "tr": "Meyyunardhal",
+   "paal": 1,
+   "iyal": 3,
+   "first": 351,
+   "last": 360
+  },
+  {
+   "n": 37,
+   "ta": "அவா அறுத்தல்",
+   "en": "Curbing of Desire",
+   "tr": "Avaavaruththal",
+   "paal": 1,
+   "iyal": 3,
+   "first": 361,
+   "last": 370
+  },
+  {
+   "n": 38,
+   "ta": "ஊழ்",
+   "en": "Fate",
+   "tr": "Oozh",
+   "paal": 1,
+   "iyal": 4,
+   "first": 371,
+   "last": 380
+  },
+  {
+   "n": 39,
+   "ta": "இறைமாட்சி",
+   "en": "The Greatness of a King",
+   "tr": "Iraimaatchi",
+   "paal": 2,
+   "iyal": 5,
+   "first": 381,
+   "last": 390
+  },
+  {
+   "n": 40,
+   "ta": "கல்வி",
+   "en": "Learning",
+   "tr": "Kalvi",
+   "paal": 2,
+   "iyal": 5,
+   "first": 391,
+   "last": 400
+  },
+  {
+   "n": 41,
+   "ta": "கல்லாமை",
+   "en": "Ignorance",
+   "tr": "Kallaamai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 401,
+   "last": 410
+  },
+  {
+   "n": 42,
+   "ta": "கேள்வி",
+   "en": "Hearing",
+   "tr": "Kelvi",
+   "paal": 2,
+   "iyal": 5,
+   "first": 411,
+   "last": 420
+  },
+  {
+   "n": 43,
+   "ta": "அறிவுடைமை",
+   "en": "The Possession of Knowledge",
+   "tr": "Arivutaimai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 421,
+   "last": 430
+  },
+  {
+   "n": 44,
+   "ta": "குற்றங்கடிதல்",
+   "en": "The Correction of Faults",
+   "tr": "Kutrangatidhal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 431,
+   "last": 440
+  },
+  {
+   "n": 45,
+   "ta": "பெரியாரைத் துணைக்கோடல்",
+   "en": "Seeking the Aid of Great Men",
+   "tr": "Periyaaraith Thunaikkotal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 441,
+   "last": 450
+  },
+  {
+   "n": 46,
+   "ta": "சிற்றினம் சேராமை",
+   "en": "Avoiding mean Associations",
+   "tr": "Sitrinanjeraamai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 451,
+   "last": 460
+  },
+  {
+   "n": 47,
+   "ta": "தெரிந்து செயல்வகை",
+   "en": "Acting after due Consideration",
+   "tr": "Therindhuseyalvakai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 461,
+   "last": 470
+  },
+  {
+   "n": 48,
+   "ta": "வலியறிதல்",
+   "en": "The Knowledge of Power",
+   "tr": "Valiyaridhal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 471,
+   "last": 480
+  },
+  {
+   "n": 49,
+   "ta": "காலமறிதல்",
+   "en": "Knowing the fitting Time",
+   "tr": "Kaalamaridhal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 481,
+   "last": 490
+  },
+  {
+   "n": 50,
+   "ta": "இடனறிதல்",
+   "en": "Knowing the Place",
+   "tr": "Itanaridhal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 491,
+   "last": 500
+  },
+  {
+   "n": 51,
+   "ta": "தெரிந்து தெளிதல்",
+   "en": "Selection and Confidence",
+   "tr": "Therindhudhelidhal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 501,
+   "last": 510
+  },
+  {
+   "n": 52,
+   "ta": "தெரிந்து வினையாடல்",
+   "en": "Selection and Employment",
+   "tr": "Therindhuvinaiyaatal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 511,
+   "last": 520
+  },
+  {
+   "n": 53,
+   "ta": "சுற்றந் தழால்",
+   "en": "Cherishing Kinsmen",
+   "tr": "Sutrandhazhaal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 521,
+   "last": 530
+  },
+  {
+   "n": 54,
+   "ta": "பொச்சாவாமை",
+   "en": "Unforgetfulness",
+   "tr": "Pochchaavaamai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 531,
+   "last": 540
+  },
+  {
+   "n": 55,
+   "ta": "செங்கோன்மை",
+   "en": "The Right Sceptre",
+   "tr": "Sengonmai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 541,
+   "last": 550
+  },
+  {
+   "n": 56,
+   "ta": "கொடுங்கோன்மை",
+   "en": "The Cruel Sceptre",
+   "tr": "Kotungonmai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 551,
+   "last": 560
+  },
+  {
+   "n": 57,
+   "ta": "வெருவந்த செய்யாமை",
+   "en": "Absence of Terrorism",
+   "tr": "Veruvandhaseyyaamai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 561,
+   "last": 570
+  },
+  {
+   "n": 58,
+   "ta": "கண்ணோட்டம்",
+   "en": "Benignity",
+   "tr": "Kannottam",
+   "paal": 2,
+   "iyal": 5,
+   "first": 571,
+   "last": 580
+  },
+  {
+   "n": 59,
+   "ta": "ஒற்றாடல்",
+   "en": "Detectives",
+   "tr": "Otraatal",
+   "paal": 2,
+   "iyal": 5,
+   "first": 581,
+   "last": 590
+  },
+  {
+   "n": 60,
+   "ta": "ஊக்கம் உடைமை",
+   "en": "Energy",
+   "tr": "Ookkamutaimai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 591,
+   "last": 600
+  },
+  {
+   "n": 61,
+   "ta": "மடி இன்மை",
+   "en": "Unsluggishness",
+   "tr": "Matiyinmai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 601,
+   "last": 610
+  },
+  {
+   "n": 62,
+   "ta": "ஆள்வினை உடைமை",
+   "en": "Manly Effort",
+   "tr": "Aalvinaiyutaimai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 611,
+   "last": 620
+  },
+  {
+   "n": 63,
+   "ta": "இடுக்கண் அழியாமை",
+   "en": "Hopefulness in Trouble",
+   "tr": "Itukkan Azhiyaamai",
+   "paal": 2,
+   "iyal": 5,
+   "first": 621,
+   "last": 630
+  },
+  {
+   "n": 64,
+   "ta": "அமைச்சு",
+   "en": "The Office of Minister of state",
+   "tr": "Amaichchu",
+   "paal": 2,
+   "iyal": 6,
+   "first": 631,
+   "last": 640
+  },
+  {
+   "n": 65,
+   "ta": "சொல்வன்மை",
+   "en": "Power of Speech",
+   "tr": "Solvanmai",
+   "paal": 2,
+   "iyal": 6,
+   "first": 641,
+   "last": 650
+  },
+  {
+   "n": 66,
+   "ta": "வினைத் தூய்மை",
+   "en": "Purity in Action",
+   "tr": "Vinaiththooimai",
+   "paal": 2,
+   "iyal": 6,
+   "first": 651,
+   "last": 660
+  },
+  {
+   "n": 67,
+   "ta": "வினைத்திட்பம்",
+   "en": "Power in Action",
+   "tr": "Vinaiththitpam",
+   "paal": 2,
+   "iyal": 6,
+   "first": 661,
+   "last": 670
+  },
+  {
+   "n": 68,
+   "ta": "வினை செயல்வகை",
+   "en": "Modes of Action",
+   "tr": "Vinaiseyalvakai",
+   "paal": 2,
+   "iyal": 6,
+   "first": 671,
+   "last": 680
+  },
+  {
+   "n": 69,
+   "ta": "தூது",
+   "en": "The Envoy",
+   "tr": "Thoodhu",
+   "paal": 2,
+   "iyal": 6,
+   "first": 681,
+   "last": 690
+  },
+  {
+   "n": 70,
+   "ta": "மன்னரைச் சேர்ந்து ஒழுகல்",
+   "en": "Conduct in the Presence of the King",
+   "tr": "Mannaraich Cherndhozhudhal",
+   "paal": 2,
+   "iyal": 6,
+   "first": 691,
+   "last": 700
+  },
+  {
+   "n": 71,
+   "ta": "குறிப்பறிதல்",
+   "en": "The Knowledge of Indications",
+   "tr": "Kuripparidhal",
+   "paal": 2,
+   "iyal": 6,
+   "first": 701,
+   "last": 710
+  },
+  {
+   "n": 72,
+   "ta": "அவை அறிதல்",
+   "en": "The Knowledge of the Council Chamber",
+   "tr": "Avaiyaridhal",
+   "paal": 2,
+   "iyal": 6,
+   "first": 711,
+   "last": 720
+  },
+  {
+   "n": 73,
+   "ta": "அவை அஞ்சாமை",
+   "en": "Not to dread the Council",
+   "tr": "Avaiyanjaamai",
+   "paal": 2,
+   "iyal": 6,
+   "first": 721,
+   "last": 730
+  },
+  {
+   "n": 74,
+   "ta": "நாடு",
+   "en": "The Land",
+   "tr": "Naatu",
+   "paal": 2,
+   "iyal": 7,
+   "first": 731,
+   "last": 740
+  },
+  {
+   "n": 75,
+   "ta": "அரண்",
+   "en": "The Fortification",
+   "tr": "Aran",
+   "paal": 2,
+   "iyal": 7,
+   "first": 741,
+   "last": 750
+  },
+  {
+   "n": 76,
+   "ta": "பொருள் செயல்வகை",
+   "en": "Way of Accumulating Wealth",
+   "tr": "Porulseyalvakai",
+   "paal": 2,
+   "iyal": 8,
+   "first": 751,
+   "last": 760
+  },
+  {
+   "n": 77,
+   "ta": "படை மாட்சி",
+   "en": "The Excellence of an Army",
+   "tr": "Pataimaatchi",
+   "paal": 2,
+   "iyal": 9,
+   "first": 761,
+   "last": 770
+  },
+  {
+   "n": 78,
+   "ta": "படைச் செருக்கு",
+   "en": "Military Spirit",
+   "tr": "Pataichcherukku",
+   "paal": 2,
+   "iyal": 9,
+   "first": 771,
+   "last": 780
+  },
+  {
+   "n": 79,
+   "ta": "நட்பு",
+   "en": "Friendship",
+   "tr": "Natpu",
+   "paal": 2,
+   "iyal": 10,
+   "first": 781,
+   "last": 790
+  },
+  {
+   "n": 80,
+   "ta": "நட்பாராய்தல்",
+   "en": "Investigation in forming Friendships",
+   "tr": "Natpaaraaidhal",
+   "paal": 2,
+   "iyal": 10,
+   "first": 791,
+   "last": 800
+  },
+  {
+   "n": 81,
+   "ta": "பழைமை",
+   "en": "Familiarity",
+   "tr": "Pazhaimai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 801,
+   "last": 810
+  },
+  {
+   "n": 82,
+   "ta": "தீ நட்பு",
+   "en": "Evil Friendship",
+   "tr": "Thee Natpu",
+   "paal": 2,
+   "iyal": 10,
+   "first": 811,
+   "last": 820
+  },
+  {
+   "n": 83,
+   "ta": "கூடா நட்பு",
+   "en": "Unreal Friendship",
+   "tr": "Kootaanatpu",
+   "paal": 2,
+   "iyal": 10,
+   "first": 821,
+   "last": 830
+  },
+  {
+   "n": 84,
+   "ta": "பேதைமை",
+   "en": "Folly",
+   "tr": "Pedhaimai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 831,
+   "last": 840
+  },
+  {
+   "n": 85,
+   "ta": "புல்லறிவாண்மை",
+   "en": "Ignorance",
+   "tr": "Pullarivaanmai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 841,
+   "last": 850
+  },
+  {
+   "n": 86,
+   "ta": "இகல்",
+   "en": "Hostility",
+   "tr": "Ikal",
+   "paal": 2,
+   "iyal": 10,
+   "first": 851,
+   "last": 860
+  },
+  {
+   "n": 87,
+   "ta": "பகை மாட்சி",
+   "en": "The Might of Hatred",
+   "tr": "Pakaimaatchi",
+   "paal": 2,
+   "iyal": 10,
+   "first": 861,
+   "last": 870
+  },
+  {
+   "n": 88,
+   "ta": "பகைத்திறம் தெரிதல்",
+   "en": "Knowing the Quality of Hate",
+   "tr": "Pakaiththirandheridhal",
+   "paal": 2,
+   "iyal": 10,
+   "first": 871,
+   "last": 880
+  },
+  {
+   "n": 89,
+   "ta": "உட்பகை",
+   "en": "Enmity within",
+   "tr": "Utpakai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 881,
+   "last": 890
+  },
+  {
+   "n": 90,
+   "ta": "பெரியாரைப் பிழையாமை",
+   "en": "Not Offending the Great",
+   "tr": "Periyaaraip Pizhaiyaamai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 891,
+   "last": 900
+  },
+  {
+   "n": 91,
+   "ta": "பெண்வழிச் சேறல்",
+   "en": "Being led by Women",
+   "tr": "Penvazhichcheral",
+   "paal": 2,
+   "iyal": 10,
+   "first": 901,
+   "last": 910
+  },
+  {
+   "n": 92,
+   "ta": "வரைவின் மகளிர்",
+   "en": "Wanton Women",
+   "tr": "Varaivinmakalir",
+   "paal": 2,
+   "iyal": 10,
+   "first": 911,
+   "last": 920
+  },
+  {
+   "n": 93,
+   "ta": "கள்ளுண்ணாமை",
+   "en": "Not Drinking Palm-Wine",
+   "tr": "Kallunnaamai",
+   "paal": 2,
+   "iyal": 10,
+   "first": 921,
+   "last": 930
+  },
+  {
+   "n": 94,
+   "ta": "சூது",
+   "en": "Gambling",
+   "tr": "Soodhu",
+   "paal": 2,
+   "iyal": 10,
+   "first": 931,
+   "last": 940
+  },
+  {
+   "n": 95,
+   "ta": "மருந்து",
+   "en": "Medicine",
+   "tr": "Marundhu",
+   "paal": 2,
+   "iyal": 10,
+   "first": 941,
+   "last": 950
+  },
+  {
+   "n": 96,
+   "ta": "குடிமை",
+   "en": "Nobility",
+   "tr": "Kutimai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 951,
+   "last": 960
+  },
+  {
+   "n": 97,
+   "ta": "மானம்",
+   "en": "Honour",
+   "tr": "Maanam",
+   "paal": 2,
+   "iyal": 11,
+   "first": 961,
+   "last": 970
+  },
+  {
+   "n": 98,
+   "ta": "பெருமை",
+   "en": "Greatness",
+   "tr": "Perumai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 971,
+   "last": 980
+  },
+  {
+   "n": 99,
+   "ta": "சான்றாண்மை",
+   "en": "Perfectness",
+   "tr": "Saandraanmai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 981,
+   "last": 990
+  },
+  {
+   "n": 100,
+   "ta": "பண்புடைமை",
+   "en": "Courtesy",
+   "tr": "Panputaimai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 991,
+   "last": 1000
+  },
+  {
+   "n": 101,
+   "ta": "நன்றியில் செல்வம்",
+   "en": "Wealth without Benefaction",
+   "tr": "Nandriyilselvam",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1001,
+   "last": 1010
+  },
+  {
+   "n": 102,
+   "ta": "நாணுடைமை",
+   "en": "Shame",
+   "tr": "Naanutaimai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1011,
+   "last": 1020
+  },
+  {
+   "n": 103,
+   "ta": "குடிசெயல் வகை",
+   "en": "The Way of Maintaining the Family",
+   "tr": "Kutiseyalvakai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1021,
+   "last": 1030
+  },
+  {
+   "n": 104,
+   "ta": "உழவு",
+   "en": "Farming",
+   "tr": "Uzhavu",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1031,
+   "last": 1040
+  },
+  {
+   "n": 105,
+   "ta": "நல்குரவு",
+   "en": "Poverty",
+   "tr": "Nalkuravu",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1041,
+   "last": 1050
+  },
+  {
+   "n": 106,
+   "ta": "இரவு",
+   "en": "Mendicancy",
+   "tr": "Iravu",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1051,
+   "last": 1060
+  },
+  {
+   "n": 107,
+   "ta": "இரவச்சம்",
+   "en": "The Dread of Mendicancy",
+   "tr": "Iravachcham",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1061,
+   "last": 1070
+  },
+  {
+   "n": 108,
+   "ta": "கயமை",
+   "en": "Baseness",
+   "tr": "Kayamai",
+   "paal": 2,
+   "iyal": 11,
+   "first": 1071,
+   "last": 1080
+  },
+  {
+   "n": 109,
+   "ta": "தகை அணங்குறுத்தல்",
+   "en": "The Pre-marital love",
+   "tr": "Thakaiyananguruththal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1081,
+   "last": 1090
+  },
+  {
+   "n": 110,
+   "ta": "குறிப்பறிதல்",
+   "en": "Recognition of the Signs",
+   "tr": "Kuripparidhal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1091,
+   "last": 1100
+  },
+  {
+   "n": 111,
+   "ta": "புணர்ச்சி மகிழ்தல்",
+   "en": "Rejoicing in the Embrace",
+   "tr": "Punarchchimakizhdhal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1101,
+   "last": 1110
+  },
+  {
+   "n": 112,
+   "ta": "நலம் புனைந்து உரைத்தல்",
+   "en": "The Praise of her Beauty",
+   "tr": "Nalampunaindhuraiththal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1111,
+   "last": 1120
+  },
+  {
+   "n": 113,
+   "ta": "காதற் சிறப்புரைத்தல்",
+   "en": "Declaration of Love\"s special Excellence",
+   "tr": "Kaadharsirappuraiththal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1121,
+   "last": 1130
+  },
+  {
+   "n": 114,
+   "ta": "நாணுத் துறவுரைத்தல்",
+   "en": "The Abandonment of Reserve",
+   "tr": "Naanuththuravuraiththal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1131,
+   "last": 1140
+  },
+  {
+   "n": 115,
+   "ta": "அலர் அறிவுறுத்தல்",
+   "en": "The Announcement of the Rumour",
+   "tr": "Alararivuruththal",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1141,
+   "last": 1150
+  },
+  {
+   "n": 116,
+   "ta": "பிரிவு ஆற்றாமை",
+   "en": "Separation unendurable",
+   "tr": "Pirivaatraamai",
+   "paal": 3,
+   "iyal": 12,
+   "first": 1151,
+   "last": 1160
+  },
+  {
+   "n": 117,
+   "ta": "படர்மெலிந் திரங்கல்",
+   "en": "Complainings",
+   "tr": "Patarmelindhirangal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1161,
+   "last": 1170
+  },
+  {
+   "n": 118,
+   "ta": "கண் விதுப்பழிதல்",
+   "en": "Eyes consumed with Grief",
+   "tr": "Kanvidhuppazhidhal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1171,
+   "last": 1180
+  },
+  {
+   "n": 119,
+   "ta": "பசப்புறு பருவரல்",
+   "en": "The Pallid Hue",
+   "tr": "Pasapparuparuvaral",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1181,
+   "last": 1190
+  },
+  {
+   "n": 120,
+   "ta": "தனிப்படர் மிகுதி",
+   "en": "The Solitary Anguish",
+   "tr": "Thanippatarmikudhi",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1191,
+   "last": 1200
+  },
+  {
+   "n": 121,
+   "ta": "நினைந்தவர் புலம்பல்",
+   "en": "Sad Memories",
+   "tr": "Ninaindhavarpulampal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1201,
+   "last": 1210
+  },
+  {
+   "n": 122,
+   "ta": "கனவுநிலை உரைத்தல்",
+   "en": "The Visions of the Night",
+   "tr": "Kanavunilaiyuraiththal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1211,
+   "last": 1220
+  },
+  {
+   "n": 123,
+   "ta": "பொழுதுகண்டு இரங்கல்",
+   "en": "Lamentations at Eventide",
+   "tr": "Pozhudhukantirangal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1221,
+   "last": 1230
+  },
+  {
+   "n": 124,
+   "ta": "உறுப்புநலன் அழிதல்",
+   "en": "Wasting Away",
+   "tr": "Uruppunalanazhidhal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1231,
+   "last": 1240
+  },
+  {
+   "n": 125,
+   "ta": "நெஞ்சொடு கிளத்தல்",
+   "en": "Soliloquy",
+   "tr": "Nenjotukilaththal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1241,
+   "last": 1250
+  },
+  {
+   "n": 126,
+   "ta": "நிறையழிதல்",
+   "en": "Reserve Overcome",
+   "tr": "Niraiyazhidhal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1251,
+   "last": 1260
+  },
+  {
+   "n": 127,
+   "ta": "அவர்வயின் விதும்பல்",
+   "en": "Mutual Desire",
+   "tr": "Avarvayinvidhumpal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1261,
+   "last": 1270
+  },
+  {
+   "n": 128,
+   "ta": "குறிப்பறிவுறுத்தல்",
+   "en": "The Reading of the Signs",
+   "tr": "Kuripparivuruththal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1271,
+   "last": 1280
+  },
+  {
+   "n": 129,
+   "ta": "புணர்ச்சி விதும்பல்",
+   "en": "Desire for Reunion",
+   "tr": "Punarchchividhumpal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1281,
+   "last": 1290
+  },
+  {
+   "n": 130,
+   "ta": "நெஞ்சொடு புலத்தல்",
+   "en": "Expostulation with Oneself",
+   "tr": "Nenjotupulaththal",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1291,
+   "last": 1300
+  },
+  {
+   "n": 131,
+   "ta": "புலவி",
+   "en": "Pouting",
+   "tr": "Pulavi",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1301,
+   "last": 1310
+  },
+  {
+   "n": 132,
+   "ta": "புலவி நுணுக்கம்",
+   "en": "Feigned Anger",
+   "tr": "Pulavi Nunukkam",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1311,
+   "last": 1320
+  },
+  {
+   "n": 133,
+   "ta": "ஊடலுவகை",
+   "en": "The Pleasures of Temporary Variance",
+   "tr": "Ootaluvakai",
+   "paal": 3,
+   "iyal": 13,
+   "first": 1321,
+   "last": 1330
+  }
+ ]
+}

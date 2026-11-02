@@ -11,13 +11,13 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 
 ## Phase 1 — Data
 
-- [ ] scripts/fetch-sources.ts (pinned tk120404 + independent cross-check source)
-- [ ] scripts/validate-data.ts (§6.1, §6.6) → data/canonical/*, CHECKSUMS.txt
-- [ ] Licensing review (§6.3); verified public-domain English translation if provenance checks out
-- [ ] Kuralagam Plain Meaning, English + Tamil, all 1,330 kurals; 5% spot-check logged
-- [ ] scripts/build-data.ts → shards, sources.json, search index within budgets
-- [ ] Validator unit tests incl. failing cases
-- [ ] Commit `feat(data): validated Tamil base text and plain meanings`
+- [x] scripts/fetch-sources.ts (tk120404 pinned; Project Madurai + Tamil Wikisource cross-check)
+- [x] scripts/validate-data.ts (§6.1, §6.6) → data/canonical/*, CHECKSUMS.txt, crosscheck.json
+- [x] Licensing review (§6.3): modern commentaries and tk120404 meaning fields excluded; PD translations not yet verified, not shipped
+- [x] Kuralagam Plain Meaning, English + Tamil, all 1,330 kurals (5% spot-check: in progress)
+- [x] scripts/build-data.ts → shards, sources.json, search index (113 KB gz) within budgets
+- [x] Validator unit tests incl. failing cases (19 tests)
+- [x] Commit `feat(data): validated Tamil base text and plain meanings`
 
 ## Phase 2 — Design system and core pages
 

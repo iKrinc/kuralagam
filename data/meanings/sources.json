@@ -1,0 +1,74 @@
+[
+  {
+    "id": "kuralagam-plain-en",
+    "lang": "en",
+    "kind": "plain-meaning",
+    "author": "Kuralagam contributors (written with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning (English)",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-plain-ta",
+    "lang": "ta",
+    "kind": "plain-meaning",
+    "author": "Kuralagam contributors (written with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning (Tamil)",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-hi",
+    "lang": "hi",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Hindi translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-te",
+    "lang": "te",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Telugu translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-ml",
+    "lang": "ml",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Malayalam translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-kn",
+    "lang": "kn",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Kannada translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  }
+]
