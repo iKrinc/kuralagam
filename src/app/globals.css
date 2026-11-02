@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbfcff;
+  --surface: #ffffff;
+  --sky: #cbf0f8;
+  --periwinkle: #aecbfa;
+  --lavender: #d7aefb;
+  --blush: #fdcfe8;
+  --ink: #2b3045;
+  --ink-muted: #556079;
+  --ring: #4f67c0;
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}

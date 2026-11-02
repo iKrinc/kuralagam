@@ -1,0 +1,7 @@
+# Dependency install scripts are blocked unless listed here (supply-chain hardening).
+# esbuild's postinstall only re-verifies its platform binary, which pnpm already installs
+# via optionalDependencies, so it is not needed.
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

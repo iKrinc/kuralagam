@@ -1,0 +1,60 @@
+# Progress
+
+Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
+
+## Phase 0 — Foundation and skills
+
+- [x] git init, .gitignore (data/raw/), .editorconfig, LICENSE (MIT), docs skeleton
+- [x] Scaffold Next.js (App Router, TS strict, static export), Tailwind, ESLint (jsx-a11y, react/no-danger), Prettier, Vitest, Playwright, pnpm
+- [x] Review and install skills (CLAUDE.md §13), record in docs/SKILLS.md
+- [x] Commit `chore: scaffold project and tooling`
+
+## Phase 1 — Data
+
+- [ ] scripts/fetch-sources.ts (pinned tk120404 + independent cross-check source)
+- [ ] scripts/validate-data.ts (§6.1, §6.6) → data/canonical/*, CHECKSUMS.txt
+- [ ] Licensing review (§6.3); verified public-domain English translation if provenance checks out
+- [ ] Kuralagam Plain Meaning, English + Tamil, all 1,330 kurals; 5% spot-check logged
+- [ ] scripts/build-data.ts → shards, sources.json, search index within budgets
+- [ ] Validator unit tests incl. failing cases
+- [ ] Commit `feat(data): validated Tamil base text and plain meanings`
+
+## Phase 2 — Design system and core pages
+
+- [ ] Tokens, themes (light/sepia/dusk), fonts per script, brand mark, icons, manifest
+- [ ] Home, Browse, Chapter, Kural, Search, Favourites, About/Sources/Privacy, not-found, error, offline
+- [ ] Language registry, picker, side-by-side, badges, fallback chain
+- [ ] Responsive 320–1440+, bottom nav; web-design-guidelines audit; Playwright + axe at 5 viewports
+- [ ] Commit `feat(ui): design system, core pages and language picker`
+
+## Phase 3 — Audio
+
+- [ ] §8 complete; unmounted when unavailable
+- [ ] Mocked speechSynthesis tests (a)–(e)
+- [ ] Playwright screenshots of each state
+- [ ] Commit `feat(audio): capability-gated read-aloud`
+
+## Phase 4 — Languages
+
+- [ ] Glossary in TRANSLATION-GUIDE.md
+- [ ] Tier 1 (ta, en, hi, te, ml, kn) complete
+- [ ] Tier 2 as far as possible
+- [ ] Tier 3 as far as possible
+- [ ] RTL / CJK / no-voice checks
+
+## Phase 5 — Study, share, offline, SEO
+
+- [ ] Study, quiz, progress, favourites export/import, share card, Web Share, print, report-issue link
+- [ ] Serwist SW, per-language offline download, offline page, kill-switch
+- [ ] Sitemap, robots, canonical, OG, JSON-LD
+- [ ] Commit `feat: study tools, sharing, offline and SEO`
+
+## Phase 6 — Hardening and release
+
+- [ ] Security (§10): CSP hashes, header generator, security CI, Dependabot, SBOM, tests
+- [ ] AccessLint + web-design-guidelines full audit; keyboard, 200%, offline, slow-3G; Lighthouse CI
+- [ ] README, CONTRIBUTING, ARCHITECTURE, ACCESSIBILITY, DEPLOY
+- [ ] Fresh-context review subagent; fix findings
+- [ ] (Optional) pre-recorded Tamil audio
+- [ ] Commit `chore: security hardening, docs and release readiness`
+- [ ] Final report

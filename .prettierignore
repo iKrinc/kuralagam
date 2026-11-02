@@ -1,0 +1,12 @@
+.next/
+out/
+node_modules/
+data/raw/
+data/canonical/
+data/meanings/
+public/data/
+pnpm-lock.yaml
+coverage/
+playwright-report/
+test-results/
+CLAUDE.md
