@@ -34,6 +34,13 @@ for (const vp of VIEWPORTS) {
         baseURL,
       }) => {
         const foreign: string[] = [];
+        const cspErrors: string[] = [];
+        page.on(
+          "console",
+          (m) =>
+            /Content Security Policy|Refused to (execute|load)/iu.test(m.text()) &&
+            cspErrors.push(m.text()),
+        );
         page.on("request", (r) => {
           const url = new URL(r.url());
           if (!["data:", "blob:"].includes(url.protocol) && url.origin !== new URL(baseURL!).origin)
@@ -54,6 +61,7 @@ for (const vp of VIEWPORTS) {
           await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
         ).toBe(true);
         expect(foreign).toEqual([]);
+        expect(cspErrors).toEqual([]);
       });
     }
   });

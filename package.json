@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/validate-data.ts && tsx scripts/build-data.ts && next build",
+    "build": "tsx scripts/validate-data.ts && tsx scripts/build-data.ts && next build && tsx scripts/postbuild.ts",
     "start": "node scripts/serve-static.mjs out 4173",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
@@ -22,7 +22,8 @@
     "test:e2e": "playwright test",
     "fetch:sources": "tsx scripts/fetch-sources.ts",
     "validate:data": "tsx scripts/validate-data.ts",
-    "build:data": "tsx scripts/build-data.ts"
+    "build:data": "tsx scripts/build-data.ts",
+    "headers": "tsx scripts/headers.ts"
   },
   "browserslist": [
     "chrome >= 100",

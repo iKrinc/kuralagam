@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OfflinePacks } from "@/components/language/OfflinePacks";
 import { Msg } from "@/lib/i18n/use-t";
 
 export const metadata: Metadata = { title: "More", robots: { index: false } };
@@ -29,6 +30,7 @@ export default function MorePage() {
           </li>
         ))}
       </ul>
+      <OfflinePacks />
     </div>
   );
 }

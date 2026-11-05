@@ -1,10 +1,38 @@
 // Minimal, dependency-free static server for the `out/` export (used by Playwright and `pnpm start`).
 // Resolves /path → /path.html → /path/index.html, and serves 404.html otherwise.
 import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 
 const root = resolve(process.argv[2] ?? "out");
+
+// Apply the generated "/*" header block from out/_headers, so local tests see production headers.
+function globalHeaders() {
+  try {
+    const text = readFileSync(join(root, "_headers"), "utf8");
+    const block = text.split(/\n\n/u).find((b) => b.startsWith("/*"));
+    const pairs = (block ?? "")
+      .split("\n")
+      .slice(1)
+      .map((line) => {
+        const at = line.indexOf(":");
+        return at > 0 ? [line.slice(0, at).trim(), line.slice(at + 1).trim()] : null;
+      })
+      .filter(Boolean);
+    return Object.fromEntries(pairs);
+  } catch {
+    return {};
+  }
+}
+const HEADERS = globalHeaders();
+// Plain-http localhost cannot honour HTTPS upgrades; everything else in the CSP is kept as shipped.
+if (HEADERS["Content-Security-Policy"]) {
+  HEADERS["Content-Security-Policy"] = HEADERS["Content-Security-Policy"].replace(
+    /;\s*upgrade-insecure-requests/u,
+    "",
+  );
+}
 const port = Number(process.argv[3] ?? 4173);
 
 const TYPES = {
@@ -45,6 +73,8 @@ createServer(async (req, res) => {
   try {
     const body = await readFile(target);
     res.writeHead(file ? 200 : 404, {
+      ...HEADERS,
+      "Strict-Transport-Security": "max-age=0",
       "Content-Type": TYPES[extname(target)] ?? "application/octet-stream",
     });
     res.end(body);

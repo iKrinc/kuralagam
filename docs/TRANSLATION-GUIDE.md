@@ -46,23 +46,24 @@ Rules for the **Kuralagam Plain Meaning** (English and Tamil, written for this p
 - Spot-check 5% per language by back-translation; log results in docs/SOURCES.md.
 
 ## Tier 1 glossary (as used in the shipped translations)
-| Concept | Hindi (hi) | Telugu (te) | Malayalam (ml) | Kannada (kn) |
-|---|---|---|---|---|
-| aram / virtue | सदाचार / धर्म | ధర్మం | ധർമ്മം | ಧರ್ಮ |
-| porul / wealth | धन / अर्थ | సంపద | സമ്പത്ത് | ಸಂಪತ್ತು |
-| inbam / love | प्रेम | ప్రేమ (సుఖం for pleasure) | പ്രണയം (സുഖം for pleasure) | ಪ್ರೇಮ |
-| ஆதி பகவன் (kural 1) | आदि भगवन् | ఆది భగవాన్ | ആദി ഭഗവൻ | ಆದಿ ಭಗವನ್ |
-| ஊழ் fate | भाग्य | విధి | വിധി | ವಿಧಿ |
-| வினை deeds | कर्म | కర్మ | കർമ്മം | ಕರ್ಮ |
-| தவம் austerity | तप | తపస్సు | തപസ്സ് | ತಪಸ್ಸು |
-| துறவு renunciation | त्याग | త్యాగం / సన్యాసం | സന്ന്യാസം | ತ್ಯಾಗ / ಸನ್ಯಾಸ |
-| இல்வாழ்க்கை household life | गृहस्थ जीवन | గృహస్థ జీవితం | ഗൃഹസ്ഥജീവിതം | ಗೃಹಸ್ಥ ಜೀವನ |
-| சான்றோர் the noble | सज्जन | సజ్జనులు | ശ്രേഷ്ഠർ / സജ്ജനങ്ങൾ | ಸಜ್ಜನರು |
-| கயவர் the base | नीच लोग | నీచులు | നീചർ | ಕೀಳು ಜನರು |
-| அரசன் king | राजा | రాజు | രാജാവ് | ರಾಜ |
-| நட்பு friendship | मित्रता | స్నేహం | സൗഹൃദം | ಸ್ನೇಹ |
-| ஒற்று spy | गुप्तचर | గూఢచారి | ചാരൻ | ಗೂಢಚಾರ |
-| ஊடல் lovers' sulk | रूठना | అలక | പിണക്കം | ಮುನಿಸು |
-| தோழி the friend | सखी | చెలికత్తె | തോഴി | ಸಖಿ |
+
+| Concept                    | Hindi (hi)    | Telugu (te)               | Malayalam (ml)             | Kannada (kn)   |
+| -------------------------- | ------------- | ------------------------- | -------------------------- | -------------- |
+| aram / virtue              | सदाचार / धर्म | ధర్మం                     | ധർമ്മം                     | ಧರ್ಮ           |
+| porul / wealth             | धन / अर्थ     | సంపద                      | സമ്പത്ത്                   | ಸಂಪತ್ತು        |
+| inbam / love               | प्रेम         | ప్రేమ (సుఖం for pleasure) | പ്രണയം (സുഖം for pleasure) | ಪ್ರೇಮ          |
+| ஆதி பகவன் (kural 1)        | आदि भगवन्     | ఆది భగవాన్                | ആദി ഭഗവൻ                   | ಆದಿ ಭಗವನ್      |
+| ஊழ் fate                   | भाग्य         | విధి                      | വിധി                       | ವಿಧಿ           |
+| வினை deeds                 | कर्म          | కర్మ                      | കർമ്മം                     | ಕರ್ಮ           |
+| தவம் austerity             | तप            | తపస్సు                    | തപസ്സ്                     | ತಪಸ್ಸು         |
+| துறவு renunciation         | त्याग         | త్యాగం / సన్యాసం          | സന്ന്യാസം                  | ತ್ಯಾಗ / ಸನ್ಯಾಸ |
+| இல்வாழ்க்கை household life | गृहस्थ जीवन   | గృహస్థ జీవితం             | ഗൃഹസ്ഥജീവിതം               | ಗೃಹಸ್ಥ ಜೀವನ    |
+| சான்றோர் the noble         | सज्जन         | సజ్జనులు                  | ശ്രേഷ്ഠർ / സജ്ജനങ്ങൾ       | ಸಜ್ಜನರು        |
+| கயவர் the base             | नीच लोग       | నీచులు                    | നീചർ                       | ಕೀಳು ಜನರು      |
+| அரசன் king                 | राजा          | రాజు                      | രാജാവ്                     | ರಾಜ            |
+| நட்பு friendship           | मित्रता       | స్నేహం                    | സൗഹൃദം                     | ಸ್ನೇಹ          |
+| ஒற்று spy                  | गुप्तचर       | గూఢచారి                   | ചാരൻ                       | ಗೂಢಚಾರ         |
+| ஊடல் lovers' sulk          | रूठना         | అలక                       | പിണക്കം                    | ಮುನಿಸು         |
+| தோழி the friend            | सखी           | చెలికత్తె                 | തോഴി                       | ಸಖಿ            |
 
 Love-book speaker labels follow the English plain meaning ("The man says:" etc.); where it names no speaker, none is added.

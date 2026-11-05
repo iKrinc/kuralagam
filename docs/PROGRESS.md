@@ -36,18 +36,18 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 
 ## Phase 4 — Languages
 
-- [ ] Glossary in TRANSLATION-GUIDE.md
-- [ ] Tier 1 (ta, en, hi, te, ml, kn) complete
+- [x] Glossary in TRANSLATION-GUIDE.md
+- [x] Tier 1 (ta, en, hi, te, ml, kn) complete
 - [ ] Tier 2 as far as possible
 - [ ] Tier 3 as far as possible
 - [ ] RTL / CJK / no-voice checks
 
 ## Phase 5 — Study, share, offline, SEO
 
-- [ ] Study, quiz, progress, favourites export/import, share card, Web Share, print, report-issue link
-- [ ] Serwist SW, per-language offline download, offline page, kill-switch
-- [ ] Sitemap, robots, canonical, OG, JSON-LD
-- [ ] Commit `feat: study tools, sharing, offline and SEO`
+- [x] Study, quiz, progress, favourites export/import, share card, Web Share, print, report-issue link
+- [x] Service worker (hand-written, see DECISIONS), per-language offline download, offline page, kill-switch
+- [x] Sitemap, robots, canonical, OG, JSON-LD
+- [x] Commit `feat: study tools, sharing, offline and SEO`
 
 ## Phase 6 — Hardening and release
 

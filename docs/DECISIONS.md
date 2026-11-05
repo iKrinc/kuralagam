@@ -94,3 +94,17 @@ Unlayered base rules (`a { color }`, `:lang(ta) { font-family }`) were silently 
 ## 2026-11-03 — Tier 1 translations from English + Tamil plain meanings
 
 Hindi, Telugu, Malayalam and Kannada were translated by subagents from the Tamil couplet plus the English (and, for some chapter ranges, Tamil) plain meanings. Several agents report working mainly from the English plus the couplet to fit context; recorded per range in docs/SOURCES.md. Love-book speaker labels follow the English meaning.
+
+## 2026-11-05 — Hand-written service worker instead of Serwist
+
+`@serwist/next` integrates as a webpack plugin; Next 16 builds with Turbopack by default and this is a static export. A ~120-line dependency-free worker (scripts/sw.template.js), finalised post-build with a content-hashed version and precache list, is easier to audit and meets every §10 rule: same-origin GET only, versioned caches deleted on activate, no opaque/non-OK responses cached, `/sw-kill.json` kill-switch checked at most hourly on navigation. Language packs live in a stable `kuralagam-data-v1` cache shared with the "Download for offline" UI.
+Rejected: Serwist via webpack mode (forces a slower, legacy build path for one feature); next-pwa (unmaintained).
+
+## 2026-11-05 — CSP: per-page meta hashes + strict header
+
+Next's static export inlines page-specific hydration scripts (1,482 distinct hashes across 1,475 pages), far too many for one header. scripts/postbuild.ts writes a `<meta http-equiv="Content-Security-Policy">` with each page's own SHA-256 hashes; the header CSP keeps every other directive strict and uses `script-src 'self' 'unsafe-inline'` only as the outer bound. Both policies are enforced, so the effective script policy is hash-only. Verified in Playwright with the real headers (no CSP console errors, pages hydrate). Recorded in SECURITY.md.
+Rejected: plain `'unsafe-inline'` (weaker); per-route header rules in vercel.json (~1,500 rules, beyond platform limits).
+
+## 2026-11-05 — Other-language search after download: not yet
+
+Search covers Tamil, transliteration and English. Downloaded language packs work offline for reading, but are not yet added to the search index (CLAUDE.md §6.5 "join the search after download"). Partial; listed in the final report.

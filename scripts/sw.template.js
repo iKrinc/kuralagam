@@ -1,0 +1,114 @@
+/* Kuralagam service worker (CLAUDE.md §10). Same-origin GET only; versioned caches; old caches
+ * deleted on activate; never caches opaque or non-OK responses; kill-switch via /sw-kill.json.
+ * scripts/postbuild.ts replaces __VERSION__ and __PRECACHE__ and writes the result to out/sw.js. */
+const VERSION = "__VERSION__";
+const PRECACHE = __PRECACHE__;
+const SHELL = `kuralagam-shell-${VERSION}`;
+const PAGES = `kuralagam-pages-${VERSION}`;
+const DATA = "kuralagam-data-v1"; // language packs survive releases; entries revalidate in the background
+const KEEP = new Set([SHELL, PAGES, DATA]);
+const KILL_CHECK_MS = 60 * 60 * 1000;
+let lastKillCheck = 0;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(SHELL)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith("kuralagam-") && !KEEP.has(k))
+            .map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+const cacheable = (res) => res && res.ok && res.type === "basic";
+
+async function put(cacheName, request, response) {
+  if (!cacheable(response)) return;
+  const cache = await caches.open(cacheName);
+  await cache.put(request, response.clone());
+}
+
+async function killSwitch() {
+  const now = Date.now();
+  if (now - lastKillCheck < KILL_CHECK_MS) return;
+  lastKillCheck = now;
+  try {
+    const res = await fetch("/sw-kill.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const body = await res.json();
+    if (body && body.kill === true) {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((k) => k.startsWith("kuralagam-")).map((k) => caches.delete(k)),
+      );
+      await self.registration.unregister();
+    }
+  } catch {
+    /* offline: try again later */
+  }
+}
+
+async function pageStrategy(request) {
+  try {
+    const res = await fetch(request);
+    await put(PAGES, request, res);
+    return res;
+  } catch {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    return cached || (await caches.match("/offline")) || Response.error();
+  }
+}
+
+async function cacheFirst(request, cacheName) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  const res = await fetch(request);
+  await put(cacheName, request, res);
+  return res;
+}
+
+async function staleWhileRevalidate(request) {
+  const cached = await caches.match(request);
+  const network = fetch(request)
+    .then(async (res) => {
+      await put(DATA, request, res);
+      return res;
+    })
+    .catch(() => cached || Response.error());
+  return cached || network;
+}
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname === "/sw-kill.json" || url.pathname === "/sw.js") return;
+
+  if (request.mode === "navigate") {
+    event.waitUntil(killSwitch());
+    event.respondWith(pageStrategy(request));
+  } else if (
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/icons/") ||
+    url.pathname.endsWith(".woff2")
+  ) {
+    event.respondWith(cacheFirst(request, SHELL));
+  } else if (url.pathname.startsWith("/data/")) {
+    event.respondWith(staleWhileRevalidate(request));
+  }
+});

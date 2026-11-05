@@ -12,6 +12,8 @@ import { Toaster } from "@/components/ui/Toaster";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { RouteAnnouncer } from "@/components/ui/RouteAnnouncer";
 import { AudioNotices } from "@/components/audio/AudioNotices";
+import { KeyboardShortcuts } from "@/components/ui/KeyboardShortcuts";
+import { ServiceWorker } from "@/components/ui/ServiceWorker";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -68,6 +70,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Toaster />
         <RouteAnnouncer />
         <AudioNotices />
+        <KeyboardShortcuts />
+        <ServiceWorker />
       </body>
     </html>
   );
