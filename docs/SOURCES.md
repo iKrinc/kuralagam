@@ -49,3 +49,23 @@ Not shipped (licence not verified or known restrictive): Mu. Varadarajan, Solomo
 Where readings differ, the plain meaning follows Parimelazhagar. Notable choices: 3, 8 (பிறவாழி as "other oceans" of wealth/pleasure), 20 (ஒழுக்கு = flow of water), 37, 41, 49, 63, 76 (மறம் = wrongdoing), 114, 168, 223, 234, 235 (நத்தம் = gain), 246, 297, 338 (குடம்பை = egg), 350, 364, 372, 378, 425, 456, 506, 508, 519, 530, 543, 548, 550, 570, 579, 602, 606, 610, 639, 680, 703, 716, 725, 766, 773, 808, 813, 829, 846, 849, 870, 876, 883, 928, 940, 989, 1043, 1050, 1060, 1070, 1115, 1137, 1141–1145 (speaker: the man), 1220, 1229, 1270, 1279 (speaker: the friend), 1287. In the Love book the speaker is named only where the couplet makes it clear.
 
 ## Spot-check log (plain meanings and translations)
+
+### 2026-11-02 — Kuralagam Plain Meaning, English + Tamil (5% sample, n ≡ 7 mod 20)
+
+Method: for each of the 67 sampled kurals (7, 27, 47, … 1327) the Tamil plain meaning was independently back-translated into English and compared with the English plain meaning and with the Tamil couplet (data/canonical/kurals.ta.json).
+
+| Language | OK  | Minor drift | Wrong |
+| -------- | --- | ----------- | ----- |
+| English  | 63  | 4           | 0     |
+| Tamil    | 65  | 2           | 0     |
+
+| Kural | Language | Issue                                                                                                                                        | Action taken              |
+| ----- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 327   | Tamil    | Awkward phrasing "பிற உயிரின் இனிய உயிரை" (the dear life of another life); meaning intact.                                                   | None (minor)              |
+| 447   | English  | "rebuke him": the couplet's ஆள்வாரை is not gendered; the Tamil meaning is masculine in a king/polity context, so acceptable but not neutral. | None (minor)              |
+| 507   | Tamil    | "அறியாமைத் துன்பங்களையும்" adds "sufferings" to பேதைமை (folly); English is closer to the couplet.                                            | None (minor)              |
+| 1087  | English  | Speaker label "The man says" instead of the glossary rendering "the lover".                                                                  | None (minor; label style) |
+| 1107  | English  | Speaker label "The man says" instead of the glossary rendering "the lover".                                                                  | None (minor; label style) |
+| 1127  | English  | Speaker label "The woman says" instead of the glossary rendering "the beloved" (1147 uses "The beloved says").                               | None (minor; label style) |
+
+No item was classed as wrong, so no meanings were changed. No copied-sounding commentary phrasing, added moralising or added religion was found in the sample.

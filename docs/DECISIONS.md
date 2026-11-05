@@ -73,3 +73,24 @@ tk120404 transliterations for kurals 50, 165, 479, 763, 876, 940, 967, 1141, 119
 ## 2026-11-02 — Text tokens adjusted for contrast (pastels untouched)
 
 `--ink-muted` light #556079 → #434b63 (4.67:1 on lavender, the darkest pastel; was 3.7:1), `--ring` light #4f67c0 → #4a5fb5. Dusk muted #e6e3f3. Every text token is asserted ≥ 4.5:1 on every surface in every theme by tests/unit/contrast.test.ts (replaces the AccessLint contrast-checker, see SKILLS.md). Sepia: warm paper with the same pastels desaturated.
+
+## 2026-11-03 — Design direction
+
+"Palm-leaf manuscript meets clean editorial": the couplet sits on a soft olai strip (leaf colour #fbf3dc) with two binding-string holes and a book-tinted spine (Aram sky, Porul periwinkle, Inbam blush). That strip is the single memorable element; everything else is quiet. Type: Noto Serif Tamil for the poem, Noto Sans Tamil for Tamil UI, Atkinson Hyperlegible Next for Latin (chosen for legibility on low-end phones, the reference user). All self-hosted via Fontsource with unicode-range subsets, so a script's font downloads only when that script is on screen.
+Rejected: a display serif for Latin (competes with the poem, which must be the largest, most prominent text).
+
+## 2026-11-03 — UI language: English + Tamil, applied after hydration
+
+Pages are pre-rendered with English UI chrome; a saved Tamil UI preference is applied on the client (and `lang` on <html> before paint by theme-init.js). Long-form About/Privacy prose is English-only for now. Rejected: per-language routes (CLAUDE.md §4 keeps language a client preference).
+
+## 2026-11-03 — No inline scripts in our code; JSON-LD injected post-build
+
+React would need dangerouslySetInnerHTML for JSON-LD (forbidden, §6.6/§10). The theme bootstrap is an external, synchronous `/theme-init.js` (tiny, cached) to avoid a flash; JSON-LD is added to the exported HTML by a post-build script.
+
+## 2026-11-03 — Base CSS in @layer base
+
+Unlayered base rules (`a { color }`, `:lang(ta) { font-family }`) were silently beating Tailwind utilities, breaking contrast inside pastel pills and the poem's serif face. All base rules now live in `@layer base`; caught by axe in Playwright.
+
+## 2026-11-03 — Tier 1 translations from English + Tamil plain meanings
+
+Hindi, Telugu, Malayalam and Kannada were translated by subagents from the Tamil couplet plus the English (and, for some chapter ranges, Tamil) plain meanings. Several agents report working mainly from the English plus the couplet to fit context; recorded per range in docs/SOURCES.md. Love-book speaker labels follow the English meaning.

@@ -1,0 +1,79 @@
+/*
+ * Design tokens (CLAUDE.md §9.1). Pastels are surfaces only; text and focus use ink/ring.
+ * Contrast of every text token on every surface is asserted in tests/unit/contrast.test.ts.
+ * Soft light is the default and deliberately ignores prefers-color-scheme.
+ */
+:root,
+[data-theme="light"] {
+  --bg: #fbfcff;
+  --surface: #ffffff;
+  --sky: #cbf0f8;
+  --periwinkle: #aecbfa;
+  --lavender: #d7aefb;
+  --blush: #fdcfe8;
+  --ink: #2b3045;
+  --ink-muted: #434b63;
+  --ring: #4a5fb5;
+  --leaf: #fbf3dc;
+  --leaf-edge: #e9dcb6;
+  --line: #e4e8f2;
+  color-scheme: light;
+}
+
+[data-theme="sepia"] {
+  --bg: #f8f3e8;
+  --surface: #fffcf5;
+  --sky: #dcecea;
+  --periwinkle: #d3dcef;
+  --lavender: #e6d6f0;
+  --blush: #f5dde3;
+  --ink: #3a3027;
+  --ink-muted: #5f5243;
+  --ring: #6a4f8a;
+  --leaf: #f6e9c8;
+  --leaf-edge: #dfcb98;
+  --line: #e8dfcc;
+  color-scheme: light;
+}
+
+/* Opt-in only: desaturated slate-lavender, never black. */
+[data-theme="dusk"] {
+  --bg: #45435a;
+  --surface: #4f4d66;
+  --sky: #4d6573;
+  --periwinkle: #55607e;
+  --lavender: #62557a;
+  --blush: #6d5468;
+  --ink: #f5f3fb;
+  --ink-muted: #e6e3f3;
+  --ring: #c9d4ff;
+  --leaf: #5a5770;
+  --leaf-edge: #6c6985;
+  --line: #5d5b76;
+  color-scheme: dark;
+}
+
+:root {
+  --font-latin:
+    "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-ta-sans:
+    "Noto Sans Tamil Variable", "Noto Sans Tamil", "Latha", "Tamil Sangam MN", sans-serif;
+  --font-ta-serif: "Noto Serif Tamil Variable", "Noto Serif Tamil", "Latha", "Tamil MN", serif;
+  --font-ui: var(--font-latin), var(--font-ta-sans);
+  --font-cjk:
+    "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei",
+    "Malgun Gothic", sans-serif;
+  --font-thai: "Noto Sans Thai", "Leelawadee UI", "Thonburi", sans-serif;
+  --font-arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", "Tahoma", sans-serif;
+
+  --radius-leaf: 1.25rem 0.5rem 1.25rem 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-chip: 999px;
+
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
+  --step-3: clamp(1.55rem, 1.3rem + 1.2vw, 2.2rem);
+  --poem: clamp(1.45rem, 1.05rem + 2.2vw, 2.6rem);
+}

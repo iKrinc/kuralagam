@@ -1,19 +1,134 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/print.css";
 
-:root {
-  --bg: #fbfcff;
-  --surface: #ffffff;
-  --sky: #cbf0f8;
-  --periwinkle: #aecbfa;
-  --lavender: #d7aefb;
-  --blush: #fdcfe8;
-  --ink: #2b3045;
-  --ink-muted: #556079;
-  --ring: #4f67c0;
-  color-scheme: light;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sky: var(--sky);
+  --color-periwinkle: var(--periwinkle);
+  --color-lavender: var(--lavender);
+  --color-blush: var(--blush);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ring: var(--ring);
+  --color-leaf: var(--leaf);
+  --color-leaf-edge: var(--leaf-edge);
+  --color-line: var(--line);
+  --font-ui: var(--font-ui);
+  --font-poem: var(--font-ta-serif);
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
+/* Base styles live in a layer so Tailwind utilities (text-ink, font-poem, no-underline) always win. */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    font-size: var(--step-0);
+    line-height: 1.6;
+  }
+
+  /* Indic scripts need room above and below for vowel signs (CLAUDE.md §7). */
+  :lang(ta),
+  :lang(hi),
+  :lang(te),
+  :lang(ml),
+  :lang(kn),
+  :lang(mr),
+  :lang(gu),
+  :lang(bn),
+  :lang(pa),
+  :lang(or),
+  :lang(as),
+  :lang(ne),
+  :lang(si),
+  :lang(sa),
+  :lang(kok),
+  :lang(mai),
+  :lang(doi),
+  :lang(brx),
+  :lang(tcy),
+  :lang(my),
+  :lang(th) {
+    line-height: 1.8;
+  }
+  :lang(ta) {
+    font-family: var(--font-ta-sans);
+  }
+  :lang(zh),
+  :lang(ja),
+  :lang(ko) {
+    font-family: var(--font-cjk);
+  }
+  :lang(th) {
+    font-family: var(--font-thai);
+  }
+  :lang(ar),
+  :lang(fa),
+  :lang(ur),
+  :lang(sd),
+  :lang(ks) {
+    font-family: var(--font-arabic);
+    line-height: 1.9;
+  }
+
+  a {
+    color: var(--ring);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--lavender);
+    color: var(--ink);
+  }
+
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-muted: var(--ink);
+    --line: var(--ink-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  .leaf,
+  .chip,
+  .card {
+    border: 1px solid CanvasText;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }

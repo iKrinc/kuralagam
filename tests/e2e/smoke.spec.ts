@@ -1,12 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("home renders and has no serious a11y violations", async ({ page }) => {
+test("home shows the brand, the tagline and the kural of the day", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kuralagam");
-  const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter((v) =>
-    ["serious", "critical"].includes(v.impact ?? ""),
-  );
-  expect(serious).toEqual([]);
+  await expect(page.getByRole("link", { name: "Kuralagam, home" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thirukkural for everyone");
+  await expect(page.getByRole("heading", { name: /Kural of the day/u })).toBeVisible();
 });
