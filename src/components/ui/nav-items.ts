@@ -7,7 +7,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { href: "/", label: "nav.home", icon: "home" },
   { href: "/browse", label: "nav.browse", icon: "browse" },
   { href: "/search", label: "nav.search", icon: "search" },
-  { href: "/study", label: "nav.study", icon: "study" },
+  { href: "/play", label: "nav.study", icon: "study" },
 ];
 
 export const SECONDARY_NAV: NavItem[] = [

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PlayInvite } from "@/components/game/PlayInvite";
 import { KuralOfTheDay } from "@/components/kural/KuralOfTheDay";
 import type { Tint } from "@/components/kural/KuralLeaf";
 import { SearchForm } from "@/components/search/SearchForm";
@@ -29,6 +30,8 @@ export default function HomePage() {
         <SearchForm />
         <HomeActions />
       </section>
+
+      <PlayInvite />
 
       <KuralOfTheDay initial={{ kural, meaning: getMeaning("en", n, kural.ch)?.text, paal }} />
 

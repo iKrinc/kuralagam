@@ -20,6 +20,7 @@ const PrefsSchema = z.object({
   ),
   translit: z.catch(z.boolean(), true),
   experimental: z.catch(z.boolean(), false),
+  sound: z.catch(z.boolean(), true),
   rate: z.pipe(
     z.catch(z.number(), 1),
     z.transform((r: number) => ((RATES as readonly number[]).includes(r) ? r : 1)),
@@ -33,6 +34,7 @@ export const DEFAULT_PREFS: Prefs = {
   langs: [],
   translit: true,
   experimental: false,
+  sound: true,
   rate: 1,
 };
 

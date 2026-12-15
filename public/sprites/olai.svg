@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Kuralagam sprite sheet: original artwork for this project (CC BY 4.0, like the meanings).
+    Palette follows the olai theme tokens (leaf, ink, turmeric, kumkum, indigo, laterite, betel);
+    the kolam corner uses currentColor. Use: svg > use with href "/sprites/olai.svg#leaf".
+    Note: XML comments must never contain two hyphens in a row.
+  -->
+  <defs>
+    <linearGradient id="g-leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7ebc9"/>
+      <stop offset="0.55" stop-color="#ecd9a8"/>
+      <stop offset="1" stop-color="#d9bf82"/>
+    </linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a34"/>
+      <stop offset="1" stop-color="#5f3b21"/>
+    </linearGradient>
+    <radialGradient id="g-flame" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0" stop-color="#fff4c2"/>
+      <stop offset="0.45" stop-color="#ffc65a"/>
+      <stop offset="1" stop-color="#e2722b"/>
+    </radialGradient>
+    <radialGradient id="g-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-clay" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#d98b5f"/>
+      <stop offset="1" stop-color="#9a4f2c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- A single palm leaf (ஓலை) with two binding holes and fibre veins. 200×40 -->
+  <symbol id="leaf" viewBox="0 0 200 40">
+    <path d="M6 20c0-8 6-14 16-14h156c10 0 16 6 16 14s-6 14-16 14H22C12 34 6 28 6 20z" fill="url(#g-leaf)" stroke="#c4a56a" stroke-width="1.2"/>
+    <g stroke="#b8975a" stroke-opacity=".35" stroke-width=".6">
+      <path d="M14 12h172M12 17h176M12 23h176M14 28h172"/>
+    </g>
+    <circle cx="52" cy="20" r="3.2" fill="#f6eedb" stroke="#a88a52" stroke-width="1"/>
+    <circle cx="148" cy="20" r="3.2" fill="#f6eedb" stroke="#a88a52" stroke-width="1"/>
+  </symbol>
+
+  <!-- Insect-eaten leaf used in the Mend craft. -->
+  <symbol id="leaf-torn" viewBox="0 0 200 40">
+    <use href="#leaf"/>
+    <path d="M78 8c4 3 3 7 7 8s6-3 9 0-1 7-5 9-9 0-10-4-4-6-1-13z" fill="#f6eedb" stroke="#a88a52" stroke-width=".8"/>
+    <path d="M118 24c3-2 7 0 8 3s-1 6-4 6-6-1-6-4 0-4 2-5z" fill="#f6eedb" stroke="#a88a52" stroke-width=".8"/>
+    <path d="M166 9c2 1 2 3 4 3" stroke="#a88a52" stroke-width=".8" fill="none"/>
+  </symbol>
+
+  <!-- Golden-edged leaf: a fully mastered kural. -->
+  <symbol id="leaf-gold" viewBox="0 0 200 40">
+    <use href="#leaf"/>
+    <path d="M6 20c0-8 6-14 16-14h156c10 0 16 6 16 14s-6 14-16 14H22C12 34 6 28 6 20z" fill="none" stroke="#d9a03a" stroke-width="2.4"/>
+  </symbol>
+
+  <!-- எழுத்தாணி, the iron stylus with a turned wooden grip. 64×64, tip at bottom-left. -->
+  <symbol id="stylus" viewBox="0 0 64 64">
+    <path d="M8 56 38 26" stroke="#6d6a66" stroke-width="3" stroke-linecap="round"/>
+    <path d="M8 56l3-8 5 5z" fill="#4a4744"/>
+    <rect x="36" y="10" width="10" height="26" rx="4" transform="rotate(45 41 23)" fill="url(#g-wood)"/>
+    <path d="M44 16l4 4M47 13l4 4" stroke="#d9a03a" stroke-width="1.6"/>
+  </symbol>
+
+  <!-- அகல் விளக்கு, clay oil lamp (unlit). 64×64 -->
+  <symbol id="lamp" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="50" rx="20" ry="5" fill="#000" opacity=".08"/>
+    <path d="M10 38c2 10 12 14 22 14s20-4 22-14c-4 3-12 5-22 5S14 41 10 38z" fill="url(#g-clay)"/>
+    <path d="M10 38c4 3 12 5 22 5s18-2 22-5c-2-3-10-5-22-5S12 35 10 38z" fill="#7d3b1f"/>
+    <path d="M44 34c4-2 8-2 10 0-2 3-6 4-10 3z" fill="url(#g-clay)"/>
+    <path d="M12 44c6 4 34 4 40 0" stroke="#e8a77b" stroke-width="1" fill="none" opacity=".6"/>
+  </symbol>
+
+  <!-- Flame + glow, layered over #lamp and animated in CSS (.flicker). -->
+  <symbol id="flame" viewBox="0 0 64 64">
+    <circle cx="51" cy="20" r="18" fill="url(#g-glow)"/>
+    <path d="M51 34c-6-2-7-8-4-13 2-4 3-8 3-12 4 4 8 9 7 15-1 6-3 9-6 10z" fill="url(#g-flame)"/>
+    <path d="M51 32c-2-1-3-4-1-7 1-2 1-4 1-6 2 2 3 5 2 8 0 3-1 4-2 5z" fill="#fff8de"/>
+  </symbol>
+
+  <!-- கட்டு, a bundle of leaves between wooden covers, tied with cord. 200×64 -->
+  <symbol id="bundle" viewBox="0 0 200 64">
+    <rect x="6" y="6" width="188" height="12" rx="6" fill="url(#g-wood)"/>
+    <g fill="url(#g-leaf)" stroke="#c4a56a" stroke-width=".8">
+      <rect x="10" y="18" width="180" height="7" rx="3.5"/>
+      <rect x="10" y="25" width="180" height="7" rx="3.5"/>
+      <rect x="10" y="32" width="180" height="7" rx="3.5"/>
+      <rect x="10" y="39" width="180" height="7" rx="3.5"/>
+    </g>
+    <rect x="6" y="46" width="188" height="12" rx="6" fill="url(#g-wood)"/>
+    <path d="M52 4v56M148 4v56" stroke="#b4492e" stroke-width="2.4"/>
+    <path d="M148 60c6 0 10 2 12 4M148 60c-3 2-4 3-4 4" stroke="#b4492e" stroke-width="2" fill="none"/>
+  </symbol>
+
+  <!-- Terracotta seal (achievement frame), with a dotted kolam ring. 96×96 -->
+  <symbol id="seal" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="44" fill="url(#g-clay)"/>
+    <circle cx="48" cy="48" r="36" fill="none" stroke="#f3d3bd" stroke-width="1.4" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <circle cx="48" cy="48" r="30" fill="#c9774d"/>
+    <path d="M48 6l3 6h-6zM48 90l3-6h-6zM6 48l6 3v-6zM90 48l-6 3v-6z" fill="#f3d3bd"/>
+  </symbol>
+
+  <!-- Locked seal: plain unfired clay. -->
+  <symbol id="seal-locked" viewBox="0 0 96 96">
+    <circle cx="48" cy="48" r="44" fill="#e7d6b6" stroke="#c9b38a" stroke-width="2"/>
+    <circle cx="48" cy="48" r="30" fill="none" stroke="#c9b38a" stroke-width="1.4" stroke-dasharray="2 4"/>
+  </symbol>
+
+  <!-- The five tiṇai flowers. 48×48 each. -->
+  <symbol id="flower-kurinji" viewBox="0 0 48 48">
+    <path d="M24 44V22" stroke="#5b7a3e" stroke-width="2"/>
+    <g fill="#6d6fc4">
+      <ellipse cx="24" cy="14" rx="5" ry="7"/>
+      <ellipse cx="16" cy="19" rx="4.5" ry="6" transform="rotate(-30 16 19)"/>
+      <ellipse cx="32" cy="19" rx="4.5" ry="6" transform="rotate(30 32 19)"/>
+      <ellipse cx="19" cy="27" rx="4" ry="5.5" transform="rotate(-20 19 27)"/>
+      <ellipse cx="29" cy="27" rx="4" ry="5.5" transform="rotate(20 29 27)"/>
+    </g>
+    <g fill="#a9abe8"><circle cx="24" cy="11" r="1.6"/><circle cx="16" cy="17" r="1.4"/><circle cx="32" cy="17" r="1.4"/></g>
+  </symbol>
+
+  <symbol id="flower-mullai" viewBox="0 0 48 48">
+    <g fill="#fffaf0" stroke="#d8c9a6" stroke-width=".8">
+      <path d="M24 24c-2-6-2-14 0-18 2 4 2 12 0 18z"/>
+      <path d="M24 24c-2-6-2-14 0-18 2 4 2 12 0 18z" transform="rotate(72 24 24)"/>
+      <path d="M24 24c-2-6-2-14 0-18 2 4 2 12 0 18z" transform="rotate(144 24 24)"/>
+      <path d="M24 24c-2-6-2-14 0-18 2 4 2 12 0 18z" transform="rotate(216 24 24)"/>
+      <path d="M24 24c-2-6-2-14 0-18 2 4 2 12 0 18z" transform="rotate(288 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="2.6" fill="#e7c55a"/>
+    <path d="M30 40c4-6 10-8 14-8-2 6-8 8-14 8z" fill="#5b7a3e"/>
+  </symbol>
+
+  <symbol id="flower-marutham" viewBox="0 0 48 48">
+    <g fill="#e39ab5" stroke="#c46f92" stroke-width=".7">
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z"/>
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z" transform="rotate(60 24 24)"/>
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z" transform="rotate(120 24 24)"/>
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z" transform="rotate(180 24 24)"/>
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z" transform="rotate(240 24 24)"/>
+      <path d="M24 24c-6-4-8-12-3-16 3 2 5 9 3 16z" transform="rotate(300 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="3.4" fill="#f2cf5a"/>
+  </symbol>
+
+  <symbol id="flower-neythal" viewBox="0 0 48 48">
+    <ellipse cx="24" cy="40" rx="18" ry="4" fill="#3f8a8a" opacity=".35"/>
+    <g fill="#5d8fd6" stroke="#3d6fb8" stroke-width=".7">
+      <path d="M24 34c-3-8-3-18 0-26 3 8 3 18 0 26z"/>
+      <path d="M24 34c-3-8-3-18 0-26 3 8 3 18 0 26z" transform="rotate(-35 24 34)"/>
+      <path d="M24 34c-3-8-3-18 0-26 3 8 3 18 0 26z" transform="rotate(35 24 34)"/>
+      <path d="M24 34c-3-8-3-18 0-26 3 8 3 18 0 26z" transform="rotate(-70 24 34)"/>
+      <path d="M24 34c-3-8-3-18 0-26 3 8 3 18 0 26z" transform="rotate(70 24 34)"/>
+    </g>
+    <circle cx="24" cy="30" r="3" fill="#f2cf5a"/>
+  </symbol>
+
+  <symbol id="flower-paalai" viewBox="0 0 48 48">
+    <g fill="#fbf4e2" stroke="#cfbf98" stroke-width=".8">
+      <path d="M24 24c3-5 10-9 15-7-3 5-10 8-15 7z"/>
+      <path d="M24 24c3-5 10-9 15-7-3 5-10 8-15 7z" transform="rotate(72 24 24)"/>
+      <path d="M24 24c3-5 10-9 15-7-3 5-10 8-15 7z" transform="rotate(144 24 24)"/>
+      <path d="M24 24c3-5 10-9 15-7-3 5-10 8-15 7z" transform="rotate(216 24 24)"/>
+      <path d="M24 24c3-5 10-9 15-7-3 5-10 8-15 7z" transform="rotate(288 24 24)"/>
+    </g>
+    <circle cx="24" cy="24" r="4" fill="none" stroke="#d9a03a" stroke-width="1.6" stroke-dasharray="1.5 1.5"/>
+    <circle cx="24" cy="24" r="1.8" fill="#9a4f2c"/>
+  </symbol>
+
+  <!-- யாழ், a bow-harp after Sangam descriptions. 64×64 -->
+  <symbol id="yazh" viewBox="0 0 64 64">
+    <path d="M14 52c-4-10 2-22 12-26l22-14c4-2 8 2 6 6L40 40c-4 10-16 16-26 12z" fill="url(#g-wood)"/>
+    <path d="M18 48 50 16" stroke="#3a2616" stroke-width="2.4"/>
+    <g stroke="#f2e4bf" stroke-width=".9" opacity=".9">
+      <path d="M20 44 26 28M24 46 32 26M28 46 38 22M32 44 44 20"/>
+    </g>
+    <circle cx="52" cy="13" r="3" fill="#d9a03a"/>
+  </symbol>
+
+  <!-- பறை, frame drum with stick. 64×64 -->
+  <symbol id="parai" viewBox="0 0 64 64">
+    <circle cx="30" cy="34" r="22" fill="url(#g-wood)"/>
+    <circle cx="30" cy="34" r="18" fill="#efdcb2"/>
+    <circle cx="30" cy="34" r="18" fill="none" stroke="#b4492e" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <path d="M46 8 58 4" stroke="#5f3b21" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- சங்கு, conch shell. 64×64 -->
+  <symbol id="conch" viewBox="0 0 64 64">
+    <path d="M10 40c0-16 14-30 30-30 8 0 14 4 14 10 0 8-8 10-8 16s6 10 2 16c-4 4-14 4-22 2-10-2-16-6-16-14z" fill="#fbf4e6" stroke="#c9b38a" stroke-width="1.4"/>
+    <path d="M22 38c4-10 14-16 22-14M20 46c8-6 18-8 26-6" stroke="#d9a796" stroke-width="1.4" fill="none"/>
+    <path d="M48 52c4 2 8 2 10 0" stroke="#c9b38a" stroke-width="1.4" fill="none"/>
+  </symbol>
+
+  <!-- Kolam corner ornament (pulli kolam: dots with a looping line). 64×64 -->
+  <symbol id="kolam-corner" viewBox="0 0 64 64">
+    <g fill="currentColor"><circle cx="12" cy="12" r="2"/><circle cx="32" cy="12" r="2"/><circle cx="12" cy="32" r="2"/><circle cx="32" cy="32" r="2"/><circle cx="52" cy="12" r="1.6"/><circle cx="12" cy="52" r="1.6"/></g>
+    <path d="M4 12c0-5 3-8 8-8s8 3 8 8-3 8-8 8M20 12c0-5 4-8 8-8s8 3 8 8-4 12-12 12-12 8-12 12 3 8 8 8 8-3 8-8M24 32c0 5 4 8 8 8s8-3 8-8-3-8-8-8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- Potsherd fragment (after Keezhadi finds), used as a "word fragment" tile backdrop. 96×48 -->
+  <symbol id="potsherd" viewBox="0 0 96 48">
+    <path d="M6 14 22 4l30 2 30-2 10 12-4 18-16 10-28-2-26 4L4 34z" fill="url(#g-clay)"/>
+    <path d="M10 18c20-4 50-6 76-2" stroke="#e8b08f" stroke-width="1" fill="none" opacity=".6"/>
+  </symbol>
+
+  <!-- A leaf-eating insect (silverfish), for the Mend craft. 48×24 -->
+  <symbol id="insect" viewBox="0 0 48 24">
+    <path d="M6 12c6-6 22-8 32-4 4 2 4 6 0 8-10 4-26 2-32-4z" fill="#8c8a83"/>
+    <path d="M38 9l8-5M38 15l8 5M6 12 1 8M6 12 1 16" stroke="#6c6a64" stroke-width="1.2" stroke-linecap="round"/>
+    <g stroke="#6c6a64" stroke-width=".8"><path d="M14 8v-4M20 7v-4M26 7V3M14 16v4M20 17v4M26 17v4"/></g>
+  </symbol>
+</svg>

@@ -1,55 +1,77 @@
 /*
- * Design tokens (CLAUDE.md §9.1). Pastels are surfaces only; text and focus use ink/ring.
+ * Design tokens — "olai" (palm-leaf) theme from Sangam-age materials (docs/PLAN-v2.md §2a):
+ * cooked palm leaf, sandal, soot ink, turmeric, kumkum (vermilion), indigo, laterite, betel leaf.
+ * Large areas stay pale and warm (owner dislikes harsh/dark shades); text uses ink/ink-muted/ring.
  * Contrast of every text token on every surface is asserted in tests/unit/contrast.test.ts.
- * Soft light is the default and deliberately ignores prefers-color-scheme.
+ * Variable names are kept from v1: --sky = Aram tint, --periwinkle = Porul tint,
+ * --blush = Inbam tint, --lavender = highlight.
  */
 :root,
 [data-theme="light"] {
-  --bg: #fbfcff;
-  --surface: #ffffff;
-  --sky: #cbf0f8;
-  --periwinkle: #aecbfa;
-  --lavender: #d7aefb;
-  --blush: #fdcfe8;
-  --ink: #2b3045;
-  --ink-muted: #434b63;
-  --ring: #4a5fb5;
-  --leaf: #fbf3dc;
-  --leaf-edge: #e9dcb6;
-  --line: #e4e8f2;
+  --bg: #f6eedb;
+  --surface: #fbf6e9;
+  --sky: #f3e1ad; /* Aram: turmeric wash */
+  --periwinkle: #e1e7c6; /* Porul: betel-leaf wash */
+  --lavender: #e9dcc0; /* highlight: sandal */
+  --blush: #f4d6c8; /* Inbam: kumkum wash */
+  --ink: #33261a;
+  --ink-muted: #56432f;
+  --ring: #8a3a1c;
+  --leaf: #f2e4bf;
+  --leaf-edge: #d2b77c;
+  --line: #e2d3b0;
+  --turmeric: #d9a03a;
+  --kumkum: #b4492e;
+  --indigo: #34507e;
+  --laterite: #9a4f2c;
+  --betel: #5b7a3e;
+  --lamp: #f2b84b;
   color-scheme: light;
 }
 
+/* Sandalwood: a warmer, lower-contrast paper for long reading. */
 [data-theme="sepia"] {
-  --bg: #f8f3e8;
-  --surface: #fffcf5;
-  --sky: #dcecea;
-  --periwinkle: #d3dcef;
-  --lavender: #e6d6f0;
-  --blush: #f5dde3;
-  --ink: #3a3027;
-  --ink-muted: #5f5243;
-  --ring: #6a4f8a;
-  --leaf: #f6e9c8;
-  --leaf-edge: #dfcb98;
-  --line: #e8dfcc;
+  --bg: #efe2c6;
+  --surface: #f6ecd6;
+  --sky: #ecd49b;
+  --periwinkle: #d9dcb6;
+  --lavender: #e2cfa9;
+  --blush: #ecc9b5;
+  --ink: #34261a;
+  --ink-muted: #54412d;
+  --ring: #7d3519;
+  --leaf: #ead8ab;
+  --leaf-edge: #c9a767;
+  --line: #dac7a0;
+  --turmeric: #c98f2c;
+  --kumkum: #a8432a;
+  --indigo: #2f4872;
+  --laterite: #8c4627;
+  --betel: #536f38;
+  --lamp: #eaa93a;
   color-scheme: light;
 }
 
-/* Opt-in only: desaturated slate-lavender, never black. */
+/* Lamplight: an oil-lamp evening — warm umber, never black. Opt-in. */
 [data-theme="dusk"] {
-  --bg: #45435a;
-  --surface: #4f4d66;
-  --sky: #4d6573;
-  --periwinkle: #55607e;
-  --lavender: #62557a;
-  --blush: #6d5468;
-  --ink: #f5f3fb;
-  --ink-muted: #e6e3f3;
-  --ring: #c9d4ff;
-  --leaf: #5a5770;
-  --leaf-edge: #6c6985;
-  --line: #5d5b76;
+  --bg: #4a3a2b;
+  --surface: #564432;
+  --sky: #6b5530;
+  --periwinkle: #55603a;
+  --lavender: #66513a;
+  --blush: #6e4636;
+  --ink: #fbf1dc;
+  --ink-muted: #ecdcbc;
+  --ring: #ffd58a;
+  --leaf: #6a5539;
+  --leaf-edge: #8a7048;
+  --line: #6a573f;
+  --turmeric: #f0b850;
+  --kumkum: #f08a68;
+  --indigo: #a9bde4;
+  --laterite: #e59a72;
+  --betel: #b5cf8f;
+  --lamp: #ffc861;
   color-scheme: dark;
 }
 
@@ -66,7 +88,8 @@
   --font-thai: "Noto Sans Thai", "Leelawadee UI", "Thonburi", sans-serif;
   --font-arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", "Tahoma", sans-serif;
 
-  --radius-leaf: 1.25rem 0.5rem 1.25rem 0.5rem;
+  /* Palm leaves are long strips with rounded, slightly uneven ends. */
+  --radius-leaf: 2.25rem 1.5rem 2.25rem 1.5rem / 1.25rem 1rem 1.25rem 1rem;
   --radius-card: 0.875rem;
   --radius-chip: 999px;
 
@@ -76,4 +99,15 @@
   --step-2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
   --step-3: clamp(1.55rem, 1.3rem + 1.2vw, 2.2rem);
   --poem: clamp(1.4rem, 1.05rem + 1.6vw, 2.15rem);
+
+  /* Palm-leaf fibre: fine horizontal veins, drawn with gradients (no image request). */
+  --leaf-fibre:
+    repeating-linear-gradient(
+      180deg,
+      rgba(120, 90, 40, 0.07) 0 1px,
+      transparent 1px 7px,
+      rgba(120, 90, 40, 0.04) 7px 8px,
+      transparent 8px 13px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(140, 100, 40, 0.08));
 }

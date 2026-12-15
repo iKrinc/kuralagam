@@ -5,3 +5,7 @@ allowBuilds:
   esbuild: false
   sharp: false
   unrs-resolver: false
+
+# Security overrides for dev-toolchain transitive dependencies (see docs/DECISIONS.md).
+overrides:
+  cross-spawn: ">=7.1.1 <8"

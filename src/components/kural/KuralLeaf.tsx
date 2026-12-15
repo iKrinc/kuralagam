@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 
 /**
- * The palm-leaf strip that carries a couplet: the one memorable element of the design.
- * Compound component: <KuralLeaf.Root tint> <KuralLeaf.Poem/> <KuralLeaf.Footer/> </KuralLeaf.Root>.
+ * The palm-leaf strip (ஓலை) that carries a couplet: fibre texture, the two binding holes of a
+ * Tamil manuscript, and a cord through the first hole coloured by book (Aram turmeric, Porul
+ * betel, Inbam kumkum). Compound: <KuralLeaf.Root tint> … <KuralLeaf.Footer/> </KuralLeaf.Root>.
  */
-const TINTS = { 1: "var(--sky)", 2: "var(--periwinkle)", 3: "var(--blush)" } as const;
-export type Tint = keyof typeof TINTS;
+const CORDS = { 1: "var(--turmeric)", 2: "var(--betel)", 3: "var(--kumkum)" } as const;
+export type Tint = keyof typeof CORDS;
 
 function Root({
   tint,
@@ -21,21 +22,22 @@ function Root({
   return (
     <figure
       aria-label={label}
-      className={`leaf relative overflow-hidden border border-leaf-edge bg-leaf text-ink shadow-[0_1px_0_var(--leaf-edge),0_12px_30px_-18px_rgba(43,48,69,0.35)] ${size === "lg" ? "px-6 py-8 sm:px-12 sm:py-10" : "px-5 py-5 sm:px-8"}`}
-      style={{ borderRadius: "var(--radius-leaf)" }}
+      className={`leaf olai text-ink ${size === "lg" ? "px-7 py-8 sm:px-14 sm:py-10" : "px-6 py-5 sm:px-10"}`}
     >
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 start-0 w-2"
-        style={{ background: TINTS[tint] }}
+        className="olai-hole start-[10%] top-6 sm:start-[14%]"
+        style={{ top: "1.4rem" }}
       />
       <span
         aria-hidden="true"
-        className="absolute start-[22%] top-3 size-2.5 rounded-full border border-leaf-edge bg-bg"
+        className="olai-hole end-[10%] sm:end-[14%]"
+        style={{ top: "1.4rem" }}
       />
       <span
         aria-hidden="true"
-        className="absolute end-[22%] top-3 size-2.5 rounded-full border border-leaf-edge bg-bg"
+        className="absolute start-[calc(10%+0.3rem)] top-0 h-6 w-[3px] rounded-full sm:start-[calc(14%+0.3rem)]"
+        style={{ background: CORDS[tint] }}
       />
       {children}
     </figure>

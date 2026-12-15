@@ -117,3 +117,16 @@ Dependency removed: `radix-ui` (native `<dialog>` gives focus trap, Esc and focu
 ## 2026-11-05 — Lang-scoped CSS uses attribute selectors
 
 `:lang(ta)` also matches every descendant, which re-set the poem's word spans to the sans face. Base rules now use `[lang|="xx"]` (and exact `[lang="ta"]` for the Tamil font, so `ta-Latn` transliteration keeps the Latin face).
+
+## 2026-12-15 — v2 direction: gamified learning, old-Tamil theme, multi-book (owner request)
+Full plan and research in docs/PLAN-v2.md. Key choices:
+- Learning is a craft game ("restore the palm-leaf library"), not multiple choice. Ink (XP) is earned for recalling leaves that are due (research on gamification misuse: points for activity cause grinding). Mistake budget: ≤ 3 slips still counts as remembered.
+- Forgiving daily lamp with one rest day per week; no leaderboards (no accounts, privacy, no loss-aversion pressure).
+- Theme replaced: pastel → "olai" palette from Sangam-age materials (palm leaf, sandal, soot ink, turmeric, kumkum, indigo, laterite, betel). Large areas stay pale and warm (owner's dislike of harsh/dark shades); all text tokens re-verified ≥ 4.5:1. Themes renamed Palm leaf / Sandalwood / Lamplight.
+- The five tiṇai (Tolkāppiyam) drive time-of-day ambience and the flower collectibles: the flower earned for restoring a bundle is the tiṇai of the hour you play.
+- Sounds are synthesised in the browser (yāḻ pluck via Karplus–Strong, paṟai, muracu, conch, bell, stylus scratch): no audio files or licences; mute on every game screen.
+- Sprites: one original SVG sheet (public/sprites/olai.svg). Lesson learned: an XML comment containing "--" made the whole sheet invalid; comments now avoid it.
+- Entrance animations start from a visible state so a paused/throttled animation can never hide content.
+
+## 2026-12-15 — Next.js 16.5.1 and a cross-spawn override
+Next 16.4.3 started refusing to build because of a published advisory; upgraded to 16.5.1 (released 2026-12-07, inside the release-age policy). `pnpm audit` then showed critical/high cross-spawn advisories in the ESLint toolchain (dev-only); fixed with a pnpm override to ≥ 7.1.1. Two moderate minimatch advisories remain in typescript-eslint (dev-only; fix needs a breaking major) — accepted until typescript-eslint updates.

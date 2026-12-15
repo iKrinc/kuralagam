@@ -1,0 +1,220 @@
+/* Game motion and palm-leaf materials (docs/PLAN-v2.md §3.4). Everything degrades to a plain
+   state under prefers-reduced-motion (handled globally, plus explicit fallbacks below). */
+
+@layer components {
+  /* A palm-leaf strip: fibre texture, two binding holes, uneven rounded ends. */
+  .olai {
+    position: relative;
+    background-color: var(--leaf);
+    background-image: var(--leaf-fibre);
+    border: 1px solid var(--leaf-edge);
+    border-radius: var(--radius-leaf);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -2px 6px rgba(120, 80, 30, 0.12),
+      0 14px 28px -20px rgba(60, 40, 20, 0.55);
+  }
+  .olai-hole {
+    position: absolute;
+    top: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: -0.375rem;
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: inset 0 1px 2px rgba(60, 40, 20, 0.45);
+  }
+
+  /* Incised but not yet inked: a pale groove. */
+  .carved {
+    color: color-mix(in oklab, var(--leaf-edge) 70%, var(--ink));
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.55),
+      0 -1px 0 rgba(90, 60, 20, 0.25);
+  }
+  /* Soot rubbed into the grooves: letters bloom into ink. */
+  .inked {
+    color: var(--ink);
+    animation: ink-bloom 700ms ease-out both;
+  }
+  .word-slot {
+    display: inline-block;
+    min-width: 3.5em;
+    border-bottom: 2px dotted color-mix(in oklab, var(--leaf-edge) 80%, var(--ink));
+    color: transparent;
+  }
+
+  /* A word tile, drawn as a potsherd or leaf fragment. */
+  .tile {
+    border-radius: 0.9rem 0.5rem 1rem 0.6rem;
+    background: color-mix(in oklab, var(--surface) 85%, var(--turmeric));
+    border: 1px solid var(--leaf-edge);
+    box-shadow: 0 3px 0 color-mix(in oklab, var(--leaf-edge) 70%, var(--ink));
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease,
+      opacity 200ms ease;
+  }
+  .tile:hover {
+    transform: translateY(-1px);
+  }
+  .tile:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--leaf-edge) 70%, var(--ink));
+  }
+  .tile[data-used="true"] {
+    opacity: 0;
+    transform: scale(0.85) translateY(-12px);
+    pointer-events: none;
+  }
+  .tile[data-hint="true"] {
+    animation: hint-glow 1.2s ease-in-out infinite;
+  }
+  .shake {
+    animation: shake 380ms ease;
+  }
+
+  .flicker {
+    transform-origin: 80% 50%;
+    animation: flicker 2.4s ease-in-out infinite;
+  }
+  .unfurl {
+    animation: unfurl 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .stamp {
+    animation: stamp 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .rise {
+    animation: rise 700ms ease-out both;
+  }
+  .dust {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--turmeric);
+    pointer-events: none;
+    animation: dust 900ms ease-out forwards;
+  }
+  .cord {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    animation: cord 800ms ease-out 150ms forwards;
+  }
+}
+
+@keyframes ink-bloom {
+  from {
+    color: color-mix(in oklab, var(--leaf-edge) 70%, var(--ink));
+    filter: blur(0.6px);
+  }
+  to {
+    color: var(--ink);
+    filter: none;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px) rotate(-1deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(1deg);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes hint-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 3px 0 var(--leaf-edge),
+      0 0 0 0 rgba(217, 160, 58, 0);
+  }
+  50% {
+    box-shadow:
+      0 3px 0 var(--leaf-edge),
+      0 0 0 6px rgba(217, 160, 58, 0.45);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.04, 0.97) rotate(-1.5deg);
+    opacity: 0.92;
+  }
+  60% {
+    transform: scale(0.97, 1.03) rotate(1deg);
+    opacity: 1;
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: scaleX(0.94);
+    opacity: 0.7;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes stamp {
+  from {
+    transform: scale(1.6) rotate(-14deg);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes dust {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx, 20px), var(--dy, -40px)) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes cord {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker,
+  .tile[data-hint="true"] {
+    animation: none;
+  }
+  .tile[data-hint="true"] {
+    outline: 3px dashed var(--turmeric);
+  }
+  .dust {
+    display: none;
+  }
+  .cord {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
