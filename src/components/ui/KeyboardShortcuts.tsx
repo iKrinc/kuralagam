@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog } from "radix-ui";
+import { Sheet } from "./Sheet";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n/use-t";
@@ -47,14 +47,9 @@ export function KeyboardShortcuts() {
   }, [router]);
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/30" />
-        <Dialog.Content className="fixed start-1/2 top-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-line bg-surface p-5 text-ink shadow-lg rtl:translate-x-1/2">
-          <Dialog.Title className="mb-3 font-semibold" style={{ fontSize: "var(--step-1)" }}>
-            {t("shortcuts.title")}
-          </Dialog.Title>
-          <Dialog.Description className="sr-only">{t("shortcuts.title")}</Dialog.Description>
+    <Sheet title={t("shortcuts.title")} open={open} onOpenChange={setOpen}>
+      {(close) => (
+        <div className="p-4">
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
             {SHORTCUTS.map(([key, label]) => (
               <div key={key} className="contents">
@@ -67,11 +62,15 @@ export function KeyboardShortcuts() {
               </div>
             ))}
           </dl>
-          <Dialog.Close className="tap mt-4 rounded-full bg-periwinkle px-5 font-semibold text-ink">
+          <button
+            type="button"
+            onClick={close}
+            className="tap mt-4 rounded-full bg-periwinkle px-5 font-semibold text-ink"
+          >
             {t("shortcuts.close")}
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </button>
+        </div>
+      )}
+    </Sheet>
   );
 }

@@ -108,3 +108,12 @@ Rejected: plain `'unsafe-inline'` (weaker); per-route header rules in vercel.jso
 ## 2026-11-05 — Other-language search after download: not yet
 
 Search covers Tamil, transliteration and English. Downloaded language packs work offline for reading, but are not yet added to the search index (CLAUDE.md §6.5 "join the search after download"). Partial; listed in the final report.
+
+## 2026-11-05 — JS budget: 130 KB is not reachable with the App Router; 176 KB shipped
+
+Measured first-load JS for /kural/1 (module scripts, gzip): ~129 KB is the Next.js/React runtime baseline (react-dom 72 KB, router 46 KB, turbopack runtime) before any app code. App code was cut from ~190 KB to ~46 KB by: (1) Zod Mini with named imports on the client (full Zod stays build-time only; a namespace import had defeated tree-shaking), (2) removing Radix UI in favour of the native `<dialog>` element, (3) moving constants out of the Zod schema module. The legacy polyfill chunk is `noModule` and never downloaded by modern browsers. Lighthouse performance is 95–100 on mobile and desktop. Rejected: switching framework (Astro/Preact would meet 130 KB but abandons the decided stack, CLAUDE.md §4).
+Dependency removed: `radix-ui` (native `<dialog>` gives focus trap, Esc and focus return with zero JS).
+
+## 2026-11-05 — Lang-scoped CSS uses attribute selectors
+
+`:lang(ta)` also matches every descendant, which re-set the poem's word spans to the sans face. Base rules now use `[lang|="xx"]` (and exact `[lang="ta"]` for the Tamil font, so `ta-Latn` transliteration keeps the Latin face).

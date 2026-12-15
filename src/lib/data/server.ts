@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cache } from "react";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import {
   KuralSchema,
   MeaningSchema,

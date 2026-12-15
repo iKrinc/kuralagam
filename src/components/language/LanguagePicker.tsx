@@ -1,11 +1,11 @@
 "use client";
 
-import { Popover } from "radix-ui";
 import { useId, useMemo, useState } from "react";
 import { useT } from "@/lib/i18n/use-t";
 import { LANGUAGES, MAX_SIDE_BY_SIDE, getLanguage, type Language } from "@/lib/languages";
 import { updatePrefs, usePrefs } from "@/lib/storage/prefs";
 import { Icon } from "@/components/ui/Icon";
+import { Sheet } from "@/components/ui/Sheet";
 
 /**
  * Searchable multi-select of meaning languages (up to three side by side), grouped by tier, names
@@ -43,27 +43,28 @@ export function LanguagePicker({
   };
 
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        className="tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-ink hover:bg-sky"
-        aria-label={`${t("meaning.language")}: ${selected.map((c) => getLanguage(c)?.englishName ?? c).join(", ")}`}
-      >
-        <Icon name="globe" />
-        <span lang={primary?.code}>{primary?.nativeName}</span>
-        {selected.length > 1 ? (
-          <span className="text-ink-muted">+{selected.length - 1}</span>
-        ) : null}
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          align="start"
-          sideOffset={8}
-          collisionPadding={12}
-          className="z-50 flex max-h-[min(70dvh,32rem)] w-[min(92vw,22rem)] flex-col rounded-2xl border border-line bg-surface text-ink shadow-lg"
+    <Sheet
+      title={t("lang.choose")}
+      trigger={(open) => (
+        <button
+          type="button"
+          onClick={open}
+          className="tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-ink hover:bg-sky"
+          aria-label={`${t("meaning.language")}: ${selected.map((c) => getLanguage(c)?.englishName ?? c).join(", ")}`}
         >
+          <Icon name="globe" />
+          <span lang={primary?.code}>{primary?.nativeName}</span>
+          {selected.length > 1 ? (
+            <span className="text-ink-muted">+{selected.length - 1}</span>
+          ) : null}
+        </button>
+      )}
+    >
+      {(close) => (
+        <>
           <div className="border-b border-line p-3">
-            <label htmlFor={searchId} className="mb-1 block font-semibold">
-              {t("lang.choose")}
+            <label htmlFor={searchId} className="sr-only">
+              {t("lang.search")}
             </label>
             <input
               id={searchId}
@@ -120,13 +121,17 @@ export function LanguagePicker({
               />
               {t("lang.showExperimental")}
             </label>
-            <Popover.Close className="tap rounded-full bg-periwinkle px-4 font-semibold text-ink">
+            <button
+              type="button"
+              onClick={close}
+              className="tap rounded-full bg-periwinkle px-4 font-semibold text-ink"
+            >
               {t("lang.done")}
-            </Popover.Close>
+            </button>
           </div>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+        </>
+      )}
+    </Sheet>
   );
 }
 

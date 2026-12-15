@@ -6,7 +6,7 @@
  * Fails if an inline event handler or javascript: URL appears in any page.
  */
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import {
   CHAPTER_COUNT,
@@ -97,6 +97,34 @@ function jsonLdFor(
   return null;
 }
 
+/**
+ * Next 16's static export writes route-segment prefetch payloads as nested folders
+ * (`browse/__next.browse/__PAGE__.txt`) but the client requests the flat, dotted name
+ * (`browse/__next.browse.__PAGE__.txt`). Static hosts serve files as they are, so write the flat
+ * copies too; otherwise every prefetch 404s and navigation falls back to full page loads.
+ */
+function flattenSegmentPayloads(dir: string): number {
+  let count = 0;
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (!statSync(path).isDirectory() || name === "_next") continue;
+    if (name.startsWith("__next.")) {
+      const walk = (sub: string, prefix: string) => {
+        for (const entry of readdirSync(sub)) {
+          const p = join(sub, entry);
+          if (statSync(p).isDirectory()) walk(p, `${prefix}.${entry}`);
+          else if (entry.endsWith(".txt")) {
+            copyFileSync(p, join(dir, `${prefix}.${entry}`));
+            count++;
+          }
+        }
+      };
+      walk(path, name);
+    } else count += flattenSegmentPayloads(path);
+  }
+  return count;
+}
+
 function buildServiceWorker(indexHtml: string, offlineHtml: string): void {
   const assets = new Set<string>([
     "/",
@@ -156,6 +184,7 @@ function main(): void {
   console.log(
     `CSP meta written to ${files.length} pages (${allHashes.size} distinct inline-script hashes)`,
   );
+  console.log(`flattened ${flattenSegmentPayloads(OUT)} route-segment payloads`);
   buildServiceWorker(
     readFileSync(join(OUT, "index.html"), "utf8"),
     readFileSync(join(OUT, "offline.html"), "utf8"),

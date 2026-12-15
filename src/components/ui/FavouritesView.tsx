@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { chapterOf, type Kural } from "@/lib/data/schema";
+import { chapterOf } from "@/lib/data/constants";
+import type { Kural } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
 import { loadChapterKurals } from "@/lib/search/client";
 import {

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { KURAL_COUNT } from "@/lib/data/schema";
+import { KURAL_COUNT } from "@/lib/data/constants";
 import { useT } from "@/lib/i18n/use-t";
 
 /** Number field that jumps to a kural; also works without JS by submitting to /search?q=<n>. */

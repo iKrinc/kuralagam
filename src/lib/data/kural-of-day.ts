@@ -1,4 +1,4 @@
-import { KURAL_COUNT } from "./schema";
+import { KURAL_COUNT } from "./constants";
 
 /**
  * Deterministic "Kural of the day": the same for everyone on a calendar day (UTC). Steps through

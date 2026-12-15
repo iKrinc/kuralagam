@@ -1,0 +1,29 @@
+name: Meaning or translation issue
+description: Report an error in a meaning or translation of a kural
+labels: [meaning]
+body:
+  - type: input
+    id: kural
+    attributes:
+      label: Kural number
+      placeholder: "1–1330"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language code
+      placeholder: "en, ta, hi, …"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source id
+      description: Shown under the meaning (for example kuralagam-plain-en).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true

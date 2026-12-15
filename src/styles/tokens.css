@@ -75,5 +75,5 @@
   --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
   --step-2: clamp(1.3rem, 1.18rem + 0.6vw, 1.6rem);
   --step-3: clamp(1.55rem, 1.3rem + 1.2vw, 2.2rem);
-  --poem: clamp(1.45rem, 1.05rem + 2.2vw, 2.6rem);
+  --poem: clamp(1.4rem, 1.05rem + 1.6vw, 2.15rem);
 }

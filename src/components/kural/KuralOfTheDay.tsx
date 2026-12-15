@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { z } from "zod";
 import { loadMeanings } from "@/lib/data/client";
 import { kuralOfTheDay } from "@/lib/data/kural-of-day";
-import { KuralSchema, chapterOf, type Kural } from "@/lib/data/schema";
+import { chapterOf } from "@/lib/data/constants";
+import { KuralsRT } from "@/lib/data/runtime-schemas";
+import type { Kural } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
 import { AudioSlot } from "@/components/audio/AudioSlot";
 import { KuralLeaf, type Tint } from "./KuralLeaf";
@@ -27,10 +28,7 @@ export function KuralOfTheDay({ initial }: { initial: Pick }) {
     let live = true;
     Promise.all([fetch(`/data/ta/${ch}.json`).then((r) => r.json()), loadMeanings("en", ch)])
       .then(([kurals, meanings]) => {
-        const kural = z
-          .array(KuralSchema)
-          .parse(kurals)
-          .find((k) => k.n === n);
+        const kural = KuralsRT.parse(kurals).find((k) => k.n === n);
         if (live && kural)
           setPick({ kural, meaning: meanings?.find((m) => m.n === n)?.text, paal: paalOf(ch) });
       })

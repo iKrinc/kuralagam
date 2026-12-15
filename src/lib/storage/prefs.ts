@@ -1,6 +1,6 @@
 "use client";
 
-import { z } from "zod";
+import { z, type Output } from "@/lib/zod-mini";
 import { MAX_SIDE_BY_SIDE, isLanguageCode } from "@/lib/languages";
 import { createPersistentStore, useStore } from "./persistent";
 
@@ -11,21 +11,21 @@ export type UiLang = (typeof UI_LANGS)[number];
 export const RATES = [0.75, 1, 1.25] as const;
 
 const PrefsSchema = z.object({
-  theme: z.enum(THEMES).catch("light"),
-  uiLang: z.enum(UI_LANGS).catch("en"),
+  theme: z.catch(z.enum(THEMES), "light"),
+  uiLang: z.catch(z.enum(UI_LANGS), "en"),
   /** Meaning languages, first is primary; empty means "not chosen yet" (use the navigator default). */
-  langs: z
-    .array(z.string())
-    .catch([])
-    .transform((l) => [...new Set(l.filter(isLanguageCode))].slice(0, MAX_SIDE_BY_SIDE)),
-  translit: z.boolean().catch(true),
-  experimental: z.boolean().catch(false),
-  rate: z
-    .number()
-    .catch(1)
-    .transform((r) => ((RATES as readonly number[]).includes(r) ? r : 1)),
+  langs: z.pipe(
+    z.catch(z.array(z.string()), []),
+    z.transform((l: string[]) => [...new Set(l.filter(isLanguageCode))].slice(0, MAX_SIDE_BY_SIDE)),
+  ),
+  translit: z.catch(z.boolean(), true),
+  experimental: z.catch(z.boolean(), false),
+  rate: z.pipe(
+    z.catch(z.number(), 1),
+    z.transform((r: number) => ((RATES as readonly number[]).includes(r) ? r : 1)),
+  ),
 });
-export type Prefs = z.infer<typeof PrefsSchema>;
+export type Prefs = Output<typeof PrefsSchema>;
 
 export const DEFAULT_PREFS: Prefs = {
   theme: "light",

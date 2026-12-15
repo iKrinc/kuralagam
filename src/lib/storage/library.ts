@@ -1,16 +1,16 @@
 "use client";
 
-import { z } from "zod";
-import { KURAL_COUNT } from "@/lib/data/schema";
+import { z } from "@/lib/zod-mini";
+import { KURAL_COUNT } from "@/lib/data/constants";
 import { createPersistentStore, useStore } from "./persistent";
 
-const KuralNumber = z.number().int().min(1).max(KURAL_COUNT);
+const KuralNumber = z.number().check(z.int(), z.minimum(1), z.maximum(KURAL_COUNT));
 
 /** Favourites: kural numbers, newest first. Local only; export/import as JSON. */
-const FavouritesSchema = z
-  .array(KuralNumber)
-  .max(KURAL_COUNT)
-  .transform((a) => [...new Set(a)]);
+const FavouritesSchema = z.pipe(
+  z.array(KuralNumber).check(z.maxLength(KURAL_COUNT)),
+  z.transform((a: number[]) => [...new Set(a)]),
+);
 export const favouritesStore = createPersistentStore<number[]>("favourites", FavouritesSchema, []);
 const EMPTY: number[] = [];
 
@@ -47,7 +47,7 @@ export function parseFavouritesFile(text: string, current: number[]): number[] |
 }
 
 /** Last kural read, for "Continue where you left off". */
-const LastReadSchema = z.object({ n: KuralNumber, at: z.number() }).nullable();
+const LastReadSchema = z.nullable(z.object({ n: KuralNumber, at: z.number() }));
 export const lastReadStore = createPersistentStore("last-read", LastReadSchema, null);
 
 export function useLastRead() {

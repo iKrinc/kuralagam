@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { KURAL_COUNT } from "@/lib/data/schema";
+import { KURAL_COUNT } from "@/lib/data/constants";
 import { useT } from "@/lib/i18n/use-t";
 import { useLastRead } from "@/lib/storage/library";
 import { Icon } from "./Icon";

@@ -38,45 +38,45 @@
   }
 
   /* Indic scripts need room above and below for vowel signs (CLAUDE.md §7). */
-  :lang(ta),
-  :lang(hi),
-  :lang(te),
-  :lang(ml),
-  :lang(kn),
-  :lang(mr),
-  :lang(gu),
-  :lang(bn),
-  :lang(pa),
-  :lang(or),
-  :lang(as),
-  :lang(ne),
-  :lang(si),
-  :lang(sa),
-  :lang(kok),
-  :lang(mai),
-  :lang(doi),
-  :lang(brx),
-  :lang(tcy),
-  :lang(my),
-  :lang(th) {
+  [lang|="ta"],
+  [lang|="hi"],
+  [lang|="te"],
+  [lang|="ml"],
+  [lang|="kn"],
+  [lang|="mr"],
+  [lang|="gu"],
+  [lang|="bn"],
+  [lang|="pa"],
+  [lang|="or"],
+  [lang|="as"],
+  [lang|="ne"],
+  [lang|="si"],
+  [lang|="sa"],
+  [lang|="kok"],
+  [lang|="mai"],
+  [lang|="doi"],
+  [lang|="brx"],
+  [lang|="tcy"],
+  [lang|="my"],
+  [lang|="th"] {
     line-height: 1.8;
   }
-  :lang(ta) {
+  [lang="ta"] {
     font-family: var(--font-ta-sans);
   }
-  :lang(zh),
-  :lang(ja),
-  :lang(ko) {
+  [lang|="zh"],
+  [lang|="ja"],
+  [lang|="ko"] {
     font-family: var(--font-cjk);
   }
-  :lang(th) {
+  [lang|="th"] {
     font-family: var(--font-thai);
   }
-  :lang(ar),
-  :lang(fa),
-  :lang(ur),
-  :lang(sd),
-  :lang(ks) {
+  [lang|="ar"],
+  [lang|="fa"],
+  [lang|="ur"],
+  [lang|="sd"],
+  [lang|="ks"] {
     font-family: var(--font-arabic);
     line-height: 1.9;
   }

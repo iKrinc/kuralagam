@@ -1,10 +1,9 @@
-import { z } from "zod";
+// Build-time schemas (full Zod). Browser code imports constants from ./constants, types from here
+// with `import type`, and runtime parsers from ./runtime-schemas, so full Zod never ships to clients.
+import { z } from "@/lib/zod";
+import { CHAPTER_COUNT, KURAL_COUNT, MAX_IYALS } from "./constants";
 
-export const KURAL_COUNT = 1330;
-export const CHAPTER_COUNT = 133;
-export const KURALS_PER_CHAPTER = 10;
-/** Traditionally nine iyals; the pinned source splits Porul into seven, giving 13. See DECISIONS.md. */
-export const MAX_IYALS = 13;
+export * from "./constants";
 
 const Paal = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
@@ -78,10 +77,3 @@ export const SourceSchema = z.strictObject({
   quality: z.enum(["verified", "standard", "experimental"]),
 });
 export type Source = z.infer<typeof SourceSchema>;
-
-export const chapterOf = (n: number): number => Math.ceil(n / KURALS_PER_CHAPTER);
-
-export const chapterRange = (c: number): [number, number] => [
-  KURALS_PER_CHAPTER * (c - 1) + 1,
-  KURALS_PER_CHAPTER * c,
-];

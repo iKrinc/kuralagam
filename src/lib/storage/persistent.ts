@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { z } from "zod";
+import type { Parser } from "@/lib/zod-mini";
 
 /**
  * A tiny external store backed by localStorage (CLAUDE.md §10): every read is Zod-parsed and
@@ -37,7 +37,7 @@ function safeWrite(key: string, value: string): boolean {
 
 export function createPersistentStore<T>(
   key: string,
-  schema: z.ZodType<T>,
+  schema: Parser<T>,
   fallback: T,
   maxBytes = 64 * 1024,
 ): PersistentStore<T> {

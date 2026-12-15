@@ -89,6 +89,7 @@ test("arrow keys move between kurals", async ({ page }) => {
 
 test("search finds a kural by Tamil word and by number", async ({ page }) => {
   await page.goto("/search");
+  await page.waitForLoadState("networkidle"); // hydrated, index fetched
   await page.getByRole("searchbox").fill("அகர");
   await expect(page.getByRole("link", { name: /Kural 1\b/u }).first()).toBeVisible();
   await page.getByRole("searchbox").fill("42");
@@ -99,7 +100,13 @@ test("favourites persist and corrupt storage is ignored", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.setItem("kuralagam:favourites", "{not json"));
   await page.goto("/kural/7");
-  await page.getByRole("button", { name: "Save to favourites" }).click();
+  await page.waitForLoadState("networkidle");
+  const save = page.getByRole("button", { name: /favourites/u });
+  // A click before hydration does nothing; retry until the toggle reports it is pressed.
+  await expect(async () => {
+    if ((await save.getAttribute("aria-pressed")) !== "true") await save.click();
+    await expect(save).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass();
   await page.goto("/favourites");
   await expect(page.getByText("Kural 7")).toBeVisible();
 });

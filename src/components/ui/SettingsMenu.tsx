@@ -1,6 +1,5 @@
 "use client";
 
-import { Popover } from "radix-ui";
 import { useEffect } from "react";
 import { useT } from "@/lib/i18n/use-t";
 import {
@@ -12,6 +11,7 @@ import {
   type UiLang,
 } from "@/lib/storage/prefs";
 import { Icon } from "./Icon";
+import { Sheet } from "./Sheet";
 
 const UI_LANG_NAMES: Record<UiLang, { name: string; lang: string }> = {
   en: { name: "English", lang: "en" },
@@ -34,19 +34,21 @@ export function SettingsMenu() {
   }, [theme, uiLang]);
 
   return (
-    <Popover.Root>
-      <Popover.Trigger
-        className="tap inline-flex items-center justify-center rounded-full border border-line bg-surface px-3 text-ink hover:bg-sky"
-        aria-label={t("nav.menu")}
-      >
-        <Icon name="globe" />
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
-          align="end"
-          sideOffset={8}
-          className="z-50 w-72 rounded-2xl border border-line bg-surface p-4 text-ink shadow-lg"
+    <Sheet
+      title={t("nav.menu")}
+      trigger={(open) => (
+        <button
+          type="button"
+          onClick={open}
+          className="tap inline-flex items-center justify-center rounded-full border border-line bg-surface px-3 text-ink hover:bg-sky"
+          aria-label={t("nav.menu")}
         >
+          <Icon name="globe" />
+        </button>
+      )}
+    >
+      {(close) => (
+        <div className="overflow-y-auto p-4">
           <fieldset>
             <legend className="mb-2 font-semibold">{t("settings.theme")}</legend>
             <div className="grid gap-1">
@@ -94,8 +96,15 @@ export function SettingsMenu() {
               ))}
             </div>
           </fieldset>
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+          <button
+            type="button"
+            onClick={close}
+            className="tap mt-4 rounded-full bg-periwinkle px-5 font-semibold text-ink"
+          >
+            {t("lang.done")}
+          </button>
+        </div>
+      )}
+    </Sheet>
   );
 }

@@ -2,16 +2,56 @@
 
 _The Thirukkural for everyone — read it, hear it, learn it._ · _எல்லோருக்குமான திருக்குறள்._
 
-A free, open, no-login, ad-free, tracking-free web app (installable PWA) for studying and sharing the Thirukkural. Work in progress; see `docs/PROGRESS.md`.
+A free, open web app (installable PWA) for reading, hearing and learning the **Thirukkural** — all 1,330 couplets of Thiruvalluvar in Tamil, with plain meanings in many languages. No login, no ads, no tracking, no cookies.
+
+| Phone                                                                | Desktop                                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home on a phone](docs/screenshots/home-mobile.png)                 | ![Kural page on desktop](docs/screenshots/kural-desktop.png)       |
+| ![Kural page in soft sepia](docs/screenshots/kural-sepia-mobile.png) | ![Chapter in soft dusk](docs/screenshots/chapter-dusk-desktop.png) |
+
+## Features
+
+- **The Tamil text, verified.** Rebuilt from three independent witnesses (tk120404, Project Madurai, Tamil Wikisource) by majority vote; every disagreement is published. Checksummed; CI fails if it changes without a recorded decision.
+- **Meanings** — the _Kuralagam Plain Meaning_ (short, modern, original; written with Claude and labelled as AI-written) in **Tamil and English**, and machine translations in **Hindi, Telugu, Malayalam and Kannada** for all 1,330 kurals. Up to three languages side by side. Every meaning shows its source, method and licence, with a one-click "report an issue".
+- **Read-aloud on the device** (Web Speech API): whole kural, single word, word by word with highlighting, the meaning, or everything. Controls appear only when the device can actually speak that language.
+- **Browse** by book → section → chapter; **search** in Tamil, transliteration, English or by number (works offline); **favourites** with JSON export/import; **study** flashcards and **quiz**; share links, copy, "save as image", print.
+- **Offline**: installable PWA; visited pages work offline; download any language for offline reading.
+- **Accessible**: WCAG 2.2 AA; keyboard shortcuts (`/` search, `←`/`→` previous/next, `?` help); screen-reader labels; reduced motion, high contrast and forced colours respected; soft light, sepia and dusk themes.
 
 ## Local setup
 
-```
+Requires Node 22+ (24 recommended). pnpm is used through Corepack, so no global install is needed.
+
+```bash
 corepack pnpm install
-corepack pnpm dev
-corepack pnpm test
+corepack pnpm dev          # http://localhost:3000
+corepack pnpm build        # validate data → build shards → static export in out/ → post-build (CSP, JSON-LD, service worker)
+corepack pnpm start        # serve out/ on http://localhost:4173 with production headers
+corepack pnpm test         # unit tests (Vitest)
+corepack pnpm test:e2e     # Playwright: Chromium, Firefox, WebKit × 5 viewports + axe
 ```
 
-## License
+Data scripts: `pnpm fetch:sources` (download pinned sources into `data/raw/`), `pnpm validate:data --rebuild` (rebuild and validate the canonical Tamil text), `pnpm build:data` (emit `public/data/`), `pnpm headers` (regenerate `vercel.json` and `public/_headers`).
 
-Code: MIT. Original meanings and translations: CC BY 4.0. Kural text: public domain. See `docs/SOURCES.md`.
+## Data and licensing
+
+| What                                                        | Licence               |
+| ----------------------------------------------------------- | --------------------- |
+| Code                                                        | MIT (`LICENSE`)       |
+| Kural text                                                  | Public domain         |
+| Kuralagam Plain Meaning and translations (`data/meanings/`) | CC BY 4.0             |
+| Fonts (Noto Serif/Sans Tamil, Atkinson Hyperlegible Next)   | SIL Open Font License |
+
+Modern copyrighted commentaries (Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi) are **not** used or shipped. Full provenance: [`docs/SOURCES.md`](docs/SOURCES.md). Every choice and trade-off: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## Contributing
+
+Corrections to meanings and new translations are very welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/TRANSLATION-GUIDE.md`](docs/TRANSLATION-GUIDE.md). The Tamil text itself is never edited by hand; report suspected errors with a source.
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Deploy](docs/DEPLOY.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Progress](docs/PROGRESS.md)
+
+## Credits
+
+Thiruvalluvar. The tk120404/thirukkural dataset, Project Madurai and the Tamil Wikisource community for the text witnesses. Google Noto and the Braille Institute (Atkinson Hyperlegible) for the fonts.

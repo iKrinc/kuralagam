@@ -1,6 +1,6 @@
 "use client";
 
-import { CHAPTER_COUNT } from "@/lib/data/schema";
+import { CHAPTER_COUNT } from "@/lib/data/constants";
 
 /** Cache shared with the service worker (scripts/sw.template.js), so downloaded packs work offline. */
 export const DATA_CACHE = "kuralagam-data-v1";

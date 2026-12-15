@@ -1,6 +1,6 @@
 "use client";
 
-import { z } from "zod";
+import { z } from "@/lib/zod-mini";
 import { createPersistentStore } from "@/lib/storage/persistent";
 
 /**
@@ -9,7 +9,7 @@ import { createPersistentStore } from "@/lib/storage/persistent";
  */
 export const UNAVAILABLE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-const Schema = z.record(z.string().max(16), z.number()).catch({});
+const Schema = z.catch(z.record(z.string().check(z.maxLength(16)), z.number()), {});
 export const unavailableStore = createPersistentStore<Record<string, number>>(
   "audio-unavailable",
   Schema,

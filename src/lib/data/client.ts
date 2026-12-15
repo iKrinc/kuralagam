@@ -1,7 +1,14 @@
 "use client";
 
-import { z } from "zod";
-import { MeaningSchema, SourceSchema, type Meaning, type Source } from "./schema";
+import { MeaningIndexRT, MeaningsRT, SourcesRT } from "./runtime-schemas";
+import type { Meaning, Source } from "./schema";
+import type { Parser } from "@/lib/zod-mini";
+
+function parseOrThrow<T>(schema: Parser<T>, json: unknown): T {
+  const r = schema.safeParse(json);
+  if (!r.success) throw new Error("invalid data shard");
+  return r.data;
+}
 
 /**
  * Fetches a same-origin JSON shard with retry and backoff (3 tries), parses it with Zod and
@@ -25,30 +32,29 @@ async function fetchWithRetry(url: string, tries = 3): Promise<unknown> {
   throw lastError;
 }
 
-function load<T>(url: string, schema: z.ZodType<T>): Promise<T | null> {
+function load<T>(url: string, schema: Parser<T>): Promise<T | null> {
   let pending = cache.get(url) as Promise<T | null> | undefined;
   if (!pending) {
-    pending = fetchWithRetry(url).then((json) => (json === null ? null : schema.parse(json)));
+    pending = fetchWithRetry(url).then((json) =>
+      json === null ? null : parseOrThrow(schema, json),
+    );
     pending.catch(() => cache.delete(url));
     cache.set(url, pending);
   }
   return pending;
 }
 
-const MeaningsSchema = z.array(MeaningSchema);
-const IndexSchema = z.record(z.string(), z.object({ chapters: z.array(z.number().int()) }));
-
 /** Meanings for one language and chapter; null when that language has no data for the chapter. */
 export function loadMeanings(lang: string, chapter: number): Promise<Meaning[] | null> {
-  return load(`/data/meaning/${encodeURIComponent(lang)}/${chapter}.json`, MeaningsSchema);
+  return load(`/data/meaning/${encodeURIComponent(lang)}/${chapter}.json`, MeaningsRT);
 }
 
 export function loadMeaningIndex(): Promise<Record<string, { chapters: number[] }> | null> {
-  return load("/data/meaning/index.json", IndexSchema);
+  return load("/data/meaning/index.json", MeaningIndexRT);
 }
 
 export function loadSources(): Promise<Source[] | null> {
-  return load("/data/sources.json", z.array(SourceSchema));
+  return load("/data/sources.json", SourcesRT);
 }
 
 /** Warm the next chapter after the current one is shown. */

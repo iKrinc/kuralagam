@@ -1,9 +1,9 @@
 "use client";
 
 import MiniSearch, { type SearchResult } from "minisearch";
-import { z } from "zod";
-import { KuralSchema, chapterOf, type Kural } from "@/lib/data/schema";
-import { KURAL_COUNT } from "@/lib/data/schema";
+import { KURAL_COUNT, chapterOf } from "@/lib/data/constants";
+import { KuralsRT } from "@/lib/data/runtime-schemas";
+import type { Kural } from "@/lib/data/schema";
 import { SEARCH_OPTIONS, type SearchDoc } from "./options";
 
 let index: Promise<MiniSearch<SearchDoc>> | null = null;
@@ -29,7 +29,7 @@ export function loadChapterKurals(ch: number): Promise<Kural[]> {
   if (!p) {
     p = fetch(`/data/ta/${ch}.json`)
       .then((r) => r.json())
-      .then((j) => z.array(KuralSchema).parse(j));
+      .then((j) => KuralsRT.parse(j));
     p.catch(() => shards.delete(ch));
     shards.set(ch, p);
   }
