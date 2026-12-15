@@ -202,6 +202,10 @@ export const en = {
   "tinai.neythal": "Neythal",
   "tinai.mullai": "Mullai",
   "tinai.kurinji": "Kurinji",
+  "script.label": "Read the Tamil in another script",
+  "script.none": "Tamil script only",
+  "script.note":
+    "The original Tamil sounds written letter for letter in {script}. This is not a translation. Tamil spelling does not mark voicing, so a letter such as க can sound as k or g.",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -414,6 +418,10 @@ export const ta: Dictionary = {
   "tinai.neythal": "நெய்தல்",
   "tinai.mullai": "முல்லை",
   "tinai.kurinji": "குறிஞ்சி",
+  "script.label": "தமிழை வேறு எழுத்தில் படி",
+  "script.none": "தமிழ் எழுத்து மட்டும்",
+  "script.note":
+    "மூலத் தமிழ் ஒலிகள் {script} எழுத்தில் எழுத்துக்கு எழுத்தாக. இது மொழிபெயர்ப்பு அல்ல.",
 };
 
 const DICTIONARIES: Record<string, Dictionary> = { en, ta };

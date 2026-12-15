@@ -172,9 +172,21 @@ importers:
       '@fontsource-variable/atkinson-hyperlegible-next':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/noto-sans-devanagari':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-sans-kannada':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-sans-malayalam':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/noto-sans-tamil':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/noto-sans-telugu':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/noto-serif-tamil':
         specifier: ^5.3.0
         version: 5.3.0
@@ -604,8 +616,20 @@ packages:
   '@fontsource-variable/atkinson-hyperlegible-next@5.3.0':
     resolution: {integrity: sha512-UnLzNUy1RWoLDfydAatP4NaRm99X/WbQEph7q/PymJnCFIOOwKOx3pBmp5ys8trO0dM+CKGuJgeZP9fAR4mQpA==}
 
+  '@fontsource-variable/noto-sans-devanagari@5.3.2':
+    resolution: {integrity: sha512-ofAB91kO8Nxt/FbV7GPXBN/KLSC9Gi49/b13jbLMmhYeSxxK+LyAVfiYigFtm0WE0VwAuAv5UMYK5dYxvhjWCQ==}
+
+  '@fontsource-variable/noto-sans-kannada@5.3.1':
+    resolution: {integrity: sha512-IcFacNOr2pTRWCfwO8Do6WVnPyHVLRvox3CMKcuQdmEGWKQfQtgyev5KxY59OKW65X6zz+59uHDwMRW00mzpLg==}
+
+  '@fontsource-variable/noto-sans-malayalam@5.3.1':
+    resolution: {integrity: sha512-y9PyFrpualuL3NRYykRio1Nw2BA8EMssuUJVcYQ5wj6wMrTJVWjncj0dxHcXCDl+PNQyl4iXllG3v56RUhIinQ==}
+
   '@fontsource-variable/noto-sans-tamil@5.3.0':
     resolution: {integrity: sha512-zyyajkRVJb7Uy6T2+ws2hR+0U7FnJqMfzakls3WgWNZ4ia0EFHLyFAHLZdUV5yiFzHufc701KOxktrwrI3J7FQ==}
+
+  '@fontsource-variable/noto-sans-telugu@5.3.1':
+    resolution: {integrity: sha512-6KKtX/y0NC8z9FqqE9oQdV53vCIxtfz8Vto+bdnCdVTmWKrHJDeyLMQwTNwkEtFh9tYzt4Wf9LhXp2OshH02kA==}
 
   '@fontsource-variable/noto-serif-tamil@5.3.0':
     resolution: {integrity: sha512-zo7vizxKzSX8TB1ln2Oql1j2W2S+3W33G24fgYIyOB5vNkl30F0GrX5b/KHCAMjC5+wOq1i1vC7OjtN3uOOR7A==}
@@ -3362,7 +3386,15 @@ snapshots:
 
   '@fontsource-variable/atkinson-hyperlegible-next@5.3.0': {}
 
+  '@fontsource-variable/noto-sans-devanagari@5.3.2': {}
+
+  '@fontsource-variable/noto-sans-kannada@5.3.1': {}
+
+  '@fontsource-variable/noto-sans-malayalam@5.3.1': {}
+
   '@fontsource-variable/noto-sans-tamil@5.3.0': {}
+
+  '@fontsource-variable/noto-sans-telugu@5.3.1': {}
 
   '@fontsource-variable/noto-serif-tamil@5.3.0': {}
 

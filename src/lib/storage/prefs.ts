@@ -21,6 +21,8 @@ const PrefsSchema = z.object({
   translit: z.catch(z.boolean(), true),
   experimental: z.catch(z.boolean(), false),
   sound: z.catch(z.boolean(), true),
+  /** Show the couplet also in another script (letter-for-letter Tamil). */
+  script: z.catch(z.enum(["none", "deva", "telu", "knda", "mlym", "latn"]), "none"),
   rate: z.pipe(
     z.catch(z.number(), 1),
     z.transform((r: number) => ((RATES as readonly number[]).includes(r) ? r : 1)),
@@ -35,6 +37,7 @@ export const DEFAULT_PREFS: Prefs = {
   translit: true,
   experimental: false,
   sound: true,
+  script: "none",
   rate: 1,
 };
 

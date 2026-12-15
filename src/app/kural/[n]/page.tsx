@@ -7,6 +7,7 @@ import { KuralLeaf, type Tint } from "@/components/kural/KuralLeaf";
 import { KuralPager } from "@/components/kural/KuralPager";
 import { KuralPoem } from "@/components/kural/KuralPoem";
 import { MeaningPanel } from "@/components/kural/MeaningPanel";
+import { ScriptView } from "@/components/kural/ScriptView";
 import { TranslitToggle } from "@/components/kural/TranslitToggle";
 import { AudioSlot } from "@/components/audio/AudioSlot";
 import { KURAL_COUNT, chapterOf } from "@/lib/data/schema";
@@ -99,6 +100,7 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
             </KuralLeaf.Footer>
           </KuralLeaf.Root>
         </div>
+        <ScriptView kural={kural} />
         <MeaningPanel n={n} chapter={kural.ch} english={english} sources={getSources()} />
         <KuralPager n={n} swipeTarget="poem-swipe" />
       </div>

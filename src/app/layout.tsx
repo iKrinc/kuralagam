@@ -1,6 +1,11 @@
 import "@fontsource-variable/noto-serif-tamil/wght.css";
 import "@fontsource-variable/noto-sans-tamil/wght.css";
 import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+// Other Indic scripts: unicode-range subsets, so each downloads only when that script is on screen.
+import "@fontsource-variable/noto-sans-devanagari/wght.css";
+import "@fontsource-variable/noto-sans-telugu/wght.css";
+import "@fontsource-variable/noto-sans-kannada/wght.css";
+import "@fontsource-variable/noto-sans-malayalam/wght.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
