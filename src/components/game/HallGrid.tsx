@@ -50,7 +50,6 @@ export function HallGrid({ halls, game }: { halls: Hall[]; game: GameState }) {
                   <Link
                     href={`/play/lesson?bundle=${c.n}`}
                     className={`card flex h-full flex-col gap-2 rounded-[var(--radius-card)] border p-3 text-ink no-underline transition hover:-translate-y-0.5 ${HALL_TINT[c.paal as 1 | 2 | 3]} ${restored ? "border-turmeric shadow-[0_0_0_2px_var(--turmeric)]" : "border-line"}`}
-                    aria-label={`${t("game.bundle", { n: c.n })}: ${c.ta}, ${c.en}. ${t("game.bundleProgress", { done: p.done })}`}
                   >
                     <Sprite
                       name="bundle"
@@ -61,6 +60,10 @@ export function HallGrid({ halls, game }: { halls: Hall[]; game: GameState }) {
                         {c.ta}
                       </span>
                       <span className="tabular-nums text-ink-muted">{c.n}</span>
+                    </span>
+                    {/* Visible text names the link (WCAG 2.5.3); these details are for screen readers. */}
+                    <span className="sr-only">
+                      {`, ${c.en}. ${t("game.bundleProgress", { done: p.done })}`}
                     </span>
                     <span className="flex gap-0.5" aria-hidden="true">
                       {Array.from({ length: 10 }, (_, i) => (

@@ -60,13 +60,15 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [ ] Final report
 
 ## v2 — Palm-leaf library (docs/PLAN-v2.md)
+
 - [x] Research: gamification, ancient Tamil land and culture, public data (audio, translations, TTS)
 - [x] Phase A: olai theme, sprite sheet, sound engine
 - [x] Phase B (part 1): game rules + store (mastery, spaced review, ink, ranks, lamp, tiṇai flowers, achievements), Etch and Mend crafts, Bind, lesson runner, summary, Library with halls and seals
 - [ ] Phase B (part 2): Echo, First letters, Read-across crafts; Kural-of-the-day ritual; library export/import
 - [x] Phase C: couplet in other scripts — Devanagari, Telugu, Kannada, Malayalam, ISO 15919 Latin (Bengali/Gujarati/Gurmukhi/Odia/Sinhala lack ழ ற ன and short e/o; deferred)
-- [ ] Phase D: LibriVox human Tamil audio per kural (timing pipeline + clips); owner to confirm what the ~7 s segment is
+- [~] Phase D: LibriVox human Tamil audio — download + alignment + Opus/Ogg pipeline built and unit-tested; clips held back (verified: false) until a listener checks them; review page still to build
 - [ ] Phase E: Pope 1886 English verse (verified against scans)
 - [ ] Phase F: more meaning languages (Tier 2, Tier 3)
 - [ ] Phase G: multi-book data model (data/works/<id>)
-- [ ] e2e + axe coverage for /play and lessons; Inbam tiṇai mapping
+- [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
+- [ ] Inbam hall arranged by tiṇai mood

@@ -119,7 +119,9 @@ Dependency removed: `radix-ui` (native `<dialog>` gives focus trap, Esc and focu
 `:lang(ta)` also matches every descendant, which re-set the poem's word spans to the sans face. Base rules now use `[lang|="xx"]` (and exact `[lang="ta"]` for the Tamil font, so `ta-Latn` transliteration keeps the Latin face).
 
 ## 2026-12-15 — v2 direction: gamified learning, old-Tamil theme, multi-book (owner request)
+
 Full plan and research in docs/PLAN-v2.md. Key choices:
+
 - Learning is a craft game ("restore the palm-leaf library"), not multiple choice. Ink (XP) is earned for recalling leaves that are due (research on gamification misuse: points for activity cause grinding). Mistake budget: ≤ 3 slips still counts as remembered.
 - Forgiving daily lamp with one rest day per week; no leaderboards (no accounts, privacy, no loss-aversion pressure).
 - Theme replaced: pastel → "olai" palette from Sangam-age materials (palm leaf, sandal, soot ink, turmeric, kumkum, indigo, laterite, betel). Large areas stay pale and warm (owner's dislike of harsh/dark shades); all text tokens re-verified ≥ 4.5:1. Themes renamed Palm leaf / Sandalwood / Lamplight.
@@ -129,4 +131,10 @@ Full plan and research in docs/PLAN-v2.md. Key choices:
 - Entrance animations start from a visible state so a paused/throttled animation can never hide content.
 
 ## 2026-12-15 — Next.js 16.5.1 and a cross-spawn override
+
 Next 16.4.3 started refusing to build because of a published advisory; upgraded to 16.5.1 (released 2026-12-07, inside the release-age policy). `pnpm audit` then showed critical/high cross-spawn advisories in the ESLint toolchain (dev-only); fixed with a pnpm override to ≥ 7.1.1. Two moderate minimatch advisories remain in typescript-eslint (dev-only; fix needs a breaking major) — accepted until typescript-eslint updates.
+
+## 2026-12-15 — Human Tamil audio: pipeline built, clips held back until verified
+Source: LibriVox "The 'Sacred' Kurral" read by Jothi Tharavant (Public Domain Mark 1.0), 133 chapter MP3s. `scripts/fetch-audio.ts` downloads them (data/raw/librivox, git-ignored); `scripts/audio-clips.ts` decodes each in headless Chromium, finds speech segments, aligns them to the ten couplets by dynamic programming (Tamil run length vs. syllable count at a per-chapter speaking rate, start anchored after the ~45–60 s LibriVox intro, end anchored before the short outro), encodes each couplet as Opus (WebCodecs, 24 kbps mono) and muxes Ogg Opus (~25–35 KB per kural).
+Why held back: on real chapters the spoken markers, split lines and the ~7 s segment after each couplet (probably Pope's English) make some block boundaries ambiguous; chapter 2 aligned kurals 1–2 correctly but put one boundary a segment off around kurals 3–4. Shipping a clip that plays the wrong couplet would break honest provenance (CLAUDE.md §3.2), so clips and timings are git-ignored and every entry carries `verified: false`. Next step: a listen-and-tick review page for a Tamil reader; only verified clips ship, as a fallback where the device has no Tamil voice.
+Rejected: shipping unverified clips; streaming chapter MP3s from archive.org at runtime (third-party request, CLAUDE.md §3.4).

@@ -18,3 +18,6 @@ public/sw.js.map
 public/data/
 .claude/
 .lighthouseci/
+# Auto-aligned audio clips stay local until a listener verifies them (docs/PLAN-v2.md §5).
+public/audio/
+data/audio/

@@ -10,6 +10,8 @@ const PAGES = [
   "/search?q=அறம்",
   "/favourites",
   "/study",
+  "/play",
+  "/play/lesson?bundle=1",
   "/quiz",
   "/about",
   "/privacy",
