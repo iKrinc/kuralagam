@@ -1,0 +1,634 @@
+{
+  "manual": [
+    {
+      "n": 38,
+      "from": "A stone it will be",
+      "to": "A stone 't will be",
+      "why": "All three scans print \"'t will\" (OCR: \"A stone 't will be to block the way\")."
+    },
+    {
+      "n": 362,
+      "from": "'I' will come",
+      "to": "'Twill come",
+      "why": "All three scans print \"'Twill come\"; \"'I' will\" is a transcription slip."
+    },
+    {
+      "n": 756,
+      "from": "kingdom's dues,",
+      "to": "kingdom's dues, The spoils of slaughtered foes: these are the royal revenues",
+      "why": "The transcription lacks the second line; all three scans print \"The spoils of slaughtered foes : these are the royal revenues.\""
+    },
+    {
+      "n": 825,
+      "from": "'its never;",
+      "to": "'tis never",
+      "why": "All three scans print \"'tis never just\"."
+    },
+    {
+      "n": 828,
+      "from": "weapon ten hidden",
+      "to": "weapon often hidden",
+      "why": "All three scans print \"weapon often hidden lies\"."
+    },
+    {
+      "n": 894,
+      "from": "Tis beck'ning",
+      "to": "'Tis beck'ning",
+      "why": "All three scans print \"'Tis\" with its apostrophe."
+    },
+    {
+      "n": 971,
+      "from": "'I 'ill lead",
+      "to": "'I'll lead",
+      "why": "Scans print \"I'll\" (OCR \"1 'll\"); \"'ill\" is a transcription slip."
+    },
+    {
+      "n": 1018,
+      "from": "asha med",
+      "to": "ashamed",
+      "why": "All three scans print \"ashamed\" as one word."
+    },
+    {
+      "n": 1093,
+      "from": "'its water",
+      "to": "'tis water",
+      "why": "All three scans print \"'tis water shed\"."
+    },
+    {
+      "n": 1168,
+      "from": "companing",
+      "to": "companion",
+      "why": "All three scans print \"her companion keeps\"."
+    }
+  ],
+  "decisions": {
+    "5": {
+      "replace@7:praised → praise": {
+        "accept": true,
+        "why": "All three scans print \"praise\" where the transcription has \"praised\"."
+      }
+    },
+    "9": {
+      "delete@16:all": {
+        "accept": false,
+        "why": "OCR misread \"all\" as \"$,11\"; the word is printed."
+      }
+    },
+    "15": {
+      "delete@9:aid": {
+        "accept": false,
+        "why": "Printed in the clearest scan (\"then timely aid supplies\"); the other OCRs lost it."
+      }
+    },
+    "42": {
+      "replace@17:held → help": {
+        "accept": true,
+        "why": "All three scans print \"help\" where the transcription has \"held\"."
+      }
+    },
+    "44": {
+      "replace@5:other, → others": {
+        "accept": true,
+        "why": "All three scans print \"others\" where the transcription has \"other,\"."
+      }
+    },
+    "57": {
+      "insert@8:a": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"Honour's a woman's safest guard\")"
+      }
+    },
+    "58": {
+      "insert@22:in": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"where gods in bliss abide\")"
+      }
+    },
+    "65": {
+      "replace@1:patent → parent": {
+        "accept": true,
+        "why": "All three scans print \"parent\" where the transcription has \"patent\"."
+      }
+    },
+    "88": {
+      "delete@12:cry,": {
+        "accept": false,
+        "why": "OCR cut the line end (\"they '11 cr\"); the word is printed."
+      },
+      "replace@11:they'll → they": {
+        "accept": false,
+        "why": "OCR read \"they'll\" as \"they '11\"."
+      }
+    },
+    "90": {
+      "insert@3:the": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"The flower of the 'Anicha'\")"
+      }
+    },
+    "126": {
+      "replace@10:world → worlds": {
+        "accept": true,
+        "why": "All three scans print \"worlds\" where the transcription has \"world\"."
+      }
+    },
+    "145": {
+      "replace@1:triflel' → trifle": {
+        "accept": true,
+        "why": "All three scans print \"trifle\" where the transcription has \"triflel'\"."
+      }
+    },
+    "146": {
+      "replace@2:ivades, → invades": {
+        "accept": true,
+        "why": "All three scans print \"invades\" where the transcription has \"ivades,\"."
+      }
+    },
+    "189": {
+      "replace@16:or → of": {
+        "accept": true,
+        "why": "All three scans print \"tales of slander\"."
+      }
+    },
+    "195": {
+      "delete@12:of": {
+        "accept": true,
+        "why": "All three scans print \"speak words devoid of sense\"; the transcription added \"of\"."
+      }
+    },
+    "218": {
+      "replace@3:fall, → fail": {
+        "accept": true,
+        "why": "All three scans print \"fail\" where the transcription has \"fall,\"."
+      }
+    },
+    "241": {
+      "insert@5:of": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"wealth of 'kindliness'\")"
+      }
+    },
+    "271": {
+      "replace@17:decide → deride": {
+        "accept": true,
+        "why": "All three scans print \"deride\" where the transcription has \"decide\"."
+      }
+    },
+    "282": {
+      "insert@8:the": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"man but the thought conceive\")"
+      }
+    },
+    "283": {
+      "replace@8:seems → seem": {
+        "accept": true,
+        "why": "All three scans print \"seem\" where the transcription has \"seems\"."
+      }
+    },
+    "311": {
+      "delete@10:secure,": {
+        "accept": false,
+        "why": "OCR lost the line end; the clearest scan's line is cut, not shorter."
+      }
+    },
+    "323": {
+      "replace@3:goods → good": {
+        "accept": true,
+        "why": "All three scans print \"good\" where the transcription has \"goods\"."
+      }
+    },
+    "328": {
+      "replace@14:staughter → slaughter": {
+        "accept": true,
+        "why": "All three scans print \"slaughter\" where the transcription has \"staughter\"."
+      }
+    },
+    "341": {
+      "replace@8:what, → that": {
+        "accept": true,
+        "why": "All three scans print \"that\" where the transcription has \"what,\"."
+      }
+    },
+    "359": {
+      "insert@13:and": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"Sorrow that clings and all destroys\")"
+      }
+    },
+    "378": {
+      "insert@2:might": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"The destitute might with ascetics merit share\")"
+      }
+    },
+    "388": {
+      "replace@14:people → peoples": {
+        "accept": true,
+        "why": "All three scans print \"peoples\" where the transcription has \"people\"."
+      }
+    },
+    "394": {
+      "replace@14:wonderous → wondrous": {
+        "accept": true,
+        "why": "All three scans print \"wondrous\" where the transcription has \"wonderous\"."
+      }
+    },
+    "411": {
+      "replace@6:be → by": {
+        "accept": true,
+        "why": "All three scans print \"acquired by ear attent\"."
+      }
+    },
+    "432": {
+      "replace@14:brith → birth": {
+        "accept": true,
+        "why": "All three scans print \"birth\" where the transcription has \"brith\"."
+      }
+    },
+    "436": {
+      "insert@15:the": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"to scan the faults of other men\")"
+      }
+    },
+    "443": {
+      "delete@0:To": {
+        "accept": false,
+        "why": "Printed in the clearest scan; the other OCRs lost the line start."
+      }
+    },
+    "455": {
+      "replace@10:no → on": {
+        "accept": true,
+        "why": "All three scans print \"Leaning on staff\"."
+      }
+    },
+    "461": {
+      "replace@13:than → then": {
+        "accept": true,
+        "why": "All three scans print \"then\" where the transcription has \"than\"."
+      }
+    },
+    "462": {
+      "replace@6:the → thy": {
+        "accept": true,
+        "why": "All three scans print \"thy\" where the transcription has \"the\"."
+      }
+    },
+    "487": {
+      "replace@2:once → ones": {
+        "accept": true,
+        "why": "All three scans print \"The glorious ones of wrath\"."
+      }
+    },
+    "491": {
+      "replace@5:depise → despise": {
+        "accept": true,
+        "why": "All three scans print \"despise\" where the transcription has \"depise\"."
+      }
+    },
+    "500": {
+      "delete@1:jackal": {
+        "accept": false,
+        "why": "OCR misread \"jackal slays\" as \"jackai^slays\"; the word is printed."
+      }
+    },
+    "506": {
+      "replace@8:of → or": {
+        "accept": true,
+        "why": "All three scans print \"no kith or kin\"."
+      }
+    },
+    "519": {
+      "replace@14:tolls → toils": {
+        "accept": true,
+        "why": "All three scans print \"toils\" where the transcription has \"tolls\"."
+      }
+    },
+    "531": {
+      "replace@3:it → if": {
+        "accept": true,
+        "why": "All three scans print \"if rapture of o'erweening gladness\"."
+      }
+    },
+    "566": {
+      "replace@4:speach → speech": {
+        "accept": true,
+        "why": "All three scans print \"speech\" where the transcription has \"speach\"."
+      }
+    },
+    "571": {
+      "insert@11:the": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"the world in happy state abides\")"
+      }
+    },
+    "574": {
+      "replace@3:of → to": {
+        "accept": true,
+        "why": "All three scans print \"The seeming eye to face\"."
+      }
+    },
+    "578": {
+      "insert@3:it": {
+        "accept": false,
+        "why": "Not in the clearest scan's line; an alignment artefact."
+      }
+    },
+    "596": {
+      "replace@7:loftly → lofty": {
+        "accept": true,
+        "why": "All three scans print \"lofty\" where the transcription has \"loftly\"."
+      }
+    },
+    "597": {
+      "replace@16:mind → mid": {
+        "accept": true,
+        "why": "All three scans print \"mid\" where the transcription has \"mind\"."
+      }
+    },
+    "600": {
+      "replace@7:excellance; → excellence": {
+        "accept": true,
+        "why": "All three scans print \"excellence\" where the transcription has \"excellance;\"."
+      }
+    },
+    "618": {
+      "insert@3:though": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"'Tis no reproach though unpropitious fate\")"
+      }
+    },
+    "671": {
+      "delete@0:The": {
+        "accept": true,
+        "why": "All three scans begin \"Resolve is counsel's end\"; the transcription added \"The\"."
+      }
+    },
+    "685": {
+      "delete@16:for": {
+        "accept": false,
+        "why": "Printed in the clearest scan (\"advantage for his lord\")."
+      }
+    },
+    "686": {
+      "delete@14:for": {
+        "accept": false,
+        "why": "Printed in the clearest scan (\"prepared for each emergency\")."
+      }
+    },
+    "690": {
+      "replace@9:To → The": {
+        "accept": true,
+        "why": "All three scans print \"The envoy gains\"."
+      }
+    },
+    "705": {
+      "replace@5:sings → signs": {
+        "accept": true,
+        "why": "All three scans print \"signs\" where the transcription has \"sings\"."
+      }
+    },
+    "728": {
+      "replace@11:man → men": {
+        "accept": true,
+        "why": "All three scans print \"men\" where the transcription has \"man\"."
+      }
+    },
+    "742": {
+      "insert@6:a": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"which owns a fount of waters\")"
+      }
+    },
+    "779": {
+      "insert@7:with": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"visits them with scorn\")"
+      }
+    },
+    "784": {
+      "replace@0:Nor → Not": {
+        "accept": true,
+        "why": "All three scans print \"Not\" where the transcription has \"Nor\"."
+      }
+    },
+    "795": {
+      "replace@4:friend → friends": {
+        "accept": true,
+        "why": "All three scans print \"friends\" where the transcription has \"friend\"."
+      }
+    },
+    "815": {
+      "replace@15:who → whose": {
+        "accept": true,
+        "why": "All three scans print \"whose\" where the transcription has \"who\"."
+      }
+    },
+    "829": {
+      "replace@16:slap → slay": {
+        "accept": true,
+        "why": "All three scans print \"slay\" where the transcription has \"slap\"."
+      }
+    },
+    "868": {
+      "insert@16:him will": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"none with him will kindred claim\")"
+      }
+    },
+    "885": {
+      "replace@5:hath → hate": {
+        "accept": true,
+        "why": "All three scans print \"hate\" where the transcription has \"hath\"."
+      }
+    },
+    "894": {
+      "replace@2:man → men": {
+        "accept": true,
+        "why": "All three scans print \"men\" where the transcription has \"man\"."
+      }
+    },
+    "900": {
+      "replace@5:the → they": {
+        "accept": true,
+        "why": "All three scans print \"they\" where the transcription has \"the\"."
+      }
+    },
+    "987": {
+      "insert@15:you": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"who work you ill you good repay\")"
+      }
+    },
+    "998": {
+      "delete@9:'Tis": {
+        "accept": false,
+        "why": "Printed in the clearest scan at the line start."
+      }
+    },
+    "1010": {
+      "replace@9:day, → dry": {
+        "accept": true,
+        "why": "All three scans print \"dry\" where the transcription has \"day,\"."
+      }
+    },
+    "1011": {
+      "replace@14:one → ones": {
+        "accept": true,
+        "why": "All three scans print \"ones\" where the transcription has \"one\"."
+      }
+    },
+    "1012": {
+      "replace@1:clothing, → clothes": {
+        "accept": true,
+        "why": "All three scans print \"clothes\" where the transcription has \"clothing,\"."
+      }
+    },
+    "1018": {
+      "replace@0:Though → Thou": {
+        "accept": true,
+        "why": "All three scans print \"Thou\" where the transcription has \"Though\"."
+      }
+    },
+    "1056": {
+      "replace@0:It → If": {
+        "accept": true,
+        "why": "All three scans print \"If those you find\"."
+      }
+    },
+    "1076": {
+      "replace@11:The → They": {
+        "accept": true,
+        "why": "All three scans print \"They\" where the transcription has \"The\"."
+      }
+    },
+    "1101": {
+      "delete@2:that": {
+        "accept": false,
+        "why": "OCR garbled \"joys that\" as \"joys^ ^'\"; not evidence of a different text."
+      }
+    },
+    "1117": {
+      "replace@7:sports → spots": {
+        "accept": true,
+        "why": "All three scans print \"spots\" where the transcription has \"sports\"."
+      }
+    },
+    "1162": {
+      "delete@11:I": {
+        "accept": false,
+        "why": "OCR read \"I\" as \"1\"."
+      }
+    },
+    "1166": {
+      "insert@3:a": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"A happy love 's a sea of joy\")"
+      }
+    },
+    "1187": {
+      "delete@0:I": {
+        "accept": false,
+        "why": "OCR read \"I\" as \"1\"."
+      }
+    },
+    "1201": {
+      "replace@9:palm-rice → palm-tree": {
+        "accept": true,
+        "why": "All three scans print \"palm-tree\" where the transcription has \"palm-rice\"."
+      }
+    },
+    "1208": {
+      "replace@6:It → Is": {
+        "accept": true,
+        "why": "All three scans print \"Is it not so?\"."
+      },
+      "replace@7:is → it": {
+        "accept": true,
+        "why": "All three scans print \"Is it not so?\"."
+      }
+    },
+    "1223": {
+      "replace@12:space → apace": {
+        "accept": true,
+        "why": "All three scans print \"apace\" where the transcription has \"space\"."
+      }
+    },
+    "1229": {
+      "replace@14:would → sound": {
+        "accept": true,
+        "why": "All three scans print \"sound\" where the transcription has \"would\"."
+      }
+    },
+    "1235": {
+      "delete@0:These": {
+        "accept": false,
+        "why": "OCR lost the line start; the clearest scan's line is cut."
+      },
+      "delete@10:The": {
+        "accept": false,
+        "why": "OCR lost the line start."
+      }
+    },
+    "1266": {
+      "delete@0:O": {
+        "accept": false,
+        "why": "OCR read \"O\" as \"0\"."
+      },
+      "delete@11:I'll": {
+        "accept": false,
+        "why": "OCR read \"I'll\" as \"1 '11\"."
+      }
+    },
+    "1268": {
+      "replace@7:devide → divide": {
+        "accept": true,
+        "why": "All three scans print \"divide\" where the transcription has \"devide\"."
+      }
+    },
+    "1273": {
+      "insert@20:that": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"some thought that cannot find a tongue\")"
+      }
+    },
+    "1275": {
+      "replace@14:raising → rising": {
+        "accept": true,
+        "why": "All three scans print \"rising\" where the transcription has \"raising\"."
+      }
+    },
+    "1295": {
+      "delete@6:I": {
+        "accept": false,
+        "why": "OCR read \"I\" as \"1\"."
+      }
+    },
+    "1306": {
+      "insert@4:as": {
+        "accept": true,
+        "why": "The scans print this word; the transcription dropped it. (\"Love without hatred is as ripened fruit\")"
+      }
+    },
+    "1319": {
+      "delete@12:'I": {
+        "accept": false,
+        "why": "OCR read \"'I\" as \"4 1\"."
+      }
+    },
+    "1329": {
+      "delete@14:O": {
+        "accept": false,
+        "why": "OCR read \"O\" as \"0\"."
+      }
+    }
+  },
+  "open": [
+    {
+      "n": 1301,
+      "note": "Transcription has \"profferred\"; OCR of two scans reads \"preferred\". Left as transcribed until someone checks the page image."
+    }
+  ]
+}

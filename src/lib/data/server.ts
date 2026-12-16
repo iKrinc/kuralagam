@@ -8,11 +8,13 @@ import {
   MeaningSchema,
   SourceSchema,
   StructureSchema,
+  TranslationFileSchema,
   chapterRange,
   type Kural,
   type Meaning,
   type Source,
   type Structure,
+  type Verse,
 } from "./schema";
 
 const DATA = join(process.cwd(), "data");
@@ -56,3 +58,15 @@ export function getChapterKurals(chapter: number): Kural[] {
 export function getMeaning(lang: string, n: number, chapter: number): Meaning | undefined {
   return getMeanings(lang, chapter).find((m) => m.n === n);
 }
+
+/** A verified verse translation (data/translations/<id>.json), by kural number. Empty if absent. */
+export const getTranslation = cache((id: string): Map<number, Verse> => {
+  try {
+    const file = TranslationFileSchema.parse(
+      JSON.parse(readFileSync(join(DATA, "translations", `${id}.json`), "utf8")),
+    );
+    return new Map(file.kurals.map((v) => [v.n, v]));
+  } catch {
+    return new Map();
+  }
+});

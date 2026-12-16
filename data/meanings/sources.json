@@ -70,5 +70,17 @@
     "url": "https://kuralagam.app/about",
     "method": "ai",
     "quality": "standard"
+  },
+  {
+    "id": "pope-1886-en",
+    "lang": "en",
+    "kind": "translation",
+    "author": "G. U. Pope",
+    "work": "The 'Sacred' Kurral of Tiruvalluva-Nayanar (1886), English verse",
+    "year": 1886,
+    "license": "Public domain",
+    "url": "https://archive.org/details/tiruvalluvanayan00tiruuoft",
+    "method": "human",
+    "quality": "verified"
   }
 ]

@@ -13,6 +13,7 @@ A free, open web app (installable PWA) for reading, hearing and learning the **T
 
 - **The Tamil text, verified.** Rebuilt from three independent witnesses (tk120404, Project Madurai, Tamil Wikisource) by majority vote; every disagreement is published. Checksummed; CI fails if it changes without a recorded decision.
 - **Meanings** — the _Kuralagam Plain Meaning_ (short, modern, original; written with Claude and labelled as AI-written) in **Tamil and English**, and machine translations in **Hindi, Telugu, Malayalam and Kannada** for all 1,330 kurals. Up to three languages side by side. Every meaning shows its source, method and licence, with a one-click "report an issue".
+- **G. U. Pope's English verse (1886)** under every kural, in Pope's own lines — a public-domain human translation, checked word by word against three scans of the printed book before it was allowed to ship.
 - **Read-aloud on the device** (Web Speech API): whole kural, single word, word by word with highlighting, the meaning, or everything. Controls appear only when the device can actually speak that language.
 - **Browse** by book → section → chapter; **search** in Tamil, transliteration, English or by number (works offline); **favourites** with JSON export/import; **study** flashcards and **quiz**; share links, copy, "save as image", print.
 - **Offline**: installable PWA; visited pages work offline; download any language for offline reading.
@@ -40,6 +41,7 @@ Data scripts: `pnpm fetch:sources` (download pinned sources into `data/raw/`), `
 | Code                                                        | MIT (`LICENSE`)       |
 | Kural text                                                  | Public domain         |
 | Kuralagam Plain Meaning and translations (`data/meanings/`) | CC BY 4.0             |
+| G. U. Pope's 1886 English verse (`data/translations/`)      | Public domain         |
 | Fonts (Noto Serif/Sans Tamil, Atkinson Hyperlegible Next)   | SIL Open Font License |
 
 Modern copyrighted commentaries (Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi) are **not** used or shipped. Full provenance: [`docs/SOURCES.md`](docs/SOURCES.md). Every choice and trade-off: [`docs/DECISIONS.md`](docs/DECISIONS.md).

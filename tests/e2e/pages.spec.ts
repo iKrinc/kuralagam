@@ -81,6 +81,23 @@ test("kural page pre-renders Tamil, transliteration and English meaning without 
   await context.close();
 });
 
+test("Pope's 1886 verse is in the static page, in his lines, labelled as a human translation", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/kural/11");
+  const verse = page.getByRole("region", { name: /G\. U\. Pope, 1886/u });
+  const quote = verse.locator('blockquote[lang="en"]');
+  await expect(quote.locator("span")).toHaveText([
+    "The world its course maintains through life that rain unfailing gives;",
+    "Thus rain is known the true ambrosial food of all that lives.",
+  ]);
+  await expect(verse.getByText("Public domain")).toBeVisible();
+  await expect(verse.getByText("Written with AI")).toHaveCount(0);
+  await context.close();
+});
+
 test("arrow keys move between kurals", async ({ page }) => {
   await page.goto("/kural/5");
   await page.locator("body").press("ArrowRight");

@@ -77,3 +77,18 @@ export const SourceSchema = z.strictObject({
   quality: z.enum(["verified", "standard", "experimental"]),
 });
 export type Source = z.infer<typeof SourceSchema>;
+
+/** A verse translation of one kural, in the translator's own lines (2, or 4 for a quatrain). */
+export const VerseSchema = z.strictObject({
+  n: z.number().int().min(1).max(KURAL_COUNT),
+  lines: z.array(z.string().min(1).max(200)).min(2).max(4),
+});
+export type Verse = z.infer<typeof VerseSchema>;
+
+/** data/translations/<id>.json: one human translation, checked against the printed book. */
+export const TranslationFileSchema = z.strictObject({
+  source: z.string().min(1),
+  count: z.number().int().min(1).max(KURAL_COUNT),
+  kurals: z.array(VerseSchema).min(1).max(KURAL_COUNT),
+});
+export type TranslationFile = z.infer<typeof TranslationFileSchema>;

@@ -3,7 +3,12 @@ import { join } from "node:path";
 import type { Kural, Structure } from "../../src/lib/data/schema";
 import { findTextProblems, isTamilLine } from "../../src/lib/data/text";
 import { majority, extractCouplets, normaliseLine } from "./parse-sources";
-import { validateKurals, validateMeanings, validateStructure } from "./validate";
+import {
+  validateKurals,
+  validateMeanings,
+  validateStructure,
+  validateTranslation,
+} from "./validate";
 
 const root = process.cwd();
 const kurals = JSON.parse(
@@ -181,5 +186,50 @@ describe("source parsing", () => {
       pref,
     );
     expect(tie?.text).toBe("இ");
+  });
+});
+
+describe("validateTranslation", () => {
+  const ids = new Set(["pope-1886-en"]);
+  const file = (kurals: unknown[]) => ({ source: "pope-1886-en", count: kurals.length, kurals });
+
+  it("accepts verse in two or four lines and reports partial coverage", () => {
+    const r = validateTranslation(
+      file([
+        {
+          n: 1,
+          lines: ["A, as its first of letters, every speech maintains;", "The world's domains"],
+        },
+        { n: 2, lines: ["one", "two", "three", "four"] },
+      ]),
+      ids,
+      "t",
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual(["t: 2/1330 kurals"]);
+  });
+
+  it("rejects unknown sources, bad order, a single line, and hidden characters", () => {
+    expect(validateTranslation({ ...file([]), source: "x" }, ids, "t").errors[0]).toMatch(
+      /kurals/u,
+    );
+    const bad = validateTranslation(
+      {
+        source: "nobody",
+        count: 2,
+        kurals: [
+          { n: 5, lines: ["a", "b"] },
+          { n: 3, lines: ["a\u202Eb", "c"] },
+        ],
+      },
+      ids,
+      "t",
+    );
+    expect(bad.errors.join("\n")).toMatch(/unknown source/u);
+    expect(bad.errors.join("\n")).toMatch(/out of order/u);
+    expect(bad.errors.join("\n")).toMatch(/kural 3/u);
+    expect(
+      validateTranslation(file([{ n: 1, lines: ["only one"] }]), ids, "t").errors,
+    ).toHaveLength(1);
   });
 });

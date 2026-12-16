@@ -56,6 +56,10 @@ export const en = {
     "This meaning was written with Claude, an AI model, for Kuralagam. It may contain errors.",
   "meaning.experimental": "Machine translation, may contain errors. Help improve it.",
   "meaning.report": "Report an issue with this meaning",
+  "verse.title": "In verse · {author}, {year}",
+  "verse.checked":
+    "A public-domain English verse translation, checked word by word against three scans of the printed book.",
+  "verse.scan": "See the 1886 book (Internet Archive)",
   "lang.choose": "Choose languages",
   "lang.search": "Find a language",
   "lang.selectedCount": "{count} of {max} selected",
@@ -341,6 +345,10 @@ export const ta: Dictionary = {
     "இந்தப் பொருள் குறளகத்துக்காக Claude என்ற செயற்கை நுண்ணறிவு மாதிரியுடன் எழுதப்பட்டது. இதில் பிழைகள் இருக்கலாம்.",
   "meaning.experimental": "இயந்திர மொழிபெயர்ப்பு; பிழைகள் இருக்கலாம். மேம்படுத்த உதவுங்கள்.",
   "meaning.report": "இந்தப் பொருளில் பிழையைத் தெரிவி",
+  "verse.title": "செய்யுள் மொழிபெயர்ப்பு · {author}, {year}",
+  "verse.checked":
+    "பொது உரிமையில் உள்ள ஆங்கிலச் செய்யுள் மொழிபெயர்ப்பு; அச்சிட்ட நூலின் மூன்று படிகளுடன் சொல்லுக்குச் சொல் சரிபார்க்கப்பட்டது.",
+  "verse.scan": "1886 நூலைப் பார்க்க (Internet Archive)",
   "lang.choose": "மொழிகளைத் தேர்ந்தெடு",
   "lang.search": "மொழியைத் தேடு",
   "lang.selectedCount": "{max} இல் {count} தேர்வு",

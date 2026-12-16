@@ -27,7 +27,8 @@
     "audio:fetch": "tsx scripts/fetch-audio.ts",
     "audio:align": "tsx scripts/audio-align.ts",
     "audio:review": "tsx scripts/audio-review.ts",
-    "audio:apply": "tsx scripts/audio-apply.ts"
+    "audio:apply": "tsx scripts/audio-apply.ts",
+    "pope:verify": "tsx scripts/pope-verify.ts"
   },
   "browserslist": [
     "chrome >= 100",

@@ -32,7 +32,13 @@ import {
   titleKey,
   type Couplet,
 } from "./lib/parse-sources";
-import { validateKurals, validateMeanings, validateStructure, type Report } from "./lib/validate";
+import {
+  validateKurals,
+  validateMeanings,
+  validateStructure,
+  validateTranslation,
+  type Report,
+} from "./lib/validate";
 
 const ROOT = process.cwd();
 const RAW = join(ROOT, "data", "raw");
@@ -344,6 +350,24 @@ function validateMeaningTree(): Report {
   return { errors, warnings };
 }
 
+function validateTranslations(): Report {
+  const dir = join(ROOT, "data", "translations");
+  if (!existsSync(dir)) return { errors: [], warnings: [] };
+  const sources = z.array(SourceSchema).parse(readJson(join(MEANINGS, "sources.json")));
+  const ids = new Set(sources.filter((s) => s.kind === "translation").map((s) => s.id));
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  // Review notes and reports sit beside the data; only <id>.json files are translations.
+  for (const f of readdirSync(dir).filter(
+    (f) => /^[a-z0-9-]+\.json$/u.test(f) && !f.includes("review"),
+  )) {
+    const r = validateTranslation(readJson(join(dir, f)), ids, `translations/${f}`);
+    errors.push(...r.errors);
+    warnings.push(...r.warnings);
+  }
+  return { errors, warnings };
+}
+
 function validateChecksums(): Report {
   const errors: string[] = [];
   if (!existsSync(CHECKSUMS)) return { errors: ["data/CHECKSUMS.txt missing"], warnings: [] };
@@ -365,6 +389,7 @@ const reports: [string, Report][] = [
   ["structure", validateStructure(readJson(join(CANON, "structure.json")))],
   ["kurals", validateKurals(readJson(join(CANON, "kurals.ta.json")))],
   ["meanings", validateMeaningTree()],
+  ["translations", validateTranslations()],
   ["checksums", validateChecksums()],
 ];
 let failed = false;

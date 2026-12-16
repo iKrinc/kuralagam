@@ -8,6 +8,7 @@ import { KuralPager } from "@/components/kural/KuralPager";
 import { KuralPoem } from "@/components/kural/KuralPoem";
 import { MeaningPanel } from "@/components/kural/MeaningPanel";
 import { ScriptView } from "@/components/kural/ScriptView";
+import { TranslationVerse } from "@/components/kural/TranslationVerse";
 import { TranslitToggle } from "@/components/kural/TranslitToggle";
 import { AudioSlot } from "@/components/audio/AudioSlot";
 import { HumanRecitation } from "@/components/audio/HumanRecitation";
@@ -18,10 +19,14 @@ import {
   getMeaning,
   getSources,
   getStructure,
+  getTranslation,
 } from "@/lib/data/server";
 import { Msg } from "@/lib/i18n/use-t";
 
 export const dynamicParams = false;
+
+/** G. U. Pope's 1886 English verse, verified against scans (docs/SOURCES.md, Phase E). */
+const POPE = "pope-1886-en";
 
 export function generateStaticParams() {
   return Array.from({ length: KURAL_COUNT }, (_, i) => ({ n: String(i + 1) }));
@@ -57,6 +62,7 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
   const chapter = structure.chapters[kural.ch - 1]!;
   const english = getMeaning("en", n, kural.ch);
   const siblings = getChapterKurals(kural.ch);
+  const sources = getSources();
 
   return (
     <div className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)_16rem] xl:gap-10">
@@ -103,7 +109,11 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
           </KuralLeaf.Root>
         </div>
         <ScriptView kural={kural} />
-        <MeaningPanel n={n} chapter={kural.ch} english={english} sources={getSources()} />
+        <MeaningPanel n={n} chapter={kural.ch} english={english} sources={sources} />
+        <TranslationVerse
+          verse={getTranslation(POPE).get(n)}
+          source={sources.find((s) => s.id === POPE)}
+        />
         <KuralPager n={n} swipeTarget="poem-swipe" />
       </div>
 

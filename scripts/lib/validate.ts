@@ -6,6 +6,7 @@ import {
   KuralSchema,
   MeaningSchema,
   StructureSchema,
+  TranslationFileSchema,
   chapterOf,
   chapterRange,
   type Kural,
@@ -139,4 +140,44 @@ export function validateMeanings(
   for (const n of got)
     if (!expected.includes(n)) errors.push(`${label}: kural ${n} does not belong here`);
   return { errors, warnings: [] };
+}
+
+/**
+ * A verse translation file (data/translations/<id>.json): known source, kurals in order with no
+ * duplicates, and every line passes the same text rules as meanings (§6.6). Partial coverage is
+ * allowed (a translator may cover some books only) but reported.
+ */
+export function validateTranslation(
+  input: unknown,
+  sourceIds: ReadonlySet<string>,
+  label: string,
+): Report {
+  const parsed = TranslationFileSchema.safeParse(input);
+  if (!parsed.success)
+    return {
+      errors: [
+        `${label}: ${parsed.error.issues
+          .slice(0, 5)
+          .map((x) => `${x.path.join(".")} ${x.message}`)
+          .join("; ")}`,
+      ],
+      warnings: [],
+    };
+  const { source, count, kurals } = parsed.data;
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  if (!sourceIds.has(source)) errors.push(`${label}: unknown source "${source}"`);
+  if (count !== kurals.length) errors.push(`${label}: count ${count} but ${kurals.length} kurals`);
+  let prev = 0;
+  for (const v of kurals) {
+    if (v.n <= prev) errors.push(`${label}: kural ${v.n} out of order or duplicated`);
+    prev = v.n;
+    for (const line of v.lines) {
+      for (const p of findTextProblems(line)) errors.push(`${label}: kural ${v.n}: ${p}`);
+      if (line.normalize("NFC") !== line) errors.push(`${label}: kural ${v.n}: not NFC`);
+    }
+  }
+  if (kurals.length !== KURAL_COUNT)
+    warnings.push(`${label}: ${kurals.length}/${KURAL_COUNT} kurals`);
+  return { errors, warnings };
 }

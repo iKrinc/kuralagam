@@ -42,7 +42,23 @@ Lines decided without a two-source majority:
 | kuralagam-plain-ta                | Tamil                             | plain-meaning | ai (Claude), as above                                                                                    | standard | CC BY 4.0 |
 | kuralagam-mt-hi / -te / -ml / -kn | Hindi, Telugu, Malayalam, Kannada | translation   | ai (Claude) from the Tamil kural + English and Tamil plain meanings                                      | standard | CC BY 4.0 |
 
-Not shipped (licence not verified or known restrictive): Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi commentaries; CICT translations; all commentary/translation fields in tk120404. Public-domain translations (Pope 1886, Drew & Lazarus, V. V. S. Aiyar 1916) are **not yet shipped**: no source has been matched against the real printed text yet (CLAUDE.md §6.3).
+## Translations (human, public domain)
+
+| Id           | Language | Work                                                            | Year | Method | Quality  | License       |
+| ------------ | -------- | --------------------------------------------------------------- | ---- | ------ | -------- | ------------- |
+| pope-1886-en | English  | G. U. Pope, _The 'Sacred' Kurral of Tiruvalluva-Nayanar_, verse | 1886 | human  | verified | Public domain |
+
+How it was verified (details and the rules in docs/DECISIONS.md, 2026-12-16): the words come from the `couplet` field of tk120404/thirukkural (pinned commit above), which is shipped **only after** a word-by-word check against OCR of three scans of the printed book. Retrieved 2026-12-16; SHA-256 of the OCR files as downloaded:
+
+| Witness                                                | Internet Archive item                                  | OCR file SHA-256                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------ |
+| 1886, University of Toronto copy                       | https://archive.org/details/tiruvalluvanayan00tiruuoft | `234504503553c4c8260298680a06ecb9535e0a5a6d957e166e8683162ee34011` |
+| 1886, Digital Library of India copy                    | https://archive.org/details/in.ernet.dli.2015.43871    | `bd6a4000e43e46c9978b91482674b1586f34cf7edb7a4c031801c2f92a62898d` |
+| 1980 photographic reprint (Asian Educational Services) | https://archive.org/details/sacredkurralofti00revg     | `cd9ea66fc9ac41fc2b28b476ca206606bafcb662c2bc2bdb1b9342e9bedfc23f` |
+
+Result: 1,330 / 1,330 couplets verified; 74 corrections accepted from the scans and 10 read from them by hand, each with its reason in `data/translations/pope-review.json`; per-kural scores in `data/translations/pope-1886-en.report.json`. Open: kural 1301 ("profferred" in the transcription, "preferred" in OCR) awaits a look at the page image. Pope's prose notes, introduction and lexicon are not shipped.
+
+Not shipped (licence not verified or known restrictive): Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi commentaries; CICT translations; all commentary/translation fields in tk120404. Pope's 1886 verse ships after verification (below). Drew & Lazarus and V. V. S. Aiyar (1916) are **not yet shipped**: no source has been matched against their printed text yet (CLAUDE.md §6.3).
 
 ### Interpretive choices in disputed couplets (plain meanings)
 

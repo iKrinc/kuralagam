@@ -3,7 +3,11 @@
     "collect": {
       "startServerCommand": "node scripts/serve-static.mjs out 4173",
       "startServerReadyPattern": "Serving",
-      "url": ["http://localhost:4173/", "http://localhost:4173/kural/1", "http://localhost:4173/browse"],
+      "url": [
+        "http://localhost:4173/",
+        "http://localhost:4173/kural/1",
+        "http://localhost:4173/browse"
+      ],
       "numberOfRuns": 3,
       "settings": { "preset": "desktop" }
     },

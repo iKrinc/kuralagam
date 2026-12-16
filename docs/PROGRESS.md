@@ -70,8 +70,8 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Phase D tooling: LibriVox download, alignment timings for all 1,330 kurals (32 chapters high-confidence, 101 flagged), local listen-and-tick review page, apply step that encodes only approved clips, capability-gated "Hear the recitation" button with credit
 - [ ] Phase D listening: a Tamil reader reviews the clips (`pnpm audio:review`); 0 / 1,330 approved so far
 - [ ] Echo craft (play the recitation, the player repeats) once enough clips are verified
-- [ ] Phase E: Pope 1886 English verse (verified against scans)
+- [x] Phase E (2026-12-16): G. U. Pope's 1886 English verse for all 1,330 kurals, verified word by word against OCR of three scans of the printed book (95 proposed corrections each reviewed, 10 read by hand), on every kural page in Pope's own lines; open: kural 1301 needs a look at the page image
 - [ ] Phase F: more meaning languages (Tier 2, Tier 3)
 - [ ] Phase G: multi-book data model (data/works/<id>)
 - [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
-- [ ] Inbam hall arranged by tiṇai mood
+- [x] Inbam hall arranged by tiṇai mood (done in Phase B part 2)
