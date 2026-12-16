@@ -45,6 +45,8 @@ let generation = 0;
 let rate = 1;
 let gapTimer: number | undefined;
 let startTimer: number | undefined;
+// Chrome garbage-collects an utterance nothing references, and its events then never fire.
+const live: { u: SpeechSynthesisUtterance | null } = { u: null };
 const listeners = new Set<() => void>();
 type Notice = { kind: "unavailable" | "not-allowed"; lang: string };
 const noticeListeners = new Set<(n: Notice) => void>();
@@ -61,6 +63,7 @@ function clearTimers() {
 
 function fail(lang: string, kind: Notice["kind"]) {
   clearTimers();
+  live.u = null;
   generation++;
   window.speechSynthesis.cancel();
   if (kind === "unavailable") markUnavailable(lang);
@@ -86,8 +89,10 @@ function speakItem(index: number) {
   u.rate = rate;
   u.pitch = 1;
   let boundarySeen = false;
+  let started = false;
   u.onstart = () => {
     if (gen !== generation) return;
+    started = true;
     window.clearTimeout(startTimer);
     clearUnavailable(item.lang);
     set({ status: "speaking", index, highlight: item.highlight ?? null });
@@ -101,6 +106,8 @@ function speakItem(index: number) {
   };
   u.onend = () => {
     if (gen !== generation) return;
+    // Some engines list voices but cannot speak: they fire `end` at once, never `start`.
+    if (!started) return fail(item.lang, "unavailable");
     if (boundarySeen) set({ highlight: item.highlight ?? null });
     gapTimer = window.setTimeout(
       () => gen === generation && speakItem(index + 1),
@@ -128,6 +135,7 @@ function speakItem(index: number) {
       START_TIMEOUT_MS,
     );
   }
+  live.u = u;
   window.speechSynthesis.speak(u);
 }
 

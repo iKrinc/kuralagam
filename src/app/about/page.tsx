@@ -88,6 +88,27 @@ export default function AboutPage() {
         </table>
       </div>
 
+      <h2 id="audio" className="mt-4 font-semibold" style={{ fontSize: "var(--step-2)" }}>
+        Hearing the kurals
+      </h2>
+      <p>
+        Read-aloud uses the voices already on your device, so nothing is sent to a server. The
+        listen buttons for a language appear only when your device has a voice that can speak it;
+        when it has none, the buttons stay hidden rather than mispronounce the text. If the buttons
+        are missing for Tamil:
+      </p>
+      <ul className="list-disc ps-6">
+        <li>
+          Android: install Tamil in Settings → Text-to-speech output (Google speech services).
+        </li>
+        <li>Windows: add Tamil under Settings → Time &amp; language → Speech, or open Edge.</li>
+        <li>iPhone and Mac: Settings → Accessibility → Spoken Content → Voices.</li>
+      </ul>
+      <p>
+        Recordings by a human reader (LibriVox, public domain) are added kural by kural, once each
+        clip has been listened to and checked.
+      </p>
+
       <h2 className="mt-4 font-semibold" style={{ fontSize: "var(--step-2)" }}>
         Report an error
       </h2>

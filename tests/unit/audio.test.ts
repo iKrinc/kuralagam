@@ -120,6 +120,17 @@ describe("playback controller with mocked speechSynthesis", () => {
     expect(notices).toEqual(["unavailable:ta"]);
   });
 
+  it("(c) a voice that ends without ever starting is marked unavailable", async () => {
+    installSpeechMock([voice("en-US")], () => "end-only");
+    const { audio, jobs, unavailable } = await load();
+    const notices: string[] = [];
+    audio.onNotice((n) => notices.push(`${n.kind}:${n.lang}`));
+    audio.play(jobs.meaning(1, "Virtue first.", "en"));
+    await flush();
+    expect(unavailable.isMarkedUnavailable("en")).toBe(true);
+    expect(notices).toEqual(["unavailable:en"]);
+  });
+
   it("(c) not-allowed asks to tap again without hiding controls", async () => {
     installSpeechMock([voice("ta-IN")], () => ({ error: "not-allowed" }));
     const { audio, jobs, unavailable } = await load();

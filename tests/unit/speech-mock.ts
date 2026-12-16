@@ -6,7 +6,7 @@ export type MockVoice = {
   default: boolean;
   voiceURI: string;
 };
-type Behaviour = "speak" | { error: string } | "silent";
+type Behaviour = "speak" | { error: string } | "silent" | "end-only";
 
 export class MockUtterance {
   lang = "";
@@ -37,6 +37,7 @@ export function installSpeechMock(
       queueMicrotask(() => {
         if (b === "silent") return;
         if (typeof b === "object") return u.onerror?.({ error: b.error });
+        if (b === "end-only") return u.onend?.({});
         u.onstart?.({});
         u.onend?.({});
       });
