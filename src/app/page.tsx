@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PlayInvite } from "@/components/game/PlayInvite";
 import { KuralOfTheDay } from "@/components/kural/KuralOfTheDay";
 import type { Tint } from "@/components/kural/KuralLeaf";
+import { Landscape } from "@/components/scene/Landscape";
 import { SearchForm } from "@/components/search/SearchForm";
 import { HomeActions } from "@/components/ui/HomeActions";
 import { kuralOfTheDay } from "@/lib/data/kural-of-day";
@@ -18,24 +19,26 @@ export default function HomePage() {
 
   return (
     <div className="grid gap-10">
-      <section className="grid gap-4 pt-2">
-        <h1 className="font-semibold" style={{ fontSize: "var(--step-3)", lineHeight: 1.25 }}>
-          <span lang="ta" className="block">
-            எல்லோருக்குமான திருக்குறள்
-          </span>
-          <span className="block text-ink-muted" style={{ fontSize: "var(--step-1)" }}>
-            <Msg k="app.tagline" />
-          </span>
-        </h1>
-        <SearchForm />
-        <HomeActions />
-      </section>
+      <Landscape>
+        <div className="grid max-w-2xl gap-4">
+          <h1 className="font-semibold" style={{ fontSize: "var(--step-3)", lineHeight: 1.25 }}>
+            <span lang="ta" className="block">
+              எல்லோருக்குமான திருக்குறள்
+            </span>
+            <span className="block text-ink-muted" style={{ fontSize: "var(--step-1)" }}>
+              <Msg k="app.tagline" />
+            </span>
+          </h1>
+          <SearchForm />
+          <HomeActions />
+        </div>
+      </Landscape>
 
       <PlayInvite />
 
       <KuralOfTheDay initial={{ kural, meaning: getMeaning("en", n, kural.ch)?.text, paal }} />
 
-      <section aria-labelledby="books">
+      <section aria-labelledby="books" className="reveal">
         <h2 id="books" className="mb-4 font-semibold" style={{ fontSize: "var(--step-2)" }}>
           <Msg k="home.browseBooks" />
         </h2>

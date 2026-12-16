@@ -202,6 +202,11 @@ export const en = {
   "tinai.neythal": "Neythal",
   "tinai.mullai": "Mullai",
   "tinai.kurinji": "Kurinji",
+  "scene.marutham": "farmland at dawn",
+  "scene.paalai": "parched land at noon",
+  "scene.neythal": "seashore in the afternoon",
+  "scene.mullai": "forest pasture at evening",
+  "scene.kurinji": "mountains at night",
   "script.label": "Read the Tamil in another script",
   "script.none": "Tamil script only",
   "script.note":
@@ -418,6 +423,11 @@ export const ta: Dictionary = {
   "tinai.neythal": "நெய்தல்",
   "tinai.mullai": "முல்லை",
   "tinai.kurinji": "குறிஞ்சி",
+  "scene.marutham": "வயல் · வைகறை",
+  "scene.paalai": "பாலை நிலம் · நண்பகல்",
+  "scene.neythal": "கடற்கரை · எற்பாடு",
+  "scene.mullai": "காடு · மாலை",
+  "scene.kurinji": "மலை · யாமம்",
   "script.label": "தமிழை வேறு எழுத்தில் படி",
   "script.none": "தமிழ் எழுத்து மட்டும்",
   "script.note":

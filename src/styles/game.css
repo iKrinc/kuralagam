@@ -218,3 +218,95 @@
     animation: none;
   }
 }
+
+/* ---- Landscape scenes (src/components/scene): parallax layers and ambient motion ---- */
+.scene {
+  --px: 0;
+  --py: 0;
+  --sy: 0;
+}
+.scene-layer {
+  transform: translate3d(
+    calc(var(--px) * var(--d) * -22px),
+    calc(var(--sy) * (1 - var(--d)) * -70px + var(--py) * var(--d) * -8px),
+    0
+  );
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+.scene-birds {
+  animation: scene-fly 38s linear infinite;
+}
+.scene-waves {
+  animation: scene-bob 6s ease-in-out infinite alternate;
+}
+.scene-boat {
+  animation: scene-bob 4.5s ease-in-out infinite alternate;
+}
+.scene-star {
+  animation: scene-twinkle 3.2s ease-in-out infinite alternate;
+}
+.scene-star:nth-child(odd) {
+  animation-delay: -1.6s;
+}
+.scene-shimmer {
+  animation: scene-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes scene-fly {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(1300px);
+  }
+}
+@keyframes scene-bob {
+  to {
+    transform: translateY(5px);
+  }
+}
+@keyframes scene-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Lamplight theme: the same land by lamplight, never black. */
+[data-theme="dusk"] .scene svg {
+  filter: brightness(0.72) saturate(0.85);
+}
+[data-theme="dusk"] .scene {
+  /* overrides the inline daylight sky */
+  background: linear-gradient(180deg, #6a5640, #4a3a2b) !important;
+}
+
+/* Sections rise gently into view where scroll-driven animations exist. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  @keyframes reveal-rise {
+    /* movement only: text keeps full contrast at every moment */
+    from {
+      transform: translateY(18px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-layer,
+  .scene-birds,
+  .scene-waves,
+  .scene-boat,
+  .scene-star,
+  .scene-shimmer,
+  .reveal {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
