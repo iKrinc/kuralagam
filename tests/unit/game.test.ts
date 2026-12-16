@@ -118,3 +118,37 @@ describe("achievements", () => {
     );
   });
 });
+
+describe("daily quests and stars", () => {
+  it("gives three quests a day: one about leaves, all different metrics, same for everyone", async () => {
+    const { questsFor } = await import("@/lib/game/quests");
+    for (let day = 19_000; day < 19_060; day++) {
+      const qs = questsFor(day);
+      expect(qs).toHaveLength(3);
+      expect(qs[0]!.metric).toBe("leaves");
+      expect(new Set(qs.map((q) => q.metric)).size).toBe(3);
+      expect(questsFor(day)).toEqual(qs);
+    }
+  });
+
+  it("resets on a new day and claims only finished, unclaimed quests", async () => {
+    const { dailyFor, emptyDaily, questClaimable, questProgress } =
+      await import("@/lib/game/quests");
+    const d = { ...emptyDaily(10), leaves: 4, claimed: [] as string[] };
+    expect(dailyFor(d, 11)).toEqual(emptyDaily(11));
+    const q = { id: "leaves3", metric: "leaves" as const, goal: 3, reward: 15 };
+    expect(questProgress(q, d)).toBe(3);
+    expect(questClaimable(q, d)).toBe(true);
+    expect(questClaimable(q, { ...d, claimed: ["leaves3"] })).toBe(false);
+    expect(questClaimable(q, { ...d, leaves: 2 })).toBe(false);
+  });
+
+  it("rates lessons and bundles with stars", async () => {
+    const { bundleStars, lessonStars } = await import("@/lib/game/quests");
+    expect([0, 1, 3, 4, 9].map(lessonStars)).toEqual([3, 2, 2, 1, 1]);
+    expect(bundleStars(0, 0)).toBe(0);
+    expect(bundleStars(5, 0)).toBe(1);
+    expect(bundleStars(10, 3)).toBe(2);
+    expect(bundleStars(10, 10)).toBe(3);
+  });
+});

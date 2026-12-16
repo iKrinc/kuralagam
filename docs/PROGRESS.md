@@ -64,6 +64,7 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Research: gamification, ancient Tamil land and culture, public data (audio, translations, TTS)
 - [x] Phase A: olai theme, sprite sheet, sound engine
 - [x] Phase B (part 1): game rules + store (mastery, spaced review, ink, ranks, lamp, tiṇai flowers, achievements), Etch and Mend crafts, Bind, lesson runner, summary, Library with halls and seals
+- [x] Phase B (part 1.5, 2026-12-16): trail map (halls as a winding path of bundle stones with stars; Kili the parrot marks the next bundle), daily quests with claimable ink, lesson HUD (Kili reacts, combo flame, hints bought with ink), Catch the falling leaves craft (pausable), star rating with animated reveal
 - [ ] Phase B (part 2): Echo, First letters, Read-across crafts; Kural-of-the-day ritual; library export/import
 - [x] Phase C: couplet in other scripts — Devanagari, Telugu, Kannada, Malayalam, ISO 15919 Latin (Bengali/Gujarati/Gurmukhi/Odia/Sinhala lack ழ ற ன and short e/o; deferred)
 - [x] Phase D tooling: LibriVox download, alignment timings for all 1,330 kurals (32 chapters high-confidence, 101 flagged), local listen-and-tick review page, apply step that encodes only approved clips, capability-gated "Hear the recitation" button with credit

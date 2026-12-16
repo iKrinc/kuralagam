@@ -8,11 +8,12 @@ import { useGame } from "@/lib/game/store";
 import { useT } from "@/lib/i18n/use-t";
 import { conch } from "@/lib/sound/engine";
 import { Landscape } from "../scene/Landscape";
-import { HallGrid, type Hall } from "./HallGrid";
 import { LibraryStats } from "./LibraryStats";
+import { QuestBoard } from "./QuestBoard";
 import { SealsGrid } from "./SealsGrid";
 import { SoundToggle } from "./SoundToggle";
 import { Sprite } from "./Sprite";
+import { TrailMap, type Hall } from "./TrailMap";
 
 const noop = () => () => undefined;
 
@@ -80,7 +81,8 @@ export function LibraryView({ halls }: { halls: Hall[] }) {
         ) : null}
       </div>
 
-      <HallGrid halls={halls} game={game} />
+      <QuestBoard game={game} today={today} />
+      <TrailMap halls={halls} game={game} current={bundle} />
       <SealsGrid game={game} />
     </div>
   );

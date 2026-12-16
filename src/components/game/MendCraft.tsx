@@ -7,7 +7,7 @@ import { pickHoles, rng, shuffle } from "@/lib/game/shuffle";
 import { useT } from "@/lib/i18n/use-t";
 import { chime, pluck, thud } from "@/lib/sound/engine";
 import { Dust, OlaiLeaf } from "./OlaiLeaf";
-import type { CraftResult } from "./EtchCraft";
+import { useHintPos, type CraftProps } from "./EtchCraft";
 import { Sprite } from "./Sprite";
 
 /**
@@ -18,11 +18,9 @@ export function MendCraft({
   kural,
   bundle,
   onDone,
-}: {
-  kural: Kural;
-  bundle: Kural[];
-  onDone: (r: CraftResult) => void;
-}) {
+  onTap,
+  hint = 0,
+}: CraftProps & { bundle: Kural[] }) {
   const { t } = useT();
   const lines = useMemo(() => [words(kural.l1), words(kural.l2)], [kural]);
   const flat = useMemo(() => lines.flat(), [lines]);
@@ -50,9 +48,11 @@ export function MendCraft({
   const [message, setMessage] = useState("");
   const current = holes[filled.length];
   const complete = filled.length === holes.length;
+  const hintPos = useHintPos(hint, filled.length);
 
   const tap = (f: { id: number; w: string }) => {
     if (complete || filled.includes(f.id) || current === undefined) return;
+    onTap?.(f.w === flat[current]);
     if (f.w === flat[current]) {
       pluck(filled.length * 2);
       const next = [...filled, f.id];
@@ -128,6 +128,9 @@ export function MendCraft({
                 type="button"
                 lang="ta"
                 data-used={filled.includes(f.id)}
+                data-hint={
+                  hintPos === filled.length && current !== undefined && f.w === flat[current]
+                }
                 tabIndex={filled.includes(f.id) ? -1 : 0}
                 onClick={() => tap(f)}
                 className={`tile tap px-4 py-2 font-poem text-ink ${shaking === f.id ? "shake" : ""}`}

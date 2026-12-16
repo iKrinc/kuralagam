@@ -151,3 +151,14 @@ Pipeline split into align (timings for all 1,330 kurals, committed in data/audio
 App: "Hear the recitation" renders only when the kural is in the verified list and the browser can play Ogg Opus (Safari/WebKit on some platforms cannot, so it hides there, consistent with §3.3); a failed load removes it; it stops speech synthesis so only one voice plays. Credit names the reader and links to LibriVox.
 Service worker: range requests bypass it and only complete 200 responses are cached, so partial (206) audio responses are never stored.
 Rejected: shipping clips from automatic alignment alone; an AAC fallback for WebKit (second encoder and double storage; revisit if many clips are approved).
+
+## 2026-12-16 — Read-aloud: "ended without starting" means the voice cannot speak
+
+Some engines (the Claude desktop browser pane, some Chromium builds without a speech backend) list voices but fire `end` at once without ever firing `start`, so the listen button looked dead. The controller now treats an utterance that ends before it starts as a failed voice: the language is marked unavailable (7-day cache), the polite toast is shown and its controls are removed, exactly as for `language-unavailable`. It also keeps a reference to the live utterance (Chrome can garbage-collect it and drop its events). The About page now says where read-aloud works and how to add a Tamil voice on Android, Windows and Apple devices.
+Rejected: showing a disabled "no voice" button (CLAUDE.md §3.3 forbids it).
+
+## 2026-12-16 — More game in the game: trail, quests, HUD, Catch
+
+The Play page was a grid of cards and the lesson a single tile puzzle. Added: a trail map (each hall a snake path of bundle stones with 0–3 stars: half restored, fully restored, all gold; Kili the parrot perches on the next bundle; DOM order follows the trail so focus walks it); three daily quests from a deterministic pool (same for everyone on a day, one always about restoring leaves) with ink rewards claimed by a tap; a lesson HUD (Kili reacts to streaks and slips, a growing combo flame, hints that cost 5 ink); a fourth craft, Catch the falling leaves, used for every third new leaf and alternating with Mend for etched leaves; and a 1–3 star result with an animated reveal. Daily counters live in an optional, Zod-validated `daily` record in the existing game store (no schema version bump: old data still parses). Catch moves content for more than five seconds, so it has a pause control (WCAG 2.2.2) and rests in place under reduced motion. Nothing is ever locked: all bundles stay open, only their look changes.
+Rejected: lives/hearts and timers that punish (they push learners to grind or quit); locking bundles behind earlier ones (the app is open for everyone).
+

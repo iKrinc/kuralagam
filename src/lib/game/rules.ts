@@ -13,7 +13,7 @@ export type LeafState = {
   last: number;
 };
 
-export type Craft = "etch" | "mend" | "echo" | "bind";
+export type Craft = "etch" | "mend" | "catch" | "echo" | "bind";
 
 /** Review ladder in days (SM-2-lite): each successful recall of a due leaf climbs one step. */
 export const INTERVALS = [1, 3, 7, 16, 35, 80] as const;
@@ -42,7 +42,7 @@ export function review(
   const step = wasDue
     ? Math.min(prev.tier === 0 ? 0 : prev.step + 1, INTERVALS.length - 1)
     : prev.step;
-  const craftTier: Tier = craft === "etch" ? 2 : craft === "mend" ? 3 : 1;
+  const craftTier: Tier = craft === "etch" || craft === "catch" ? 2 : craft === "mend" ? 3 : 1;
   // A leaf turns gold once it has been recalled successfully at a week-or-longer interval.
   const tier = (step >= 2 && prev.tier >= 3 ? 4 : Math.max(prev.tier, craftTier, 1)) as Tier;
   return { tier, step, due: today + INTERVALS[step]!, last: today };

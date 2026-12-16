@@ -4,16 +4,34 @@ import Link from "next/link";
 import { useEffect } from "react";
 import type { LessonResult } from "@/lib/game/store";
 import { useT } from "@/lib/i18n/use-t";
-import { muracu, parai } from "@/lib/sound/engine";
+import { muracu, parai, pluck } from "@/lib/sound/engine";
+import { Dust } from "./OlaiLeaf";
 import { Sprite } from "./Sprite";
 
 /** End of a lesson: ink, lamp, flower, rank-up and newly stamped seals, each with its own sound. */
-export function LessonSummary({ result, again }: { result: LessonResult; again: () => void }) {
+export function LessonSummary({
+  result,
+  again,
+  stars,
+  slips,
+}: {
+  result: LessonResult;
+  again: () => void;
+  stars: 1 | 2 | 3;
+  slips: number;
+}) {
   const { t, lang } = useT();
   useEffect(() => {
-    if (result.rankUp) muracu();
-    else if (result.achievements.length) parai();
-  }, [result]);
+    // One rising note per star as each one stamps down, then the drum for bigger news.
+    const timers = Array.from({ length: stars }, (_, i) =>
+      window.setTimeout(() => pluck(i * 2 + 2, 0.6), 350 + i * 320),
+    );
+    const drum = window.setTimeout(
+      () => (result.rankUp ? muracu() : result.achievements.length ? parai() : undefined),
+      350 + stars * 320,
+    );
+    return () => [...timers, drum].forEach((x) => window.clearTimeout(x));
+  }, [result, stars]);
 
   return (
     <section
@@ -23,6 +41,27 @@ export function LessonSummary({ result, again }: { result: LessonResult; again: 
       <h2 id="summary-title" className="font-semibold" style={{ fontSize: "var(--step-3)" }}>
         {t("summary.title")}
       </h2>
+      <div className="relative">
+        <p className="sr-only">{t("summary.stars", { stars })}</p>
+        <ul className="flex items-end gap-2" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <li
+              key={i}
+              className={i < stars ? "stamp" : ""}
+              style={{ animationDelay: `${350 + i * 320}ms` }}
+            >
+              <Sprite
+                name={i < stars ? "star" : "star-empty"}
+                className={i === 1 ? "size-20" : "size-14"}
+              />
+            </li>
+          ))}
+        </ul>
+        {stars === 3 ? <Dust seed={7} /> : null}
+      </div>
+      <p className="font-semibold text-ink">
+        {slips === 0 ? t("summary.perfect") : t("summary.slips", { n: slips })}
+      </p>
       <div className="flex items-center gap-4">
         <span className="relative inline-block size-20">
           <Sprite name="lamp" className="absolute inset-0 size-20" />

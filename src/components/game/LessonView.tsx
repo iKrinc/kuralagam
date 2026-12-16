@@ -6,17 +6,29 @@ import { loadMeanings } from "@/lib/data/client";
 import type { Kural, Meaning } from "@/lib/data/schema";
 import { useMeaningLanguages } from "@/lib/data/use-meaning-languages";
 import { epochDay, isDue, pickLeaves, type LeafState } from "@/lib/game/rules";
-import { finishLesson, gameStore, recordCraft, type LessonResult } from "@/lib/game/store";
+import { lessonStars } from "@/lib/game/quests";
+import {
+  finishLesson,
+  gameStore,
+  recordCombo,
+  recordCraft,
+  spendInk,
+  useGame,
+  type LessonResult,
+} from "@/lib/game/store";
+import { bell } from "@/lib/sound/engine";
 import { useT } from "@/lib/i18n/use-t";
 import { loadChapterKurals } from "@/lib/search/client";
 import { BindCard } from "./BindCard";
+import { CatchCraft } from "./CatchCraft";
 import { EtchCraft, type CraftResult } from "./EtchCraft";
+import { ComboFlame, HintButton, Kili, type KiliMood } from "./LessonHud";
 import { LessonSummary } from "./LessonSummary";
 import { MendCraft } from "./MendCraft";
 import { SoundToggle } from "./SoundToggle";
 
 type Mode = { kind: "bundle"; bundle: number } | { kind: "review" };
-type Step = { n: number; craft: "etch" | "mend" };
+type Step = { n: number; craft: "etch" | "mend" | "catch" };
 type Loaded = {
   steps: Step[];
   kurals: Map<number, Kural>;
@@ -27,6 +39,18 @@ type Loaded = {
 const noop = () => () => undefined;
 /** A lesson's mistakes budget: finishing with four or more slips counts as "not yet remembered". */
 const REMEMBERED_MAX_MISTAKES = 3;
+const HINT_COST = 5;
+/** Combo lengths at which Kili cheers. */
+const CHEERS = new Set([3, 5, 8, 12, 16, 20, 25, 30]);
+
+/**
+ * Vary the crafts: new leaves are mostly etched, with every third one caught from the wind;
+ * leaves already etched alternate between mending and catching.
+ */
+function craftFor(tier: number, i: number, n: number, round: number): Step["craft"] {
+  if (tier >= 2) return (n + round) % 2 === 0 ? "mend" : "catch";
+  return i % 3 === 1 ? "catch" : "etch";
+}
 
 /** The lesson mode from the URL as a stable string ("review" or "b<n>"); validated against an allowlist. */
 function useModeKey(): string | null {
@@ -80,9 +104,9 @@ async function load(mode: Mode, lang: string, round: number): Promise<Loaded> {
   const bundles = new Map(chapters.map((c, i) => [c, shards[i]!]));
   const kurals = new Map(shards.flat().map((k) => [k.n, k]));
   const meanings = new Map(meaningShards.flat().map((m) => [m.n, m]));
-  const steps = numbers.map((n) => ({
+  const steps = numbers.map((n, i) => ({
     n,
-    craft: (leaves[n]?.tier ?? 0) >= 2 ? ("mend" as const) : ("etch" as const),
+    craft: craftFor(leaves[n]?.tier ?? 0, i, n, round),
   }));
   return { steps, kurals, bundles, meanings };
 }
@@ -98,6 +122,38 @@ export function LessonView() {
   const [binding, setBinding] = useState(false);
   const [result, setResult] = useState<LessonResult | null>(null);
   const [before] = useState(() => gameStore.get());
+  const game = useGame();
+  const [combo, setCombo] = useState(0);
+  const [mood, setMood] = useState<KiliMood>("start");
+  const [beat, setBeat] = useState(0);
+  const [cheer, setCheer] = useState(0);
+  const [hint, setHint] = useState(0);
+  const [slips, setSlips] = useState(0);
+  const say = (m: KiliMood) => {
+    setMood(m);
+    setBeat((b) => b + 1);
+  };
+
+  const onTap = (correct: boolean) => {
+    if (!correct) {
+      setCombo(0);
+      say("slip");
+      return;
+    }
+    const next = combo + 1;
+    setCombo(next);
+    recordCombo(next);
+    if (CHEERS.has(next)) {
+      setCheer(next);
+      say("combo");
+    } else if (mood === "slip") say("good");
+  };
+
+  const onHint = () => {
+    if (!spendInk(HINT_COST)) return;
+    bell();
+    setHint((h) => h + 1);
+  };
   const key = `${modeKey}:${lang}:${round}`;
 
   useEffect(() => {
@@ -125,6 +181,8 @@ export function LessonView() {
   const onCraftDone = ({ mistakes }: CraftResult) => {
     if (!step) return;
     recordCraft(step.n, step.craft, mistakes <= REMEMBERED_MAX_MISTAKES, mistakes);
+    setSlips((x) => x + mistakes);
+    say("done");
     setBinding(true);
   };
 
@@ -133,6 +191,7 @@ export function LessonView() {
     if (!loaded) return;
     if (index + 1 < loaded.steps.length) {
       setIndex(index + 1);
+      say("start");
       return;
     }
     let bundleComplete = false;
@@ -149,6 +208,9 @@ export function LessonView() {
   const again = () => {
     setResult(null);
     setIndex(0);
+    setSlips(0);
+    setCombo(0);
+    say("start");
     setRound((r) => r + 1);
   };
 
@@ -162,7 +224,7 @@ export function LessonView() {
           {loaded && !result && step ? (
             <p className="text-ink-muted">
               {t("craft.leaf", { n: index + 1, total: loaded.steps.length })} ·{" "}
-              {step.craft === "etch" ? t("craft.etch") : t("craft.mend")}
+              {t(`craft.${step.craft}` as "craft.etch")}
             </p>
           ) : null}
         </div>
@@ -178,8 +240,20 @@ export function LessonView() {
         </div>
       ) : null}
 
+      {loaded && !result && step && kural ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Kili mood={mood} combo={cheer} beat={beat} />
+          <div className="flex flex-wrap items-center gap-3">
+            <ComboFlame combo={combo} />
+            {!binding ? (
+              <HintButton ink={game.ink} cost={HINT_COST} onHint={onHint} disabled={false} />
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       {result ? (
-        <LessonSummary result={result} again={again} />
+        <LessonSummary result={result} again={again} stars={lessonStars(slips)} slips={slips} />
       ) : !loaded ? (
         <p className="min-h-64 text-ink-muted">{t("search.loading")}</p>
       ) : loaded.steps.length === 0 ? (
@@ -196,7 +270,24 @@ export function LessonView() {
       ) : kural && step?.craft === "etch" ? (
         <>
           <p className="text-center text-ink-muted">{t("craft.etchHelp")}</p>
-          <EtchCraft key={`etch-${kural.n}-${round}`} kural={kural} onDone={onCraftDone} />
+          <EtchCraft
+            key={`etch-${kural.n}-${round}`}
+            kural={kural}
+            onDone={onCraftDone}
+            onTap={onTap}
+            hint={hint}
+          />
+        </>
+      ) : kural && step?.craft === "catch" ? (
+        <>
+          <p className="text-center text-ink-muted">{t("craft.catchHelp")}</p>
+          <CatchCraft
+            key={`catch-${kural.n}-${round}`}
+            kural={kural}
+            onDone={onCraftDone}
+            onTap={onTap}
+            hint={hint}
+          />
         </>
       ) : kural ? (
         <>
@@ -206,6 +297,8 @@ export function LessonView() {
             kural={kural}
             bundle={loaded.bundles.get(kural.ch) ?? []}
             onDone={onCraftDone}
+            onTap={onTap}
+            hint={hint}
           />
         </>
       ) : null}

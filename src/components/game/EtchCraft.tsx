@@ -9,12 +9,31 @@ import { chime, pluck, scratch, thud } from "@/lib/sound/engine";
 import { Dust, OlaiLeaf } from "./OlaiLeaf";
 
 export type CraftResult = { mistakes: number };
+/** Shared by every craft: report each tap to the lesson HUD, and take hints bought with ink. */
+export type CraftProps = {
+  kural: Kural;
+  onDone: (r: CraftResult) => void;
+  onTap?: (correct: boolean) => void;
+  /** Bumped by the lesson each time a hint is bought; the craft lights the next answer. */
+  hint?: number;
+};
+
+/** Which position a bought hint applies to: the position current when `hint` last changed. */
+export function useHintPos(hint: number, pos: number): number {
+  const [seen, setSeen] = useState(hint);
+  const [at, setAt] = useState(-1);
+  if (seen !== hint) {
+    setSeen(hint);
+    setAt(pos);
+  }
+  return at;
+}
 
 /**
  * Etch (எழுது): tap the words in order; each is incised (pale groove) and, when the couplet is
  * complete, soot is rubbed in and the letters bloom into ink. Duplicate words are interchangeable.
  */
-export function EtchCraft({ kural, onDone }: { kural: Kural; onDone: (r: CraftResult) => void }) {
+export function EtchCraft({ kural, onDone, onTap, hint = 0 }: CraftProps) {
   const { t } = useT();
   const lines = useMemo(() => [words(kural.l1), words(kural.l2)], [kural]);
   const sequence = useMemo(() => lines.flat(), [lines]);
@@ -33,9 +52,11 @@ export function EtchCraft({ kural, onDone }: { kural: Kural; onDone: (r: CraftRe
   const [message, setMessage] = useState("");
   const pos = used.length;
   const complete = pos === sequence.length;
+  const hintPos = useHintPos(hint, pos);
 
   const tap = (tile: { id: number; w: string }) => {
     if (complete || used.includes(tile.id)) return;
+    onTap?.(tile.w === sequence[pos]);
     if (tile.w === sequence[pos]) {
       scratch();
       pluck(pos);
@@ -58,7 +79,7 @@ export function EtchCraft({ kural, onDone }: { kural: Kural; onDone: (r: CraftRe
   };
 
   const hintId =
-    missesHere >= 2
+    missesHere >= 2 || hintPos === pos
       ? tiles.find((x) => !used.includes(x.id) && x.w === sequence[pos])?.id
       : undefined;
   let k = 0;

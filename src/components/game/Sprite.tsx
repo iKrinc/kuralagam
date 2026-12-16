@@ -18,7 +18,10 @@ export type SpriteName =
   | "conch"
   | "kolam-corner"
   | "potsherd"
-  | "insect";
+  | "insect"
+  | "kili"
+  | "star"
+  | "star-empty";
 
 /** One symbol from the palm-leaf sprite sheet (public/sprites/olai.svg). Decorative by default. */
 export function Sprite({

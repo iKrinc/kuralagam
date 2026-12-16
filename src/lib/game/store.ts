@@ -3,6 +3,7 @@
 import { createPersistentStore, useStore } from "@/lib/storage/persistent";
 import { z, type Output } from "@/lib/zod-mini";
 import { ACHIEVEMENTS, newlyEarned, type Achievement, type GameSnapshot } from "./achievements";
+import { dailyFor, questClaimable, type Daily, type Quest } from "./quests";
 import {
   epochDay,
   inkFor,
@@ -23,6 +24,16 @@ const LeafSchema = z.object({
   last: z.number(),
 });
 const TINAI_IDS = ["marutham", "paalai", "neythal", "mullai", "kurinji"] as const;
+const count = () => z.number().check(z.int(), z.minimum(0), z.maximum(100_000));
+const DailySchema = z.object({
+  day: z.number(),
+  leaves: count(),
+  combo: count(),
+  clean: count(),
+  caught: count(),
+  ink: count(),
+  claimed: z.array(z.string().check(z.maxLength(20))).check(z.maxLength(20)),
+});
 
 const GameSchema = z.object({
   v: z.literal(1),
@@ -37,6 +48,7 @@ const GameSchema = z.object({
     languagesRead: z.array(z.string().check(z.maxLength(16))).check(z.maxLength(100)),
     lateLessons: z.number(),
   }),
+  daily: z.optional(DailySchema),
 });
 export type GameState = Output<typeof GameSchema>;
 
@@ -70,6 +82,46 @@ const snapshot = (g: GameState): GameSnapshot => ({
 });
 
 /** Record one craft on one leaf; returns the ink earned. */
+/** Today's record, reset at local midnight. */
+export function dailyOf(game: GameState, today: number): Daily {
+  return dailyFor(game.daily, today);
+}
+
+function bumpDaily(g: GameState, today: number, patch: (d: Daily) => Partial<Daily>): GameState {
+  const d = dailyFor(g.daily, today);
+  return { ...g, daily: { ...d, ...patch(d) } };
+}
+
+/** Longest run of correct taps today (only ever rises). */
+export function recordCombo(combo: number, now = new Date()): void {
+  const g = gameStore.get();
+  const today = epochDay(now);
+  if (combo <= dailyFor(g.daily, today).combo) return;
+  gameStore.set(bumpDaily(g, today, () => ({ combo })));
+}
+
+export function recordCaught(words: number, now = new Date()): void {
+  gameStore.set(bumpDaily(gameStore.get(), epochDay(now), (d) => ({ caught: d.caught + words })));
+}
+
+/** Claim a finished quest's ink once per day; returns the ink added (0 if not claimable). */
+export function claimQuest(q: Quest, now = new Date()): number {
+  const g = gameStore.get();
+  const today = epochDay(now);
+  const d = dailyFor(g.daily, today);
+  if (!questClaimable(q, d)) return 0;
+  gameStore.set({ ...g, ink: g.ink + q.reward, daily: { ...d, claimed: [...d.claimed, q.id] } });
+  return q.reward;
+}
+
+/** Pay ink for a hint; false (and nothing spent) when there is not enough. */
+export function spendInk(amount: number): boolean {
+  const g = gameStore.get();
+  if (g.ink < amount) return false;
+  gameStore.set({ ...g, ink: g.ink - amount });
+  return true;
+}
+
 export function recordCraft(
   n: number,
   craft: Craft,
@@ -81,8 +133,13 @@ export function recordCraft(
   const g = gameStore.get();
   const prev = g.leaves[n] as GameSnapshot["leaves"][string] | undefined;
   const ink = inkFor(prev, success, mistakes, today);
+  const next = bumpDaily(g, today, (d) => ({
+    leaves: d.leaves + (success ? 1 : 0),
+    clean: d.clean + (success && mistakes === 0 ? 1 : 0),
+    ink: d.ink + ink,
+  }));
   gameStore.set({
-    ...g,
+    ...next,
     ink: g.ink + ink,
     leaves: { ...g.leaves, [n]: review(prev, craft, success, today) },
   });
