@@ -152,3 +152,60 @@ describe("daily quests and stars", () => {
     expect(bundleStars(10, 10)).toBe(3);
   });
 });
+
+describe("first letters and the Inbam hall", () => {
+  it("keeps vowel signs and the pulli with the first letter", async () => {
+    const { firstLetter } = await import("@/lib/game/letters");
+    expect(firstLetter("அகர")).toBe("அ");
+    expect(firstLetter("முதல")).toBe("மு");
+    expect(firstLetter("கொல்லாமை")).toBe("கொ");
+    expect(firstLetter("க்ஷ")).toBe("க்");
+    expect(firstLetter("")).toBe("");
+  });
+
+  it("places every Inbam chapter in a tiṇai and nothing else", async () => {
+    const { INBAM_TINAI, inbamTinai } = await import("@/lib/game/inbam-tinai");
+    for (let ch = 109; ch <= 133; ch++) expect(inbamTinai(ch)).not.toBeNull();
+    expect(Object.keys(INBAM_TINAI)).toHaveLength(25);
+    expect(inbamTinai(108)).toBeNull();
+    expect(new Set(Object.values(INBAM_TINAI)).size).toBe(5);
+  });
+});
+
+describe("lesson plan", () => {
+  it("rotates crafts by mastery and only offers Echo when something can sound", async () => {
+    const { craftFor } = await import("@/components/game/lesson-plan");
+    expect([0, 1, 2].map((i) => craftFor(0, i, 1, 0, true))).toEqual(["etch", "catch", "etch"]);
+    const etched = new Set(Array.from({ length: 12 }, (_, n) => craftFor(2, 0, n, 0, false)));
+    expect([...etched].sort()).toEqual(["catch", "mend"]);
+    const withEcho = new Set(Array.from({ length: 12 }, (_, n) => craftFor(2, 0, n, 0, true)));
+    expect(withEcho.has("echo")).toBe(true);
+    expect(withEcho.has("first")).toBe(false);
+    const mended = new Set(Array.from({ length: 12 }, (_, n) => craftFor(3, 0, n, 0, false)));
+    expect(mended.has("first")).toBe(true);
+  });
+
+  it("reads the lesson mode from an allowlist", async () => {
+    const { readModeKey, parseMode } = await import("@/components/game/lesson-plan");
+    expect(readModeKey("?daily=1")).toBe("daily");
+    expect(readModeKey("?review=1")).toBe("review");
+    expect(readModeKey("?bundle=133")).toBe("b133");
+    expect(readModeKey("?bundle=999")).toBe("b1");
+    expect(readModeKey("?bundle=<script>")).toBe("b1");
+    expect(parseMode("daily")).toEqual({ kind: "daily" });
+  });
+});
+
+describe("library file", () => {
+  it("round-trips the library and rejects anything else", async () => {
+    const { EMPTY_GAME, libraryFile, parseLibrary } = await import("@/lib/game/store");
+    const g = { ...EMPTY_GAME, ink: 42, leaves: { "1": { tier: 2, step: 0, due: 5, last: 4 } } };
+    expect(parseLibrary(libraryFile(g))).toEqual(g);
+    expect(parseLibrary("not json")).toBeNull();
+    expect(parseLibrary(JSON.stringify({ kind: "other", game: g }))).toBeNull();
+    expect(
+      parseLibrary(JSON.stringify({ kind: "kuralagam-library", game: { ...g, ink: -1 } })),
+    ).toBeNull();
+    expect(parseLibrary("x".repeat(300 * 1024))).toBeNull();
+  });
+});

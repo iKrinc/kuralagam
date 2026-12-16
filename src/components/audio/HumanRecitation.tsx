@@ -3,37 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { audio as speech } from "@/lib/audio/controller";
-import { KURAL_COUNT } from "@/lib/data/constants";
+import {
+  canPlayOpus,
+  clipUrl,
+  loadRecitationIndex,
+  type RecitationIndex as Index,
+} from "@/lib/audio/recitation";
 import { useT } from "@/lib/i18n/use-t";
-import { z } from "@/lib/zod-mini";
 
 // A human Tamil recitation (LibriVox, public domain) for kurals a listener has verified
 // (scripts/audio-review.ts → scripts/audio-apply.ts). Capability-gated like all audio
 // (CLAUDE.md §3.3): nothing renders unless this kural has a verified clip AND the browser can
 // play Ogg Opus. A clip that fails to load removes the control.
-
-const IndexSchema = z.object({
-  reader: z.string().check(z.maxLength(80)),
-  license: z.string().check(z.maxLength(80)),
-  url: z.string().check(z.regex(/^https:\/\/[^\s]{1,200}$/u)),
-  kurals: z.array(z.number().check(z.int(), z.minimum(1), z.maximum(KURAL_COUNT))),
-});
-type Index = { reader: string; license: string; url: string; kurals: number[] };
-
-let indexPromise: Promise<Index | null> | null = null;
-function loadIndex(): Promise<Index | null> {
-  indexPromise ??= fetch("/audio/ta.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j: unknown) => {
-      const parsed = IndexSchema.safeParse(j);
-      return parsed.success ? parsed.data : null;
-    })
-    .catch(() => null);
-  return indexPromise;
-}
-
-const canPlayOpus = () =>
-  typeof Audio !== "undefined" && new Audio().canPlayType('audio/ogg; codecs="opus"') !== "";
 
 export function HumanRecitation({ n }: { n: number }) {
   const { t } = useT();
@@ -44,7 +25,7 @@ export function HumanRecitation({ n }: { n: number }) {
   useEffect(() => {
     let live = true;
     if (canPlayOpus())
-      void loadIndex().then((idx) => {
+      void loadRecitationIndex().then((idx) => {
         if (live && idx?.kurals.includes(n)) setCredit(idx);
       });
     return () => {
@@ -66,7 +47,7 @@ export function HumanRecitation({ n }: { n: number }) {
 
   const toggle = () => {
     if (!el.current) {
-      const a = new Audio(`/audio/ta/${n}.opus`);
+      const a = new Audio(clipUrl(n));
       a.onplay = () => setPlaying(true);
       a.onpause = () => setPlaying(false);
       a.onended = () => setPlaying(false);

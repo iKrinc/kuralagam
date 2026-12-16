@@ -5,6 +5,7 @@ import type { Kural, Meaning } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
 import { getLanguage } from "@/lib/languages";
 import { bell } from "@/lib/sound/engine";
+import { ReadAcross } from "./ReadAcross";
 
 /** Bind (கட்டு): the restored leaf is tied to its meaning with a cord, and a small bell rings. */
 export function BindCard({
@@ -63,6 +64,7 @@ export function BindCard({
           {meaning?.text}
         </p>
       </section>
+      <ReadAcross kural={kural} lang={lang} />
       <button
         type="button"
         onClick={onNext}

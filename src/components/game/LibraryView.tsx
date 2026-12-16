@@ -8,8 +8,10 @@ import { useGame } from "@/lib/game/store";
 import { useT } from "@/lib/i18n/use-t";
 import { conch } from "@/lib/sound/engine";
 import { Landscape } from "../scene/Landscape";
+import { LibraryFile } from "./LibraryFile";
 import { LibraryStats } from "./LibraryStats";
 import { QuestBoard } from "./QuestBoard";
+import { RitualCard } from "./RitualCard";
 import { SealsGrid } from "./SealsGrid";
 import { SoundToggle } from "./SoundToggle";
 import { Sprite } from "./Sprite";
@@ -81,9 +83,11 @@ export function LibraryView({ halls }: { halls: Hall[] }) {
         ) : null}
       </div>
 
+      <RitualCard game={game} today={today} />
       <QuestBoard game={game} today={today} />
       <TrailMap halls={halls} game={game} current={bundle} />
       <SealsGrid game={game} />
+      <LibraryFile />
     </div>
   );
 }

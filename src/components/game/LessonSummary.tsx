@@ -14,11 +14,13 @@ export function LessonSummary({
   again,
   stars,
   slips,
+  ritual = 0,
 }: {
   result: LessonResult;
   again: () => void;
   stars: 1 | 2 | 3;
   slips: number;
+  ritual?: number;
 }) {
   const { t, lang } = useT();
   useEffect(() => {
@@ -74,6 +76,12 @@ export function LessonSummary({
           <p className="text-ink-muted">{t("summary.lamp", { days: result.lampStreak })}</p>
         </div>
       </div>
+
+      {ritual > 0 ? (
+        <p className="stamp rounded-full bg-sky px-4 py-2 font-semibold text-ink">
+          {t("ritual.bonus", { ink: ritual })}
+        </p>
+      ) : null}
 
       {result.flower ? (
         <p className="stamp inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-ink">

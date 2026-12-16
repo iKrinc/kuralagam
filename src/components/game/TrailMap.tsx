@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { chapterRange } from "@/lib/data/constants";
+import { inbamTinai } from "@/lib/game/inbam-tinai";
 import { bundleStars } from "@/lib/game/quests";
+import { TINAI } from "@/lib/game/rules";
 import type { GameState } from "@/lib/game/store";
 import { useT } from "@/lib/i18n/use-t";
 import { rustle } from "@/lib/sound/engine";
@@ -85,6 +87,20 @@ export function TrailMap({
         ))}
       </div>
 
+      {hall.n === 3 ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-muted">
+          <span>{t("trail.moods")}</span>
+          <ul className="flex flex-wrap gap-3">
+            {TINAI.map((ti) => (
+              <li key={ti.id} className="inline-flex items-center gap-1 text-ink">
+                <Sprite name={`flower-${ti.id}`} className="size-6" />
+                {t(`tinai.${ti.id}` as "tinai.kurinji")}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div
         className={`trail-ground hall-${hall.n} relative overflow-hidden rounded-[var(--radius-card)] border border-line px-1`}
         style={{ height: `${rows * ROW + 2.5}rem` }}
@@ -131,6 +147,7 @@ export function TrailMap({
             const p = progress(game, c.n);
             const stars = bundleStars(p.done, p.gold);
             const here = c.n === current;
+            const mood = inbamTinai(c.n);
             const state = p.done === 10 ? "done" : p.done > 0 ? "begun" : "new";
             return (
               <li
@@ -157,6 +174,11 @@ export function TrailMap({
                     >
                       {c.n}
                     </span>
+                    {mood ? (
+                      <span aria-hidden="true" className="absolute -bottom-1 -end-2">
+                        <Sprite name={`flower-${mood}`} className="size-6" />
+                      </span>
+                    ) : null}
                   </span>
                   <span className="flex gap-0.5" aria-hidden="true">
                     {[0, 1, 2].map((s) => (
@@ -167,7 +189,7 @@ export function TrailMap({
                     {c.ta}
                   </span>
                   <span className="sr-only">
-                    {`, ${c.en}. ${t("game.bundleProgress", { done: p.done })}. ${t("trail.stars", { stars })}.${here ? ` ${t("trail.here")}.` : ""}`}
+                    {`, ${c.en}. ${t("game.bundleProgress", { done: p.done })}. ${t("trail.stars", { stars })}.${mood ? ` ${t(`tinai.${mood}` as "tinai.kurinji")}.` : ""}${here ? ` ${t("trail.here")}.` : ""}`}
                   </span>
                 </Link>
               </li>

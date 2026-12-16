@@ -65,7 +65,7 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Phase A: olai theme, sprite sheet, sound engine
 - [x] Phase B (part 1): game rules + store (mastery, spaced review, ink, ranks, lamp, tiṇai flowers, achievements), Etch and Mend crafts, Bind, lesson runner, summary, Library with halls and seals
 - [x] Phase B (part 1.5, 2026-12-16): trail map (halls as a winding path of bundle stones with stars; Kili the parrot marks the next bundle), daily quests with claimable ink, lesson HUD (Kili reacts, combo flame, hints bought with ink), Catch the falling leaves craft (pausable), star rating with animated reveal
-- [ ] Phase B (part 2): Echo, First letters, Read-across crafts; Kural-of-the-day ritual; library export/import
+- [x] Phase B (part 2, 2026-12-16): Echo (device Tamil voice word by word, or a verified human clip; never offered without sound, written fallback if the voice fails), First letters (self-reported recall, lamp brightens), Read across (couplet in 5 scripts + meaning in other languages, language seals), Kural-of-the-day ritual (open, hear, etch: +20 ink once a day), library save/load as a file (validated, asks before replacing), Inbam hall arranged by tiṇai mood
 - [x] Phase C: couplet in other scripts — Devanagari, Telugu, Kannada, Malayalam, ISO 15919 Latin (Bengali/Gujarati/Gurmukhi/Odia/Sinhala lack ழ ற ன and short e/o; deferred)
 - [x] Phase D tooling: LibriVox download, alignment timings for all 1,330 kurals (32 chapters high-confidence, 101 flagged), local listen-and-tick review page, apply step that encodes only approved clips, capability-gated "Hear the recitation" button with credit
 - [ ] Phase D listening: a Tamil reader reviews the clips (`pnpm audio:review`); 0 / 1,330 approved so far

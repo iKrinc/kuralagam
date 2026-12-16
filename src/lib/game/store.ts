@@ -114,6 +114,49 @@ export function claimQuest(q: Quest, now = new Date()): number {
   return q.reward;
 }
 
+/** The Kural-of-the-day ritual's bonus, once per local day. */
+export const RITUAL_INK = 20;
+export const ritualDone = (g: GameState, today: number): boolean =>
+  dailyFor(g.daily, today).claimed.includes("ritual");
+
+export function claimRitual(now = new Date()): number {
+  const g = gameStore.get();
+  const today = epochDay(now);
+  if (ritualDone(g, today)) return 0;
+  const d = dailyFor(g.daily, today);
+  gameStore.set({
+    ...g,
+    ink: g.ink + RITUAL_INK,
+    daily: { ...d, claimed: [...d.claimed, "ritual"] },
+  });
+  return RITUAL_INK;
+}
+
+/** The library file: the whole game state with a small header, for export and import. */
+export const LIBRARY_KIND = "kuralagam-library";
+export function libraryFile(g: GameState, now = new Date()): string {
+  return JSON.stringify({ kind: LIBRARY_KIND, exported: now.toISOString(), game: g });
+}
+
+/** Parse a library file (untrusted): null unless it is one and its game state validates. */
+export function parseLibrary(text: string): GameState | null {
+  if (text.length > 256 * 1024) return null;
+  try {
+    const raw: unknown = JSON.parse(text);
+    if (typeof raw !== "object" || raw === null) return null;
+    const file = raw as { kind?: unknown; game?: unknown };
+    if (file.kind !== LIBRARY_KIND) return null;
+    const parsed = GameSchema.safeParse(file.game);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function replaceLibrary(g: GameState): void {
+  gameStore.set(g);
+}
+
 /** Pay ink for a hint; false (and nothing spent) when there is not enough. */
 export function spendInk(amount: number): boolean {
   const g = gameStore.get();
