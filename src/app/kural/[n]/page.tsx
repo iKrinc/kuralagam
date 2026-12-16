@@ -10,6 +10,7 @@ import { MeaningPanel } from "@/components/kural/MeaningPanel";
 import { ScriptView } from "@/components/kural/ScriptView";
 import { TranslitToggle } from "@/components/kural/TranslitToggle";
 import { AudioSlot } from "@/components/audio/AudioSlot";
+import { HumanRecitation } from "@/components/audio/HumanRecitation";
 import { KURAL_COUNT, chapterOf } from "@/lib/data/schema";
 import {
   getChapterKurals,
@@ -97,6 +98,7 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
                 kural={kural}
                 meaning={english ? { text: english.text, lang: "en" } : null}
               />
+              <HumanRecitation n={n} />
             </KuralLeaf.Footer>
           </KuralLeaf.Root>
         </div>

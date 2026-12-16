@@ -1,4 +1,5 @@
 import { muxOggOpus, oggCrc } from "./ogg";
+import { approved, DecisionSchema, ReviewSchema } from "./audio-data";
 import { alignChapter, pickCouplets, speechSegments, type Segment } from "./segments";
 
 describe("speech segmentation", () => {
@@ -96,5 +97,27 @@ describe("Ogg Opus muxing", () => {
     const view = new DataView(ogg.buffer, idx);
     expect(view.getUint8(5) & 0x04).toBe(0x04);
     expect(view.getBigUint64(6, true)).toBe(BigInt(312 + 120 * 960));
+  });
+});
+
+describe("recitation review data", () => {
+  it("ships only kurals marked OK, with the times the listener approved", () => {
+    const review = ReviewSchema.parse({
+      "12": { status: "ok", start: 40.5, end: 52, at: "2026-12-16T10:00:00Z" },
+      "3": { status: "ok", start: 10, end: 21.5, at: "2026-12-16T10:00:00Z" },
+      "4": { status: "wrong", start: 30, end: 41, at: "2026-12-16T10:00:00Z" },
+    });
+    expect(approved(review)).toEqual([
+      { n: 3, start: 10, end: 21.5 },
+      { n: 12, start: 40.5, end: 52 },
+    ]);
+  });
+
+  it("rejects decisions that are not a plausible single couplet", () => {
+    const at = "2026-12-16T10:00:00Z";
+    expect(DecisionSchema.safeParse({ status: "ok", start: 50, end: 40, at }).success).toBe(false);
+    expect(DecisionSchema.safeParse({ status: "ok", start: 0, end: 90, at }).success).toBe(false);
+    expect(DecisionSchema.safeParse({ status: "maybe", start: 1, end: 9, at }).success).toBe(false);
+    expect(DecisionSchema.safeParse({ status: "ok", start: 1, end: 9, at }).success).toBe(true);
   });
 });

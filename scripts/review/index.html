@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kuralagam · recitation review</title>
+    <link rel="stylesheet" href="/review.css" />
+    <script src="/review.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Recitation review <span lang="ta">· ஒலி சரிபார்ப்பு</span></h1>
+      <p>
+        LibriVox, read by Jothi Tharavant (Public Domain). Listen to each stretch and mark it
+        <strong>OK</strong> only if it is exactly this couplet, start to end. Only OK clips ship.
+      </p>
+      <p class="keys">
+        Keys: <kbd>Space</kbd> play · <kbd>W</kbd> play wider · <kbd>J</kbd>/<kbd>K</kbd>
+        next/previous · <kbd>O</kbd> OK · <kbd>X</kbd> wrong · <kbd>A</kbd>/<kbd>S</kbd> start
+        −/+0.5 s · <kbd>D</kbd>/<kbd>F</kbd> end −/+0.5 s · <kbd>[</kbd>/<kbd>]</kbd> set start/end
+        at the player position
+      </p>
+      <div class="bar">
+        <label
+          >Chapter
+          <select id="chapter"></select
+        ></label>
+        <label><input type="checkbox" id="unreviewed" /> Only unreviewed</label>
+        <span id="progress" role="status"></span>
+      </div>
+      <audio id="player" controls preload="none"></audio>
+    </header>
+    <main id="list"></main>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+:root {
+  --bg: #f6eedb;
+  --surface: #fbf6e9;
+  --ink: #33261a;
+  --muted: #56432f;
+  --line: #e2d3b0;
+  --ring: #8a3a1c;
+  --ok: #dfe9c8;
+  --wrong: #f4d6c8;
+  font-family: system-ui, "Noto Sans Tamil", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+body {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+h1 {
+  margin: 0.25rem 0;
+}
+.keys {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-block: 0.5rem;
+}
+audio {
+  width: 100%;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+.card.current {
+  outline: 3px solid var(--ring);
+}
+.card.ok {
+  background: var(--ok);
+}
+.card.wrong {
+  background: var(--wrong);
+}
+.card h2 {
+  font-size: 1rem;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.badge {
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  color: var(--muted);
+}
+.poem {
+  white-space: pre-line;
+  font-size: 1.35rem;
+  line-height: 1.8;
+  margin: 0.25rem 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-block: 0.35rem;
+}
+button {
+  min-height: 2.5rem;
+  min-width: 2.75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+button.ok {
+  background: var(--ok);
+  font-weight: 600;
+}
+button.wrong {
+  background: var(--wrong);
+}
+.time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.warn {
+  background: #f3e1ad;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+}

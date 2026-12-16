@@ -44,6 +44,19 @@ Data scripts: `pnpm fetch:sources` (download pinned sources into `data/raw/`), `
 
 Modern copyrighted commentaries (Mu. Varadarajan, Solomon Pappaiah, M. Karunanidhi) are **not** used or shipped. Full provenance: [`docs/SOURCES.md`](docs/SOURCES.md). Every choice and trade-off: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
+## Verifying the Tamil recitation
+
+The kural page can play a human Tamil recitation (LibriVox, read by Jothi Tharavant, public domain), but only for kurals a person has listened to and approved. The timings were found automatically and can be wrong, so nothing ships unchecked.
+
+```
+pnpm audio:fetch      # download the 133 chapter recordings into data/raw/librivox (git-ignored)
+pnpm audio:align      # machine timings → data/audio/ta.timings.json (already committed)
+pnpm audio:review     # open http://127.0.0.1:4192 and listen
+pnpm audio:apply      # encode only the approved clips → public/audio/
+```
+
+On the review page, play each stretch and mark it **OK** only if it is exactly that couplet, start to end. Wrong boundaries can be nudged (±0.5 s, ±2 s) or set at the player position, then re-marked. Chapters marked ⚠ had a low-confidence alignment. Decisions are saved to `data/audio/ta.review.json` (commit it: it is the verification record). Keys: Space play, W play wider, J/K next/previous, O OK, X wrong, A/S and D/F nudge, [ and ] set start/end.
+
 ## Contributing
 
 Corrections to meanings and new translations are very welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/TRANSLATION-GUIDE.md`](docs/TRANSLATION-GUIDE.md). The Tamil text itself is never edited by hand; report suspected errors with a source.

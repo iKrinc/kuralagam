@@ -69,3 +69,15 @@ Method: for each of the 67 sampled kurals (7, 27, 47, … 1327) the Tamil plain 
 | 1127  | English  | Speaker label "The woman says" instead of the glossary rendering "the beloved" (1147 uses "The beloved says").                               | None (minor; label style) |
 
 No item was classed as wrong, so no meanings were changed. No copied-sounding commentary phrasing, added moralising or added religion was found in the sample.
+
+## Human Tamil recitation (audio)
+
+| Field         | Value                                                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Work          | _The 'Sacred' Kurral_ — Thirukkural, all 133 chapters                                                                                  |
+| Reader        | Jothi Tharavant (LibriVox volunteer)                                                                                                   |
+| License       | Public Domain Mark 1.0 (LibriVox recordings are dedicated to the public domain)                                                        |
+| URL           | https://archive.org/details/tiruvalluva_1807_librivox                                                                                  |
+| Files         | `tiruvalluva_NNN_thiruvalluvar_64kb.mp3`, 133 files, retrieved 2026-12-15 into `data/raw/librivox/` (git-ignored)                      |
+| Use           | Per-kural clips cut at aligned timings; shipped only after a listener approves each one (`data/audio/ta.review.json`)                  |
+| Open question | Each couplet is followed by a ~7 s segment, probably Pope's English verse; clips end before it. To be confirmed by the first listener. |

@@ -66,7 +66,9 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Phase B (part 1): game rules + store (mastery, spaced review, ink, ranks, lamp, tiṇai flowers, achievements), Etch and Mend crafts, Bind, lesson runner, summary, Library with halls and seals
 - [ ] Phase B (part 2): Echo, First letters, Read-across crafts; Kural-of-the-day ritual; library export/import
 - [x] Phase C: couplet in other scripts — Devanagari, Telugu, Kannada, Malayalam, ISO 15919 Latin (Bengali/Gujarati/Gurmukhi/Odia/Sinhala lack ழ ற ன and short e/o; deferred)
-- [~] Phase D: LibriVox human Tamil audio — download + alignment + Opus/Ogg pipeline built and unit-tested; clips held back (verified: false) until a listener checks them; review page still to build
+- [x] Phase D tooling: LibriVox download, alignment timings for all 1,330 kurals (32 chapters high-confidence, 101 flagged), local listen-and-tick review page, apply step that encodes only approved clips, capability-gated "Hear the recitation" button with credit
+- [ ] Phase D listening: a Tamil reader reviews the clips (`pnpm audio:review`); 0 / 1,330 approved so far
+- [ ] Echo craft (play the recitation, the player repeats) once enough clips are verified
 - [ ] Phase E: Pope 1886 English verse (verified against scans)
 - [ ] Phase F: more meaning languages (Tier 2, Tier 3)
 - [ ] Phase G: multi-book data model (data/works/<id>)

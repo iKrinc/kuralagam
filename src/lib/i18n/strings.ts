@@ -124,6 +124,8 @@ export const en = {
   "audio.stopped": "Stopped",
   "audio.unavailable": "Audio isn't available for {language} on this device",
   "audio.tapAgain": "Tap again to play",
+  "recitation.play": "Hear the recitation",
+  "recitation.credit": "Read by {reader}, public domain ·",
   "study.title": "Study",
   "study.intro": "Practise with flashcards and short quizzes. Your progress stays on this device.",
   "study.chapter": "Chapter",
@@ -343,6 +345,8 @@ export const ta: Dictionary = {
   "audio.stopped": "நிறுத்தப்பட்டது",
   "audio.unavailable": "இந்தச் சாதனத்தில் {language} ஒலி கிடைக்கவில்லை",
   "audio.tapAgain": "ஒலிக்க மீண்டும் தொடுங்கள்",
+  "recitation.play": "ஓதலைக் கேள்",
+  "recitation.credit": "ஓதியவர்: {reader}, பொதுக் களம் ·",
   "study.title": "பயிற்சி",
   "study.intro":
     "அட்டைகள், சிறு வினாக்கள் மூலம் பயிலுங்கள். உங்கள் முன்னேற்றம் இந்தச் சாதனத்திலேயே இருக்கும்.",

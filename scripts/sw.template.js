@@ -34,7 +34,8 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-const cacheable = (res) => res && res.ok && res.type === "basic";
+// Only complete (200) same-origin responses: never partial (206) audio ranges, errors or opaque.
+const cacheable = (res) => res && res.status === 200 && res.type === "basic";
 
 async function put(cacheName, request, response) {
   if (!cacheable(response)) return;
@@ -95,6 +96,8 @@ async function staleWhileRevalidate(request) {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  // Media range requests (seeking in <audio>) go straight to the network.
+  if (request.headers.has("range")) return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === "/sw-kill.json" || url.pathname === "/sw.js") return;

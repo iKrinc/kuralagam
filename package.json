@@ -23,7 +23,11 @@
     "fetch:sources": "tsx scripts/fetch-sources.ts",
     "validate:data": "tsx scripts/validate-data.ts",
     "build:data": "tsx scripts/build-data.ts",
-    "headers": "tsx scripts/headers.ts"
+    "headers": "tsx scripts/headers.ts",
+    "audio:fetch": "tsx scripts/fetch-audio.ts",
+    "audio:align": "tsx scripts/audio-align.ts",
+    "audio:review": "tsx scripts/audio-review.ts",
+    "audio:apply": "tsx scripts/audio-apply.ts"
   },
   "browserslist": [
     "chrome >= 100",
