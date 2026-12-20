@@ -125,6 +125,18 @@ function flattenSegmentPayloads(dir: string): number {
   return count;
 }
 
+/** Fill the service-worker template. Fails the build if a placeholder is missing or left over. */
+export function renderServiceWorker(template: string, version: string, precache: string[]): string {
+  const slots = ['"__VERSION__"', "__PRECACHE__"];
+  for (const slot of slots) {
+    if (template.split(slot).length !== 2)
+      throw new Error(`sw.template.js must contain ${slot} once`);
+  }
+  return template
+    .replace('"__VERSION__"', JSON.stringify(version))
+    .replace("__PRECACHE__", JSON.stringify(precache));
+}
+
 function buildServiceWorker(indexHtml: string, offlineHtml: string): void {
   const assets = new Set<string>([
     "/",
@@ -140,10 +152,7 @@ function buildServiceWorker(indexHtml: string, offlineHtml: string): void {
   const list = [...assets].sort();
   const version = createHash("sha256").update(list.join("\n")).digest("hex").slice(0, 12);
   const template = readFileSync(join(ROOT, "scripts", "sw.template.js"), "utf8");
-  writeFileSync(
-    join(OUT, "sw.js"),
-    template.replace("__VERSION__", version).replace("__PRECACHE__", JSON.stringify(list)),
-  );
+  writeFileSync(join(OUT, "sw.js"), renderServiceWorker(template, version, list));
   console.log(`sw.js ${version}: ${list.length} precached assets`);
 }
 

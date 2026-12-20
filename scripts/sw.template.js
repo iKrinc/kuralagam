@@ -1,6 +1,6 @@
 /* Kuralagam service worker (CLAUDE.md §10). Same-origin GET only; versioned caches; old caches
  * deleted on activate; never caches opaque or non-OK responses; kill-switch via /sw-kill.json.
- * scripts/postbuild.ts replaces __VERSION__ and __PRECACHE__ and writes the result to out/sw.js. */
+ * scripts/postbuild.ts fills in the version and precache list below and writes out/sw.js. */
 const VERSION = "__VERSION__";
 const PRECACHE = __PRECACHE__;
 const SHELL = `kuralagam-shell-${VERSION}`;

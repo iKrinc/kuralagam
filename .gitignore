@@ -22,3 +22,4 @@ data/translate-work/
 
 .vercel
 .env*
+!.env.example
