@@ -24,6 +24,7 @@ import {
   type Structure,
 } from "../src/lib/data/schema";
 import { isTamilLine } from "../src/lib/data/text";
+import { getLanguage } from "../src/lib/languages";
 import {
   majority,
   normaliseLine,
@@ -341,7 +342,13 @@ function validateMeaningTree(): Report {
       }
       const [first, last] = chapterRange(ch);
       const expected = Array.from({ length: last - first + 1 }, (_, i) => first + i);
-      const r = validateMeanings(readJson(join(MEANINGS, lang, f)), ids, expected, `${lang}/${f}`);
+      const r = validateMeanings(
+        readJson(join(MEANINGS, lang, f)),
+        ids,
+        expected,
+        `${lang}/${f}`,
+        getLanguage(lang)?.script,
+      );
       errors.push(...r.errors);
     }
     if (files.length !== CHAPTER_COUNT)

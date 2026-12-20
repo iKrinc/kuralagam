@@ -1,0 +1,42 @@
+# Gujarati (gu) glossary
+
+Fixed while translating chapters 1–34. Later runs: keep these terms.
+
+- aram / virtue (அறம்): ધર્મ
+- porul / wealth (பொருள்): સંપત્તિ (અર્થ for the book name)
+- inbam / love (இன்பம் / காமம்): પ્રેમ (સુખ for pleasure)
+- அன்பு love, affection (ch 8): પ્રેમ; loving people: પ્રેમાળ લોકો
+- ஆதி பகவன் (kural 1): આદિ ભગવાન
+- இறைவன் the Lord: પ્રભુ
+- ஊழ் fate: ભાગ્ય
+- வினை deeds: કર્મ; evil deeds (தீவினை): દુષ્કર્મ
+- தவம் austerity: તપ; those who practise it: તપસ્વીઓ
+- துறவு renunciation: ત્યાગ (સંન્યાસ where formal renunciation of the world is meant); those who renounced: ત્યાગીઓ
+- இல்வாழ்க்கை household life: ગૃહસ્થ જીવન; householder: ગૃહસ્થ
+- சான்றோர் the noble: સજ્જનો
+- கயவர் the base: નીચ લોકો
+- அரசன் king: રાજા
+- அமைச்சு minister: મંત્રી
+- நட்பு friendship: મિત્રતા
+- ஒற்று spy: ગુપ્તચર
+- ஊடல் lovers' sulk: રિસામણું
+- தோழி the (woman's) friend: સખી
+- தலைவி / தலைவன் the beloved / the lover: પ્રિયતમા / પ્રિયતમ
+- அருள் compassion: કરુણા
+- ஒழுக்கம் good conduct: સદાચાર
+- புகழ் renown, good name: કીર્તિ / સારું નામ
+- பழி blame, disgrace: નિંદા / કલંક
+- விருந்து guest, hospitality: અતિથિ, અતિથિસત્કાર
+- வெகுளி / சினம் anger: ક્રોધ
+- அழுக்காறு envy: ઈર્ષ્યા
+- வெஃகுதல் coveting: લાલસા
+- the five senses: પાંચ ઇન્દ્રિયો
+- seven births: સાત જન્મો
+- heaven / world of the gods: સ્વર્ગ / દેવલોક
+- release (வீடு): મોક્ષ
+- hell: નરક
+- goddess of fortune (திரு, செய்யவள்): સૌભાગ્યની દેવી
+- impartiality, fairness (நடுவு நிலைமை): નિષ્પક્ષતા
+- truthfulness (வாய்மை): સત્યનિષ્ઠા
+- self-restraint (அடக்கம்): આત્મસંયમ / સંયમ
+- patience, forbearance (பொறை): સહનશીલતા

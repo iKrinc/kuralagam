@@ -36,11 +36,12 @@ Lines decided without a two-source majority:
 
 ## Meanings
 
-| Id                                | Language                          | Kind          | Method                                                                                                   | Quality  | License   |
-| --------------------------------- | --------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------- | -------- | --------- |
-| kuralagam-plain-en                | English                           | plain-meaning | ai (Claude), grounded in the Tamil text; classical (Parimelazhagar) interpretation for disputed couplets | standard | CC BY 4.0 |
-| kuralagam-plain-ta                | Tamil                             | plain-meaning | ai (Claude), as above                                                                                    | standard | CC BY 4.0 |
-| kuralagam-mt-hi / -te / -ml / -kn | Hindi, Telugu, Malayalam, Kannada | translation   | ai (Claude) from the Tamil kural + English and Tamil plain meanings                                      | standard | CC BY 4.0 |
+| Id                                                                    | Language                                                                                                                | Kind          | Method                                                                                                   | Quality  | License   |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------- | -------- | --------- |
+| kuralagam-plain-en                                                    | English                                                                                                                 | plain-meaning | ai (Claude), grounded in the Tamil text; classical (Parimelazhagar) interpretation for disputed couplets | standard | CC BY 4.0 |
+| kuralagam-plain-ta                                                    | Tamil                                                                                                                   | plain-meaning | ai (Claude), as above                                                                                    | standard | CC BY 4.0 |
+| kuralagam-mt-hi / -te / -ml / -kn                                     | Hindi, Telugu, Malayalam, Kannada                                                                                       | translation   | ai (Claude) from the Tamil kural + English and Tamil plain meanings                                      | standard | CC BY 4.0 |
+| kuralagam-mt-mr / -gu / -bn / -pa / -or / -as / -ur / -ne / -si / -sa | Marathi, Gujarati, Bengali, Punjabi, Odia, Assamese, Urdu, Nepali, Sinhala, Sanskrit (Tier 2, partial: see PROGRESS.md) | translation   | ai (Claude) from the Tamil kural + English plain meaning                                                 | standard | CC BY 4.0 |
 
 ## Translations (human, public domain)
 

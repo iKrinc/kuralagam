@@ -42,7 +42,7 @@ Rules for the **Kuralagam Plain Meaning** (English and Tamil, written for this p
 ## Machine translations into other languages
 
 - Translate from the Tamil kural **and** the English + Tamil plain meanings. Never from another published translation.
-- Use the glossary above, adding per-language columns here as languages are added.
+- Use the glossary above. Each Tier 2+ language has its own fixed renderings in `docs/glossaries/<lang>.md`, written with its first 34 chapters and used for the rest of the book.
 - Spot-check 5% per language by back-translation; log results in docs/SOURCES.md.
 
 ## Tier 1 glossary (as used in the shipped translations)

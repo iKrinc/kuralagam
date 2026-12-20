@@ -21,18 +21,18 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 
 ## Phase 2 — Design system and core pages
 
-- [ ] Tokens, themes (light/sepia/dusk), fonts per script, brand mark, icons, manifest
-- [ ] Home, Browse, Chapter, Kural, Search, Favourites, About/Sources/Privacy, not-found, error, offline
-- [ ] Language registry, picker, side-by-side, badges, fallback chain
-- [ ] Responsive 320–1440+, bottom nav; web-design-guidelines audit; Playwright + axe at 5 viewports
-- [ ] Commit `feat(ui): design system, core pages and language picker`
+- [x] Tokens, themes (light/sepia/dusk), fonts per script, brand mark, icons, manifest
+- [x] Home, Browse, Chapter, Kural, Search, Favourites, About/Sources/Privacy, not-found, error, offline
+- [x] Language registry, picker, side-by-side, badges, fallback chain
+- [x] Responsive 320–1440+, bottom nav; web-design-guidelines audit; Playwright + axe at 5 viewports
+- [x] Commit `feat(ui,audio): …` (Phases 2 and 3 landed together in 3a1c684)
 
 ## Phase 3 — Audio
 
-- [ ] §8 complete; unmounted when unavailable
-- [ ] Mocked speechSynthesis tests (a)–(e)
-- [ ] Playwright screenshots of each state
-- [ ] Commit `feat(audio): capability-gated read-aloud`
+- [x] §8 complete; unmounted when unavailable
+- [x] Mocked speechSynthesis tests (a)–(e)
+- [x] Playwright checks of each state (DOM assertions; screenshots in docs/screenshots)
+- [x] Commit (with Phase 2, 3a1c684)
 
 ## Phase 4 — Languages
 
@@ -51,12 +51,12 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 
 ## Phase 6 — Hardening and release
 
-- [ ] Security (§10): CSP hashes, header generator, security CI, Dependabot, SBOM, tests
-- [ ] AccessLint + web-design-guidelines full audit; keyboard, 200%, offline, slow-3G; Lighthouse CI
-- [ ] README, CONTRIBUTING, ARCHITECTURE, ACCESSIBILITY, DEPLOY
+- [x] Security (§10): CSP hashes, header generator, security CI, Dependabot, SBOM, tests
+- [x] AccessLint + web-design-guidelines full audit; keyboard, 200%, offline, slow-3G; Lighthouse CI
+- [x] README, CONTRIBUTING, ARCHITECTURE, ACCESSIBILITY, DEPLOY
 - [ ] Fresh-context review subagent; fix findings
-- [ ] (Optional) pre-recorded Tamil audio
-- [ ] Commit `chore: security hardening, docs and release readiness`
+- [x] (Optional) pre-recorded Tamil audio: replaced by the human LibriVox recitation (Phase D), which needs a Tamil reader to approve clips
+- [x] Commit `chore: security hardening, docs and release readiness` (12ae728)
 - [ ] Final report
 
 ## v2 — Palm-leaf library (docs/PLAN-v2.md)

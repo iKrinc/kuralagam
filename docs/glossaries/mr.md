@@ -1,0 +1,29 @@
+# Marathi (mr) glossary for the Kuralagam Plain Meaning
+
+- aram / virtue: धर्म (adjective: सद्गुणी; good deeds: सत्कर्म)
+- porul / wealth: संपत्ती (Book 2 title: अर्थ)
+- inbam / love: प्रेम (pleasure, happiness: सुख / आनंद)
+- ஆதி பகவன் (kural 1): आदि भगवान
+- இறைவன் the Lord / the Divine (chapter 1): प्रभू
+- ஊழ் fate: नियती
+- வினை deeds: कर्म
+- தவம் austerity: तप (ascetic: तपस्वी)
+- துறவு renunciation: संन्यास (those who renounce: संन्यासी; to give up: त्याग करणे)
+- இல்வாழ்க்கை household life: गृहस्थ जीवन (householder: गृहस्थ)
+- சான்றோர் the noble: सज्जन
+- கயவர் the base: नीच लोक
+- அரசன் / வேந்து / இறை king: राजा
+- அமைச்சு minister: मंत्री
+- நட்பு friendship: मैत्री (friend: मित्र)
+- ஒற்று spy: हेर
+- ஊடல் lovers' sulk: रुसवा (to sulk: रुसणे)
+- தோழி the (woman's) friend: सखी
+- தலைவி / தலைவன் the beloved (woman) / the lover (man): प्रेयसी / प्रियकर
+- guest, hospitality: पाहुणा, आदरातिथ्य
+- release (from births): मोक्ष
+- the five senses: पाच इंद्रिये
+- blame: निंदा
+- learning / the learned: विद्या / विद्वान
+- envy: मत्सर; greed: लोभ; anger: क्रोध
+- the seven births: सात जन्म
+- Love-book speaker labels: The man says: पुरुष म्हणतो: / The woman says: स्त्री म्हणते: (following the English plain meaning; none added where it names no speaker)

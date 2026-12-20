@@ -15,6 +15,7 @@ import {
 } from "../../src/lib/data/schema";
 import {
   findTextProblems,
+  scriptShare,
   isLatinTransliteration,
   isTamilLine,
   words,
@@ -117,6 +118,7 @@ export function validateMeanings(
   sourceIds: ReadonlySet<string>,
   expected: number[],
   label: string,
+  script?: string,
 ): Report {
   const errors: string[] = [];
   if (!Array.isArray(input)) return { errors: [`${label}: not an array`], warnings: [] };
@@ -135,6 +137,10 @@ export function validateMeanings(
     if (!sourceIds.has(m.src)) errors.push(`${label}: kural ${m.n} has unknown src "${m.src}"`);
     for (const p of findTextProblems(m.text)) errors.push(`${label}: kural ${m.n}: ${p}`);
     if (m.text.normalize("NFC") !== m.text) errors.push(`${label}: kural ${m.n}: not NFC`);
+    const share = script ? scriptShare(m.text, script) : null;
+    // Proper nouns may stay in Latin; anything below 85 % is the wrong language or script.
+    if (share !== null && share < 0.85)
+      errors.push(`${label}: kural ${m.n}: only ${Math.round(share * 100)}% ${script} letters`);
   }
   for (const n of expected) if (!got.has(n)) errors.push(`${label}: missing kural ${n}`);
   for (const n of got)

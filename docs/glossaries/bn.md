@@ -1,0 +1,44 @@
+# Bengali (bn) glossary
+
+Standard colloquial Bengali (চলিত ভাষা). Used for chapters 1–34; later runs should keep these terms.
+
+- aram / virtue: ধর্ম (ধার্মিক for the virtuous)
+- porul / wealth: সম্পদ (অর্থ when paired with ধর্ম, as in ধর্ম ও অর্থ)
+- inbam / love (Book 3): প্রেম (সুখ for pleasure; ভালোবাসা for அன்பு, affection, chapter 8)
+- ஆதி பகவன் (kural 1): আদি ভগবান
+- இறைவன் the Lord: প্রভু
+- ஊழ் fate: নিয়তি
+- வினை deeds: কর্ম (মন্দ কাজ / সৎকর্ম for evil / good deeds)
+- தவம் austerity: তপস্যা (তপস্বী for ascetics)
+- துறவு renunciation: ত্যাগ / সন্ন্যাস (সংসারত্যাগী for those who renounced)
+- இல்வாழ்க்கை household life: গৃহস্থ জীবন (গৃহস্থ for the householder)
+- சான்றோர் the noble: সজ্জন
+- கயவர் the base: নীচ লোক
+- அரசன் king: রাজা
+- அமைச்சர் minister: মন্ত্রী
+- நட்பு friendship: বন্ধুত্ব
+- ஒற்று spy: গুপ্তচর
+- ஊடல் lovers' sulk: অভিমান
+- தோழி the (woman's) friend: সখী
+- தலைவி / தலைவன் the beloved / the lover: প্রিয়া / প্রিয়তম
+- அருள் compassion, grace: করুণা
+- ஒழுக்கம் good conduct: সদাচার
+- அடக்கம் self-restraint: সংযম
+- பொறை forbearance: সহনশীলতা
+- அழுக்காறு envy: ঈর্ষা
+- வெகுளி / சினம் anger: ক্রোধ
+- வாய்மை truthfulness: সত্যবাদিতা
+- புகழ் fame, good name: যশ / সুনাম
+- பழி blame, disgrace: নিন্দা / কলঙ্ক
+- விருந்து guest, hospitality: অতিথি, অতিথি-সৎকার
+- ஒப்புரவு helping others, duty to society: পরোপকার
+- ஈகை giving: দান
+- heaven, world of the gods: স্বর্গ / দেবলোক
+- hell: নরক
+- seven births: সাত জন্ম
+- the five senses: পঞ্চ ইন্দ্রিয়
+- goddess of fortune (திரு / செய்யவள்): সৌভাগ্যের দেবী
+- Indra: ইন্দ্র
+- anthanar (kural 30): অন্তণর
+- anicham flower (kural 90): অনিচ্চম ফুল
+- kunri seed (kural 277): কুঁচ ফল

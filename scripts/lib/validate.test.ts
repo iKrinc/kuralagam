@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Kural, Structure } from "../../src/lib/data/schema";
-import { findTextProblems, isTamilLine } from "../../src/lib/data/text";
+import { findTextProblems, isTamilLine, scriptShare } from "../../src/lib/data/text";
 import { majority, extractCouplets, normaliseLine } from "./parse-sources";
 import {
   validateKurals,
@@ -231,5 +231,27 @@ describe("validateTranslation", () => {
     expect(
       validateTranslation(file([{ n: 1, lines: ["only one"] }]), ids, "t").errors,
     ).toHaveLength(1);
+  });
+});
+
+describe("scriptShare", () => {
+  it("measures how much of a meaning is in the language's own script", () => {
+    expect(scriptShare("ગુજરાતી લખાણ.", "Gujr")).toBe(1);
+    expect(scriptShare("हिन्दी में लिखा", "Gujr")).toBe(0);
+    expect(scriptShare("ಕನ್ನಡ Valluvar", "Knda")).toBeLessThan(0.85);
+    expect(scriptShare("اردو میں۔", "Arab")).toBe(1);
+    expect(scriptShare("日本語のテキスト", "Jpan")).toBe(1);
+    expect(scriptShare("abc", "Zzzz")).toBeNull();
+  });
+
+  it("fails meanings written in the wrong script", () => {
+    const r = validateMeanings(
+      [{ n: 1, text: "Written in English by mistake.", src: "s" }],
+      new Set(["s"]),
+      [1],
+      "gu/1.json",
+      "Gujr",
+    );
+    expect(r.errors).toEqual(["gu/1.json: kural 1: only 0% Gujr letters"]);
   });
 });

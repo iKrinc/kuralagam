@@ -1,0 +1,43 @@
+# Urdu (ur) glossary
+
+Fixed renderings used in data/meanings/ur. Plain modern Urdu, Arabic script, light on Persianisation. Punctuation: ، for commas, ؛ for semicolons, ؟ for questions, ۔ for full stops.
+
+- aram / virtue: نیکی
+- porul / wealth: دولت
+- inbam / love: محبت (pleasure, lust in a bad sense: لذت)
+- ஆதி பகவன் (kural 1): آدی بھگوان
+- இறைவன் the Lord (chapter 1): مالک; the One (descriptive epithets): ہستی
+- ஊழ் fate: تقدیر
+- வினை deeds: اعمال (good deeds: نیک اعمال / نیک کام; evil deeds: برے اعمال)
+- தவம் austerity: ریاضت (one who practises it: ریاضت کرنے والا)
+- துறவு renunciation: ترکِ دنیا (those who renounced: تارکِ دنیا لوگ / دنیا ترک کرنے والے)
+- இல்வாழ்க்கை household life: گھریلو زندگی (householder: گھریلو زندگی گزارنے والا)
+- சான்றோர் the noble / people of worth: شریف لوگ (singular: شریف انسان)
+- கயவர் the base: کمینے لوگ
+- அரசன் king: بادشاہ
+- அமைச்சு minister: وزیر
+- நட்பு friendship: دوستی
+- ஒற்று spy: جاسوس
+- ஊடல் lovers' sulk: روٹھنا
+- தோழி the (woman's) friend: سہیلی
+- Valluvar: ولّوور (never translated)
+- the gods / world of the gods: دیوتا / دیوتاؤں کی دنیا
+- heaven (மேலுலகம்): جنت; hell: دوزخ
+- birth(s), seven births: جنم، سات جنم
+- release (from births): نجات
+- goddess of fortune (திரு, செய்யாள்): دولت کی دیوی
+- compassion (அருள்): رحم دلی; grace: رحم
+- love (அன்பு, Book 1): محبت
+- good conduct (ஒழுக்கம்): اچھا چال چلن
+- self-restraint (அடக்கம்): ضبطِ نفس / ضبط
+- forbearance (பொறை): برداشت / صبر
+- envy: حسد; coveting: لالچ; backbiting: غیبت / پیٹھ پیچھے برائی
+- fairness / impartiality: انصاف
+- fame / good name (புகழ்): شہرت / نیک نامی
+- truthfulness (வாய்மை): سچائی
+- anger: غصہ
+- the five senses: پانچوں حواس
+- the wise / the learned: دانا لوگ / اہلِ علم
+- anthanar (kural 30): اَنتھنر (kept as a proper term)
+- Indra: اندر
+- crore: کروڑ

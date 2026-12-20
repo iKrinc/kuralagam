@@ -85,3 +85,45 @@ export function isLatinTransliteration(text: string): boolean {
 export function words(line: string): string[] {
   return line.split(/\s+/u).filter(Boolean);
 }
+
+/** ISO 15924 codes in the language registry → the Unicode scripts their letters belong to. */
+const SCRIPT_LETTERS: Record<string, RegExp> = {
+  Taml: /\p{Script=Tamil}/u,
+  Latn: /\p{Script=Latin}/u,
+  Deva: /\p{Script=Devanagari}/u,
+  Telu: /\p{Script=Telugu}/u,
+  Mlym: /\p{Script=Malayalam}/u,
+  Knda: /\p{Script=Kannada}/u,
+  Gujr: /\p{Script=Gujarati}/u,
+  Beng: /\p{Script=Bengali}/u,
+  Guru: /\p{Script=Gurmukhi}/u,
+  Orya: /\p{Script=Oriya}/u,
+  Arab: /\p{Script=Arabic}/u,
+  Sinh: /\p{Script=Sinhala}/u,
+  Mtei: /\p{Script=Meetei_Mayek}/u,
+  Olck: /\p{Script=Ol_Chiki}/u,
+  Thai: /\p{Script=Thai}/u,
+  Mymr: /\p{Script=Myanmar}/u,
+  Hans: /\p{Script=Han}/u,
+  Hant: /\p{Script=Han}/u,
+  Jpan: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,
+  Kore: /[\p{Script=Hangul}\p{Script=Han}]/u,
+  Hebr: /\p{Script=Hebrew}/u,
+  Cyrl: /\p{Script=Cyrillic}/u,
+  Grek: /\p{Script=Greek}/u,
+};
+
+/**
+ * Share of the letters in `text` written in `script` (ISO 15924), or null for an unknown script.
+ * Catches a translation run that answered in the wrong script (English, or Hindi for Gujarati).
+ */
+export function scriptShare(text: string, script: string): number | null {
+  const re = SCRIPT_LETTERS[script];
+  if (!re) return null;
+  const letters = [...text].filter((c) => /\p{L}|\p{M}/u.test(c));
+  if (!letters.length) return 0;
+  // Combining marks count only in their own script, or when shared by all (Script=Inherited).
+  return (
+    letters.filter((c) => re.test(c) || /\p{Script=Inherited}/u.test(c)).length / letters.length
+  );
+}

@@ -28,7 +28,8 @@
     "audio:align": "tsx scripts/audio-align.ts",
     "audio:review": "tsx scripts/audio-review.ts",
     "audio:apply": "tsx scripts/audio-apply.ts",
-    "pope:verify": "tsx scripts/pope-verify.ts"
+    "pope:verify": "tsx scripts/pope-verify.ts",
+    "translate:prep": "tsx scripts/translate-prep.ts"
   },
   "browserslist": [
     "chrome >= 100",

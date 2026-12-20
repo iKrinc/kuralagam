@@ -1,0 +1,39 @@
+# Sinhala (si) glossary
+
+- aram / virtue: ධර්මය
+- porul / wealth: ධනය (සම්පත් for means/resources)
+- inbam / kamam / love (Book 3): ප්‍රේමය (அன்பு, love/affection in Book 1: ආදරය)
+- ஆதி பகவன் (kural 1): ආදි භගවාන්
+- இறைவன் the Lord / the Divine: ඊශ්වරයා
+- ஊழ் fate: දෛවය
+- வினை deeds: කර්ම / ක්‍රියා (good deeds: යහපත් ක්‍රියා; evil deeds: නපුරු ක්‍රියා)
+- தவம் austerity: තපස (ascetics: තපස්වීන්)
+- துறவு renunciation: ලෝකය අත්හැරීම (those who renounced: ලෝකය අත්හළ අය)
+- இல்வாழ்க்கை household life: ගෘහස්ථ ජීවිතය (householder: ගෘහස්ථයා)
+- சான்றோர் the noble: උතුමන් (person of worth: උතුමෙකු)
+- கயவர் the base: නීචයන්
+- அரசன் king: රජු
+- அமைச்சு minister: ඇමති
+- நட்பு friendship: මිත්‍රත්වය
+- ஒற்று spy: ඔත්තුකරු
+- ஊடல் lovers' sulk: ප්‍රණය කෝපය
+- தோழி the (woman's) friend: යෙහෙළිය
+- தலைவி / தலைவன் the beloved / the lover: පෙම්වතිය / පෙම්වතා
+- Valluvar: වල්ලුවර්
+- the wise (அறிவுடையார்): ප්‍රාඥයන්
+- good conduct (ஒழுக்கம்): යහපැවැත්ම
+- self-restraint (அடக்கம்): ආත්ම සංයමය / සංයමය
+- compassion (அருள்): කරුණාව
+- envy (அழுக்காறு): ඊර්ෂ්‍යාව
+- coveting (வெஃகல்): ලෝභය
+- anger (வெகுளி / சினம்): කෝපය
+- truthfulness (வாய்மை): සත්‍යවාදී බව
+- fame / good name (புகழ் / இசை): කීර්තිය / යහපත් නාමය
+- guest / hospitality: අමුත්තා / ආගන්තුක සත්කාරය
+- the five senses: පංචේන්ද්‍රියන්
+- seven births: ජාති හත
+- release (வீடு): විමුක්තිය
+- heaven / world of the gods: දිව්‍ය ලෝකය / දෙවියන්ගේ ලෝකය; hell: නිරය
+- this world / the next: මෙලොව / පරලොව
+- goddess of fortune (திரு / செய்யவள்): සෞභාග්‍යයේ දේවිය
+- sages (புலவர் / நூலோர்): ඍෂීන්
