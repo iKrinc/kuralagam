@@ -19,3 +19,6 @@ public/data/
 .claude/
 .lighthouseci/
 data/translate-work/
+
+.vercel
+.env*
