@@ -211,3 +211,5 @@ The owner asked for the project to be pushed to GitHub and deployed to Vercel. B
 - **Layout:** CI's Linux fonts are wider than Windows', which showed that a long Tamil chapter title could push `/browse` 6 px wider than the screen. Chapter cards now shrink and break such a word.
 - **Accessibility:** the sources table on `/about` scrolls sideways on phones, so it is now a labelled region the keyboard can reach.
 - **Dependabot:** pull requests failing CI are not merged just because they exist; they are rechecked against the fixed `main`.
+
+**Site address:** `SITE_URL` was `kuralagam.app`, which has not been bought, so canonical links, the sitemap, share previews and image cards on the live site pointed nowhere. It is now `kuralagam.vercel.app`; DEPLOY.md says when to change it.

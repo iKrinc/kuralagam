@@ -2,27 +2,22 @@
 
 Kuralagam is a static export (`out/`). It needs **no environment variables and no secrets** to build or run. Production is `main`; every pull request gets a preview.
 
-## What the owner must do (needs your accounts)
+## Live setup (since 2026-12-20)
 
-1. **Create the GitHub repository and push** (this was not done automatically; see the final report in PROGRESS.md):
-   ```bash
-   # on github.com: create an empty public repository named kuralagam (no README, no licence)
-   git remote add origin https://github.com/<your-account>/kuralagam.git
-   git push -u origin main
-   ```
-2. **Connect Vercel** (dashboard → Add New → Project → Import the repository). Settings come from `vercel.json`:
-   - Framework preset: _Other_ (`framework: null`), install `corepack enable pnpm && pnpm install --frozen-lockfile`, build `pnpm build`, output `out`. No environment variables.
-   - If the install step fails on the pnpm version, add the environment variable `ENABLE_EXPERIMENTAL_COREPACK=1` (Project → Settings → Environment Variables) and redeploy.
-3. **Buy the domain** `kuralagam.app` (checked available on 2026-11-02; `.com` was taken) at any registrar, then in Vercel → Project → Settings → Domains add `kuralagam.app` and `www.kuralagam.app`.
-4. **DNS** at the registrar (Vercel shows the exact values):
-   - `kuralagam.app` → `A 76.76.21.21`
-   - `www` → `CNAME cname.vercel-dns.com`
-   - `.app` is HSTS-preloaded: it only works over HTTPS, which Vercel provisions automatically.
-5. **Verify** after the first production deploy:
-   ```bash
-   curl -sI https://kuralagam.app/kural/1 | grep -iE "content-security|strict-transport|x-content-type|referrer|permissions|cross-origin"
-   ```
-6. Optional: add `SNYK_TOKEN` as a GitHub Actions secret to enable the Snyk job in `security.yml`.
+- Repository: https://github.com/iKrinc/kuralagam (public). Every push to `main` deploys to production; every pull request gets a preview.
+- Site: https://kuralagam.vercel.app (Vercel project `kuralagam`). Settings come from `vercel.json`; no environment variables are needed.
+- Check the headers after a deploy:
+  ```bash
+  curl -sI https://kuralagam.vercel.app/kural/1 | grep -iE "content-security|strict-transport|x-content-type|referrer|permissions|cross-origin"
+  ```
+
+## Moving to kuralagam.app (needs the owner)
+
+1. Buy `kuralagam.app` (available on 2026-11-02; `.com` was taken) at any registrar, then add `kuralagam.app` and `www.kuralagam.app` in Vercel → Project → Settings → Domains.
+2. Set the DNS records Vercel shows at the registrar. `.app` works only over HTTPS, which Vercel provisions.
+3. Once the domain opens the site, change `SITE_URL` in `src/lib/site.ts` to `https://kuralagam.app` and push. Canonical links, the sitemap, share previews and image cards all follow it. Do not change it earlier: links would point at a site that does not exist.
+
+Optional: add `SNYK_TOKEN` as a GitHub Actions secret to enable the Snyk job in `security.yml`.
 
 ## Cloudflare Pages / Netlify (alternative)
 

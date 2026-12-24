@@ -2,6 +2,8 @@
 
 _The Thirukkural for everyone — read it, hear it, learn it._ · _எல்லோருக்குமான திருக்குறள்._
 
+**Live: https://kuralagam.vercel.app**
+
 A free, open web app (installable PWA) for reading, hearing and learning the **Thirukkural** — all 1,330 couplets of Thiruvalluvar in Tamil, with plain meanings in many languages. No login, no ads, no tracking, no cookies.
 
 | Phone                                                                | Desktop                                                            |

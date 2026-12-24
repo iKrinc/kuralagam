@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_URL } from "@/lib/site";
 import type { Kural } from "@/lib/data/schema";
 
 const W = 1200;
@@ -74,7 +75,7 @@ export async function renderKuralCard(kural: Kural, meaning: string | undefined)
   }
   ctx.fillStyle = "#2b3045";
   ctx.font = `600 24px ${SANS}`;
-  ctx.fillText(`திருக்குறள் ${kural.n}  ·  kuralagam.app`, 110, H - 100);
+  ctx.fillText(`திருக்குறள் ${kural.n}  ·  ${new URL(SITE_URL).host}`, 110, H - 100);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png"),
