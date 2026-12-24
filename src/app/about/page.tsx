@@ -46,9 +46,18 @@ export default function AboutPage() {
         AI&rdquo; label, and experimental languages carry an extra warning. Modern copyrighted
         commentaries are not used.
       </p>
-      <div className="overflow-x-auto">
+      {/* Scrolls sideways on narrow screens, so the keyboard must be able to reach it. */}
+      <div
+        className="overflow-x-auto"
+        role="region"
+        aria-labelledby="meaning-sources"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+      >
         <table className="w-full border-collapse text-start" style={{ fontSize: "var(--step--1)" }}>
-          <caption className="mb-2 text-start font-semibold">Meaning sources</caption>
+          <caption id="meaning-sources" className="mb-2 text-start font-semibold">
+            Meaning sources
+          </caption>
           <thead>
             <tr className="border-b border-line">
               <th scope="col" className="py-2 pe-3 text-start">

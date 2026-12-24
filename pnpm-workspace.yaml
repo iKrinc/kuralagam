@@ -9,3 +9,7 @@ allowBuilds:
 # Security overrides for dev-toolchain transitive dependencies (see docs/DECISIONS.md).
 overrides:
   cross-spawn: ">=7.1.1 <8"
+  vite@8: ">=8.3.7 <9"
+  parse5@8: ">=8.1.1 <9"
+  semver@6: ">=6.3.2 <7"
+  minimatch@10: ">=11.0.8 <12"

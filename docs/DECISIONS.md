@@ -204,3 +204,10 @@ Rejected: translating from another language's translation (§7); waiting for eve
 ## 2026-12-20 — Publishing: GitHub repository and Vercel (owner request)
 
 The owner asked for the project to be pushed to GitHub and deployed to Vercel. Before the first push the local commits' author address was changed from the owner's personal e-mail to their GitHub no-reply address (`<id>+iKrinc@users.noreply.github.com`), so a public repository does not publish the personal address. This rewrote only unpushed local history (nothing had been pushed, so nothing was force-pushed). The repository is public because the project is open by design (§1). Local tooling note: Node 26 no longer bundles corepack, so locally pnpm runs from its cached copy; Vercel and CI still use `corepack enable pnpm` with their own Node.
+
+## 2026-12-24 — First CI run on GitHub: advisories and Linux-font layout
+
+- **Advisories (all dev tooling, none in the shipped site):** `pnpm-workspace.yaml` overrides now force patched vite (critical, dev-server code execution), parse5, semver 6 and minimatch. minimatch goes from 10 to 11, a major step for typescript-eslint, which has no patched 10.x; lint passes with it. Remove an override once its parent package asks for a patched version itself.
+- **Layout:** CI's Linux fonts are wider than Windows', which showed that a long Tamil chapter title could push `/browse` 6 px wider than the screen. Chapter cards now shrink and break such a word.
+- **Accessibility:** the sources table on `/about` scrolls sideways on phones, so it is now a labelled region the keyboard can reach.
+- **Dependabot:** pull requests failing CI are not merged just because they exist; they are rechecked against the fixed `main`.
