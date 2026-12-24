@@ -91,11 +91,12 @@ No item was classed as wrong, so no meanings were changed. No copied-sounding co
 
 Each sampled translation is read back against the English plain meaning by Claude, the same kind of model that wrote it. It catches lost or changed meaning, not every unnatural phrase; it is not a native-speaker review.
 
-| Language     | OK  | Minor | Wrong | Notes                                                                                     |
-| ------------ | --- | ----- | ----- | ----------------------------------------------------------------------------------------- |
-| Marathi (mr) | 66  | 1     | 0     | 1187: "scooping me up" had become "lifting me in its arms"; corrected                     |
-| Nepali (ne)  | 65  | 2     | 0     | 307: grammar slip; 427: "what is happening" for "what is going to happen"; both corrected |
-| Bengali (bn) | 67  | 0     | 0     |                                                                                           |
+| Language      | OK  | Minor | Wrong | Notes                                                                                                                                                     |
+| ------------- | --- | ----- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Marathi (mr)  | 66  | 1     | 0     | 1187: "scooping me up" had become "lifting me in its arms"; corrected                                                                                     |
+| Nepali (ne)   | 65  | 2     | 0     | 307: grammar slip; 427: "what is happening" for "what is going to happen"; both corrected                                                                 |
+| Bengali (bn)  | 67  | 0     | 0     |                                                                                                                                                           |
+| Sanskrit (sa) | 63  | 4     | 0     | 227: "rarely" had a word meaning "hard to obtain"; 767 dropped "real"; 167 and 1007: grammar; all corrected. The millet grain now has one name throughout |
 
 Fixed outside the samples: Nepali 531–536 used a word that mainly means unconsciousness for "forgetfulness", and 763 had a garbled word for "cobra"; both corrected.
 

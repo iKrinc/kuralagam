@@ -72,8 +72,8 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [ ] Echo craft (play the recitation, the player repeats) once enough clips are verified
 - [x] Phase E (2026-12-16): G. U. Pope's 1886 English verse for all 1,330 kurals, verified word by word against OCR of three scans of the printed book (95 proposed corrections each reviewed, 10 read by hand), on every kural page in Pope's own lines; open: kural 1301 needs a look at the page image
 - [ ] Phase F: more meaning languages (Tier 2, Tier 3)
-  - [x] Marathi, Nepali, Bengali: 133/133 chapters, 5% sample checked (2026-12-24)
-  - [ ] Sanskrit, Gujarati, Punjabi, Odia, Assamese, Urdu, Sinhala: in progress (`pnpm validate:data` prints chapters per language)
+  - [x] Marathi, Nepali, Bengali, Sanskrit: 133/133 chapters, 5% sample checked (2026-12-24)
+  - [ ] Gujarati, Punjabi, Odia, Assamese, Urdu, Sinhala: in progress (`pnpm validate:data` prints chapters per language)
   - [ ] Experimental Tier 2 (Konkani, Maithili, Meitei, Sindhi, Kashmiri, Dogri, Bodo, Santali, Tulu), then Tier 3
 - [ ] Phase G: multi-book data model (data/works/<id>)
 - [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
