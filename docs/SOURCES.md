@@ -87,6 +87,18 @@ Method: for each of the 67 sampled kurals (7, 27, 47, … 1327) the Tamil plain 
 
 No item was classed as wrong, so no meanings were changed. No copied-sounding commentary phrasing, added moralising or added religion was found in the sample.
 
+### 2026-12-24 — Tier 2 translations (5% samples, n ≡ 7 mod 20, 67 kurals each)
+
+Each sampled translation is read back against the English plain meaning by Claude, the same kind of model that wrote it. It catches lost or changed meaning, not every unnatural phrase; it is not a native-speaker review.
+
+| Language     | OK  | Minor | Wrong | Notes                                                                                     |
+| ------------ | --- | ----- | ----- | ----------------------------------------------------------------------------------------- |
+| Marathi (mr) | 66  | 1     | 0     | 1187: "scooping me up" had become "lifting me in its arms"; corrected                     |
+| Nepali (ne)  | 65  | 2     | 0     | 307: grammar slip; 427: "what is happening" for "what is going to happen"; both corrected |
+| Bengali (bn) | 67  | 0     | 0     |                                                                                           |
+
+Fixed outside the samples: Nepali 531–536 used a word that mainly means unconsciousness for "forgetfulness", and 763 had a garbled word for "cobra"; both corrected.
+
 ## Human Tamil recitation (audio)
 
 | Field         | Value                                                                                                                                  |
