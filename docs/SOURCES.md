@@ -102,8 +102,9 @@ Each sampled translation is read back against the English plain meaning by Claud
 | Assamese (as) | 66  | 1     | 0     | 367: "good" had been added to "deeds that never perish"; corrected                                                                                        |
 | Sinhala (si)  | 65  | 2     | 0     | 347, 907: grammar; corrected                                                                                                                              |
 | Urdu (ur)     | 67  | 0     | 0     |                                                                                                                                                           |
+| Odia (or)     | 66  | 1     | 0     | 1107: "fair" (lovely) had been read as fair-skinned; corrected                                                                                            |
 
-Fixed outside the samples: Urdu 1310 had "lust" for "craving", and 543 an unexplained Tamil word for "sages"; Assamese 375 had an added "because of fate"; Punjabi 901 had "pleasure" for "wealth"; the red-and-black kunri seed (277, 965) had two names in Nepali, Gujarati and Punjabi, and in Hindi 277 the name of a different plant; each language now uses its everyday name in both. Nepali 531–536 used a word that mainly means unconsciousness for "forgetfulness", and 763 had a garbled word for "cobra"; both corrected.
+Fixed outside the samples: Odia 610 named "the Lord" where the text names no one, and 888 and 997 used a word for "file" that also means "that"; Urdu 1310 had "lust" for "craving", and 543 an unexplained Tamil word for "sages"; Assamese 375 had an added "because of fate"; Punjabi 901 had "pleasure" for "wealth"; the red-and-black kunri seed (277, 965) had two names in Nepali, Gujarati and Punjabi, and in Hindi 277 the name of a different plant; each language now uses its everyday name in both. Nepali 531–536 used a word that mainly means unconsciousness for "forgetfulness", and 763 had a garbled word for "cobra"; both corrected.
 
 ## Human Tamil recitation (audio)
 
