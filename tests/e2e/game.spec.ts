@@ -71,9 +71,10 @@ async function solveInOrder(page: Page) {
   for (let i = 0; i < 12; i++) {
     const slot = page.locator(".olai .word-slot").first();
     if ((await slot.count()) === 0) return;
-    const word = (await slot.textContent()) ?? "";
+    // Whole words only: one word of a couplet can be part of another.
+    const word = ((await slot.textContent()) ?? "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     await page
-      .locator(`button[lang="ta"]:not([data-used="true"])`, { hasText: word })
+      .locator(`button[lang="ta"]:not([data-used="true"])`, { hasText: new RegExp(`^${word}$`) })
       .first()
       .click();
   }

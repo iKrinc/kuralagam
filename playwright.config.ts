@@ -12,7 +12,17 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        // Linux runners have no Speech Dispatcher, and Firefox says so in a bar that pushes the page
+        // down: anything at the bottom edge leaves the window and clicks on it are lost.
+        launchOptions: {
+          firefoxUserPrefs: { "media.webspeech.synth.dont_notify_on_error": true },
+        },
+      },
+    },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
   webServer: {
