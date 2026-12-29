@@ -146,14 +146,7 @@ describe("source parsing", () => {
 
   it("extracts couplets whether the verse number ends the line or stands alone", () => {
     expect(
-      extractCouplets([
-        "1.1 தலைப்பு",
-        "ஒன்று இரண்டு",
-        "மூன்று நான்கு 1",
-        "ஐந்து ஆறு",
-        "ஏழு எட்டு",
-        "2",
-      ]),
+      extractCouplets(["1.1 தலைப்பு", "ஒன்று இரண்டு", "மூன்று நான்கு 1", "ஐந்து ஆறு", "ஏழு எட்டு", "2"]),
     ).toEqual([
       ["ஒன்று இரண்டு", "மூன்று நான்கு"],
       ["ஐந்து ஆறு", "ஏழு எட்டு"],

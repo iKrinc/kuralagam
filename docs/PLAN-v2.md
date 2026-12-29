@@ -29,13 +29,13 @@ The look, sound and world of the game come from Sangam-age Tamil culture, not fr
 
 **The five landscapes (ஐந்திணை, Tolkāppiyam).** Classical Tamil poetry divides the land into five _tiṇai_, each named after a flower and bound to a time of day, a season, a mood of love, a deity, a people and music:
 
-| Tiṇai            | Land              | Flower                       | Time     | Mood (akam)            | Colour key                |
-| ---------------- | ----------------- | ---------------------------- | -------- | ---------------------- | ------------------------- |
-| குறிஞ்சி Kuṟiñci | mountains         | kurinji (blue Strobilanthes) | midnight | union                  | misty blue-violet         |
-| முல்லை Mullai    | forest, pasture   | jasmine                      | evening  | patient waiting        | jasmine cream, leaf green |
+| Tiṇai           | Land              | Flower                       | Time     | Mood (akam)           | Colour key                |
+| --------------- | ----------------- | ---------------------------- | -------- | --------------------- | ------------------------- |
+| குறிஞ்சி Kuṟiñci | mountains         | kurinji (blue Strobilanthes) | midnight | union                 | misty blue-violet         |
+| முல்லை Mullai    | forest, pasture   | jasmine                      | evening  | patient waiting       | jasmine cream, leaf green |
 | மருதம் Marutam   | farmland, rivers  | marutham                     | dawn     | lovers' quarrel (ஊடல்) | paddy green, dawn rose    |
-| நெய்தல் Neytal   | seashore          | blue water-lily              | sunset   | longing                | sea teal, sunset coral    |
-| பாலை Pālai       | parched wasteland | pālai (Wrightia)             | noon     | separation             | laterite red, sun ochre   |
+| நெய்தல் Neytal    | seashore          | blue water-lily              | sunset   | longing               | sea teal, sunset coral    |
+| பாலை Pālai      | parched wasteland | pālai (Wrightia)             | noon     | separation            | laterite red, sun ochre   |
 
 How the game uses it:
 
@@ -57,14 +57,14 @@ How the game uses it:
 
 ### 3.1 Crafts (activities) — no multiple choice
 
-| Craft                           | What you do                                                                                                                        | What it trains             | Feel                        |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------- |
-| **Etch** (எழுது)                | Tap the scattered words in order; the stylus carves each into the blank leaf, then soot is rubbed in and the letters appear in ink | word order, full recall    | scratch sound, ink bloom    |
-| **Mend** (சீர்செய்)             | Insects have eaten words: drag the right fragment into each hole (distractors are real words from the same bundle)                 | key words                  | leaf patch "settles"        |
-| **Echo** (ஒலி)                  | Hear the recitation (human voice) and tap words as you hear them, in rhythm                                                        | pronunciation, listening   | yazh pluck per correct word |
+| Craft                          | What you do                                                                                                                        | What it trains             | Feel                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------- |
+| **Etch** (எழுது)               | Tap the scattered words in order; the stylus carves each into the blank leaf, then soot is rubbed in and the letters appear in ink | word order, full recall    | scratch sound, ink bloom    |
+| **Mend** (சீர்செய்)               | Insects have eaten words: drag the right fragment into each hole (distractors are real words from the same bundle)                 | key words                  | leaf patch "settles"        |
+| **Echo** (ஒலி)                 | Hear the recitation (human voice) and tap words as you hear them, in rhythm                                                        | pronunciation, listening   | yazh pluck per correct word |
 | **First letters** (முதலெழுத்து) | Only each word's first letter is shown; recite and reveal                                                                          | recall without crutches    | lamp brightens              |
 | **Bind** (கட்டு)                | String a leaf to its meaning on the cord (in your language)                                                                        | understanding              | cord tightens, bell         |
-| **Read across languages**       | Read the leaf in another language/script; collect "language seals"                                                                 | translation, other scripts | seal stamp                  |
+| **Read across languages**      | Read the leaf in another language/script; collect "language seals"                                                                 | translation, other scripts | seal stamp                  |
 
 Each craft is short (20–60 s). A **lesson** = 3 crafts on 1–3 leaves. Difficulty adapts: more hints first, fewer as mastery grows.
 

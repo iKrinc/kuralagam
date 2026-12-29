@@ -213,3 +213,12 @@ The owner asked for the project to be pushed to GitHub and deployed to Vercel. B
 - **Dependabot:** pull requests failing CI are not merged just because they exist; they are rechecked against the fixed `main`.
 
 **Site address:** `SITE_URL` was `kuralagam.app`, which has not been bought, so canonical links, the sitemap, share previews and image cards on the live site pointed nowhere. It is now `kuralagam.vercel.app`; DEPLOY.md says when to change it.
+
+## 2026-12-29 — Dependency updates
+
+The open Dependabot updates were applied together, tested as one change, instead of merged one by one (each merge to `main` cancels the CI run before it).
+
+- **Applied:** the minor-and-patch group (Next 16.5.3, Vitest 5.1, Tailwind 4.3.5, Prettier 3.10 and others; its CI failure was only Prettier's new table spacing in five files), jest-dom 8, jsdom 31, and the GitHub Actions updates, each checked against its release tag's commit. CodeQL's two steps must move together; separately each one fails.
+- **Playwright stays at 1.64.1.** Windows Smart App Control blocks a file in 1.66's WebKit build on the development machine, and WebKit is checked locally before every release. Retry with a later version.
+- **`@types/node` stays on 24**, the Node version CI and the build use; Dependabot now ignores its major versions.
+- `E2E_PORT` lets a second checkout test its own build; without it Playwright silently reuses the server of the first one.
