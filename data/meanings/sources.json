@@ -226,5 +226,29 @@
     "url": "https://kuralagam.app/about",
     "method": "ai",
     "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-ar",
+    "lang": "ar",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Arabic translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-zh-Hans",
+    "lang": "zh-Hans",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Chinese (Simplified) translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
   }
 ]

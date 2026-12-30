@@ -73,8 +73,8 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Phase E (2026-12-16): G. U. Pope's 1886 English verse for all 1,330 kurals, verified word by word against OCR of three scans of the printed book (95 proposed corrections each reviewed, 10 read by hand), on every kural page in Pope's own lines; open: kural 1301 needs a look at the page image
 - [ ] Phase F: more meaning languages (Tier 2, Tier 3)
   - [x] Marathi, Nepali, Bengali, Sanskrit, Gujarati, Punjabi, Assamese, Sinhala, Urdu, Odia: 133/133 chapters, 5% sample checked (2026-12-24)
-  - [x] Tier 3: Spanish, French, 133/133 chapters, 5% sample checked (2026-12-30)
-  - [ ] Tier 3 in progress: Arabic, Chinese (Simplified)
+  - [x] Tier 3: Spanish, French, Arabic, Chinese (Simplified), 133/133 chapters, 5% sample checked (2026-12-30)
+  - [ ] Tier 3 in progress: German, Japanese, Portuguese, Russian
   - [ ] Experimental Tier 2 (Konkani, Maithili, Meitei, Sindhi, Kashmiri, Dogri, Bodo, Santali, Tulu)
 - [ ] Phase G: multi-book data model (data/works/<id>)
 - [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
