@@ -228,3 +228,10 @@ The open Dependabot updates were applied together, tested as one change, instead
 - **Order:** world languages come before the experimental Tier 2 ones, because the model's output in them is more reliable and they reach more readers. First: Spanish, French, Arabic, Simplified Chinese. The process is the one of 2026-12-17; the glossaries are in `docs/glossaries/`.
 - **Neutral terms:** the Arabic uses الرب and avoids wording that echoes scripture; the Chinese avoids Confucian and Buddhist terms (君子, 业, 慈悲). Both would add a doctrine the Tamil does not state.
 - **Fonts:** Chinese (each form), Japanese and Korean now have their own system font lists. The shared list put a Japanese font before the Chinese one on Windows, so characters it lacked came from a second font and weights mixed inside a sentence.
+
+## 2026-12-30 — Phase G: works as data
+
+- **Model:** a book is a manifest, a tree of groups of any depth, and numbered units of any number of lines. `docs/ARCHITECTURE.md` says how to add one.
+- **The Thirukkural's files did not move** to `data/works/thirukkural/`, which PLAN-v2 proposed. Its manifest points at them and an adapter reads them in the shared shape. Moving them would rewrite the checksummed paths of the base text and every script and URL that uses them, for no gain to a reader.
+- **No generic reading pages yet.** Next's static export fails on a dynamic route with no entries, and pages designed without a real second book would be guesses. They come with the first work added.
+- **No second work was added:** its text needs its own sources, cross-check and licence record, as the Thirukkural's did.

@@ -1,7 +1,7 @@
 /**
  * Validates all shipped data (CLAUDE.md §6.1, §6.6) and the canonical-text checksum (§3.1).
  *
- *   pnpm validate:data             validate data/canonical + data/meanings (CI)
+ *   pnpm validate:data             validate data/canonical, data/meanings and data/works (CI)
  *   pnpm validate:data --rebuild   first rebuild data/canonical from data/raw (needs pnpm fetch:sources)
  *
  * Rebuild: each kural line is taken by majority vote of tk120404, Project Madurai and Tamil
@@ -40,6 +40,14 @@ import {
   validateTranslation,
   type Report,
 } from "./lib/validate";
+import {
+  GroupSchema,
+  UnitSchema,
+  WorkSchema,
+  fromThirukkural,
+  validateWork,
+  validateWorkSet,
+} from "./lib/works";
 
 const ROOT = process.cwd();
 const RAW = join(ROOT, "data", "raw");
@@ -390,6 +398,37 @@ function validateChecksums(): Report {
   return { errors, warnings: [] };
 }
 
+/** Every book in data/works, read through the shape they all share. */
+function validateWorks(): Report {
+  const root = join(ROOT, "data", "works");
+  const works = readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => ({
+      dir: d.name,
+      work: WorkSchema.parse(readJson(join(root, d.name, "work.json"))),
+    }));
+  const pages = readdirSync(join(ROOT, "src", "app"), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name);
+  const checksums = readFileSync(CHECKSUMS, "utf8");
+  const { errors } = validateWorkSet(works, pages);
+  for (const { work } of works) {
+    const structure = readJson(join(ROOT, work.files.structure));
+    const units = readJson(join(ROOT, work.files.units));
+    const { groups, units: list } =
+      work.format === "thirukkural"
+        ? fromThirukkural(structure as Structure, units as Kural[])
+        : {
+            groups: z.array(GroupSchema).parse(structure),
+            units: z.array(UnitSchema).parse(units),
+          };
+    errors.push(...validateWork(work, groups, list).errors);
+    for (const file of Object.values(work.files))
+      if (!checksums.includes(`  ${file}\n`)) errors.push(`${file}: not in CHECKSUMS.txt`);
+  }
+  return { errors, warnings: [] };
+}
+
 if (process.argv.includes("--rebuild")) rebuild();
 
 const reports: [string, Report][] = [
@@ -398,6 +437,7 @@ const reports: [string, Report][] = [
   ["meanings", validateMeaningTree()],
   ["translations", validateTranslations()],
   ["checksums", validateChecksums()],
+  ["works", validateWorks()],
 ];
 let failed = false;
 for (const [name, r] of reports) {

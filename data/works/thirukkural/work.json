@@ -1,0 +1,20 @@
+{
+  "id": "thirukkural",
+  "title": { "native": "திருக்குறள்", "en": "Thirukkural", "tr": "Thirukkural" },
+  "author": { "native": "திருவள்ளுவர்", "en": "Thiruvalluvar" },
+  "lang": "ta",
+  "script": "Taml",
+  "license": "Public domain",
+  "route": "/",
+  "unit": { "native": "குறள்", "en": "kural", "count": 1330 },
+  "levels": [
+    { "key": "paal", "native": "பால்", "en": "book" },
+    { "key": "iyal", "native": "இயல்", "en": "section" },
+    { "key": "adhikaram", "native": "அதிகாரம்", "en": "chapter" }
+  ],
+  "format": "thirukkural",
+  "files": {
+    "structure": "data/canonical/structure.json",
+    "units": "data/canonical/kurals.ta.json"
+  }
+}

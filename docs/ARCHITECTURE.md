@@ -27,6 +27,12 @@ src/lib/i18n/            UI strings (en, ta) with English fallback
 
 React state plus small external stores read with `useSyncExternalStore` (preferences, favourites, progress, audio capability, playback). No global state library. Server snapshots are fixed defaults, so pre-rendered HTML is stable and the saved state applies after hydration.
 
+## Works (more than one book)
+
+Each book is a **work**: a manifest at `data/works/<id>/work.json` with its titles, script, licence, levels (outermost first), unit name and count, URL and data files. `scripts/lib/works.ts` reads every work as a tree of groups over numbered verse units of one or more lines, and `pnpm validate:data` checks that the groups tile the units at every level, that the text is clean, NFC and in the declared script, that the files are checksummed, and that no work's URL collides with a page.
+
+To add a work: put the raw sources in `data/raw/<source>/`, cross-check the text against at least two of them, write `structure.json` and `units.json` in the shapes `GroupSchema` and `UnitSchema` with `"format": "work"`, list both in `data/CHECKSUMS.txt`, and record the checksums in DECISIONS.md and the sources in SOURCES.md. Its pages live under `/<id>/`; the Thirukkural keeps `/kural/n` and `/chapter/n`. The pages for a second work are written with that work: a static export cannot build a route that has no content.
+
 ## Data loading
 
 Server components read `data/` at build time. In the browser, meanings for another language are fetched per chapter (`/data/meaning/<lang>/<ch>.json`) with three retries and backoff, parsed with Zod Mini, memoised, and the next chapter is prefetched. The service worker serves `/data/*` stale-while-revalidate, so visited chapters and downloaded language packs work offline.

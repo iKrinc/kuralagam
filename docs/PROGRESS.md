@@ -76,6 +76,6 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
   - [x] Tier 3: Spanish, French, Arabic, Chinese (Simplified), 133/133 chapters, 5% sample checked (2026-12-30)
   - [ ] Tier 3 in progress: German, Japanese, Portuguese, Russian
   - [ ] Experimental Tier 2 (Konkani, Maithili, Meitei, Sindhi, Kashmiri, Dogri, Bodo, Santali, Tulu)
-- [ ] Phase G: multi-book data model (data/works/<id>)
+- [x] Phase G: multi-book data model (`data/works/<id>/work.json`, generic groups and verse units, validation and tests); reading pages for another work come with the first one added (2026-12-30)
 - [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
 - [x] Inbam hall arranged by tiṇai mood (done in Phase B part 2)
