@@ -250,5 +250,29 @@
     "url": "https://kuralagam.app/about",
     "method": "ai",
     "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-ja",
+    "lang": "ja",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Japanese translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-pt",
+    "lang": "pt",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Portuguese translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
   }
 ]
