@@ -24,10 +24,25 @@ export function useMeaningIndex(): MeaningIndex | null {
 
 const subscribeNoop = () => () => undefined;
 
+const queryListeners = new Set<() => void>();
+function subscribeQuery(listener: () => void) {
+  queryListeners.add(listener);
+  return () => void queryListeners.delete(listener);
+}
+
+/** Drops `?lang=` once the reader picks languages, so the link no longer overrides their choice. */
+export function clearQueryLang(): void {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("lang")) return;
+  url.searchParams.delete("lang");
+  window.history.replaceState(window.history.state, "", url);
+  queryListeners.forEach((l) => l());
+}
+
 /** `?lang=` from the URL, validated against the registry (CLAUDE.md §10). Invalid values are ignored. */
 function useQueryLang(): string | null {
   return useSyncExternalStore(
-    subscribeNoop,
+    subscribeQuery,
     () => {
       const raw = new URLSearchParams(window.location.search).get("lang");
       return raw && isLanguageCode(raw) ? raw : null;

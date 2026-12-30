@@ -11,7 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 const isTyping = (el: Element | null) =>
   !!el &&
   (el.matches("input, textarea, select, [contenteditable='true']") ||
-    !!el.closest("[role='dialog'], [data-radix-popper-content-wrapper]"));
+    !!document.querySelector("dialog[open]"));
 
 /** Previous/next kural: links, ←/→ keys, and horizontal swipe on the poem. Also records "last read". */
 export function KuralPager({ n, swipeTarget }: { n: number; swipeTarget?: string }) {

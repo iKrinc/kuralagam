@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useMeaningIndex } from "@/lib/data/use-meaning-languages";
 import { useT } from "@/lib/i18n/use-t";
 import { getLanguage } from "@/lib/languages";
-import { canDownload, downloadPack, isPackDownloaded, packUrls } from "@/lib/offline/packs";
+import { canDownload, downloadPack, downloadedPacks, packUrls } from "@/lib/offline/packs";
 import { Icon } from "@/components/ui/Icon";
 
 type Status =
@@ -23,19 +23,10 @@ export function OfflinePacks() {
   useEffect(() => {
     if (!index || !canDownload()) return;
     let live = true;
-    Promise.all(
-      Object.entries(index).map(
-        async ([lang, v]) => [lang, await isPackDownloaded(lang, v.chapters)] as const,
-      ),
-    )
+    downloadedPacks(index)
       .then(
-        (pairs) =>
-          live &&
-          setStatus(
-            Object.fromEntries(
-              pairs.filter(([, d]) => d).map(([l]) => [l, { kind: "done" } as Status]),
-            ),
-          ),
+        (langs) =>
+          live && setStatus(Object.fromEntries(langs.map((l) => [l, { kind: "done" } as Status]))),
       )
       .catch(() => undefined);
     return () => {

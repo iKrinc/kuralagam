@@ -1,11 +1,16 @@
 import Link from "next/link";
 import type { Chapter, Structure } from "@/lib/data/schema";
+import { LabelledNav } from "@/components/ui/Labelled";
 import { Msg } from "@/lib/i18n/use-t";
 
 export function Breadcrumb({ structure, chapter }: { structure: Structure; chapter: Chapter }) {
   const iyal = structure.iyals.find((i) => i.n === chapter.iyal);
   return (
-    <nav aria-label="Breadcrumb" className="text-ink-muted" style={{ fontSize: "var(--step--1)" }}>
+    <LabelledNav
+      k="kural.breadcrumb"
+      className="text-ink-muted"
+      style={{ fontSize: "var(--step--1)" }}
+    >
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <li>
           <Link href={`/browse#paal-${chapter.paal}`} className="tap inline-flex items-center">
@@ -31,6 +36,6 @@ export function Breadcrumb({ structure, chapter }: { structure: Structure; chapt
           </Link>
         </li>
       </ol>
-    </nav>
+    </LabelledNav>
   );
 }

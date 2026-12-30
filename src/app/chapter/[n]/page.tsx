@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/chapter/Breadcrumb";
 import { KuralLeaf, type Tint } from "@/components/kural/KuralLeaf";
 import { KuralPoem } from "@/components/kural/KuralPoem";
+import { LabelledMeaning } from "@/components/kural/MeaningText";
 import { Icon } from "@/components/ui/Icon";
+import { LabelledNav } from "@/components/ui/Labelled";
 import { CHAPTER_COUNT } from "@/lib/data/schema";
 import { getChapterKurals, getMeanings, getStructure } from "@/lib/data/server";
 import { Msg } from "@/lib/i18n/use-t";
@@ -41,7 +43,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ n: str
   const structure = getStructure();
   const chapter = structure.chapters[n - 1]!;
   const kurals = getChapterKurals(n);
-  const meanings = getMeanings("en", n);
+  const meanings = new Map(getMeanings("en", n).map((m) => [m.n, m]));
   const link =
     "tap inline-flex items-center gap-1 rounded-full border border-line bg-surface px-4 text-ink no-underline hover:bg-sky";
 
@@ -61,9 +63,9 @@ export default async function ChapterPage({ params }: { params: Promise<{ n: str
           <li key={k.n} style={{ contentVisibility: "auto", containIntrinsicSize: "auto 16rem" }}>
             <KuralLeaf.Root tint={chapter.paal as Tint} size="md">
               <KuralPoem kural={k} size="md" headingLevel={2} />
-              <p lang="en" className="mt-3 text-ink">
-                {meanings.find((m) => m.n === k.n)?.text}
-              </p>
+              {meanings.has(k.n) ? (
+                <LabelledMeaning meaning={meanings.get(k.n)!} lang="en" className="mt-3" />
+              ) : null}
               <KuralLeaf.Footer>
                 <Link href={`/kural/${k.n}`} className="tap inline-flex items-center gap-1">
                   <Msg k="kural.label" vars={{ n: k.n }} />
@@ -74,7 +76,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ n: str
           </li>
         ))}
       </ol>
-      <nav aria-label="Chapters" className="flex justify-between gap-2">
+      <LabelledNav k="chapter.nav" className="flex justify-between gap-2">
         {n > 1 ? (
           <Link href={`/chapter/${n - 1}`} className={link} rel="prev">
             <Icon name="chevron-left" />
@@ -89,7 +91,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ n: str
             <Icon name="chevron-right" />
           </Link>
         ) : null}
-      </nav>
+      </LabelledNav>
     </div>
   );
 }

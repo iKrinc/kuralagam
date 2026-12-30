@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useT } from "@/lib/i18n/use-t";
 
 /** Original mark: a palm leaf with its two binding holes, in the pastel gradient. */
 export function LeafMark({ className = "size-8" }: { className?: string }) {
@@ -26,12 +29,9 @@ export function LeafMark({ className = "size-8" }: { className?: string }) {
 }
 
 export function Wordmark() {
+  const { t, lang } = useT();
   return (
-    <Link
-      href="/"
-      className="tap inline-flex items-center gap-2 rounded-full no-underline"
-      aria-label="Kuralagam, home"
-    >
+    <Link href="/" className="tap inline-flex items-center gap-2 rounded-full no-underline">
       <LeafMark />
       <span className="chip rounded-full bg-gradient-to-r from-sky via-periwinkle to-lavender px-3 py-1 text-ink">
         <span lang="ta" className="font-semibold">
@@ -41,6 +41,9 @@ export function Wordmark() {
           ·
         </span>
         <span className="font-semibold">Kuralagam</span>
+      </span>
+      <span lang={lang} className="sr-only">
+        , {t("nav.home")}
       </span>
     </Link>
   );

@@ -45,8 +45,12 @@ export async function shareLink(data: {
   return (await copyText(data.url)) ? "copied" : "failed";
 }
 
-export function kuralAsText(k: { n: number; l1: string; l2: string }, meaning?: string): string {
-  return [`${k.l1}`, `${k.l2}`, meaning ? `\n${meaning}` : "", `\n— திருக்குறள் ${k.n} · Kuralagam`]
+/** A meaning to share, with its "Written with AI" note so the label travels with the text. */
+export type Quote = { text: string; lang: string; note?: string };
+
+export function kuralAsText(k: { n: number; l1: string; l2: string }, quote?: Quote): string {
+  const meaning = quote ? `\n${quote.text}${quote.note ? ` (${quote.note})` : ""}` : "";
+  return [`${k.l1}`, `${k.l2}`, meaning, `\n— திருக்குறள் ${k.n} · Kuralagam`]
     .filter(Boolean)
     .join("\n");
 }

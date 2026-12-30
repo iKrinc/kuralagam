@@ -38,21 +38,35 @@ function rank(v: VoiceLike): number {
 }
 
 /**
- * Strict match only (no cross-language approximations): exact tag first, then same primary subtag.
- * Prefers local (offline) voices, then neural/"Natural", then the default flag; ties keep a stable order.
+ * Strict match only (no cross-language approximations). On-device voices always win over online
+ * ones; within each, exact tag first, then same primary subtag, preferring neural/"Natural" voices,
+ * then the default flag; ties keep a stable order.
  */
 export function getVoiceFor<T extends VoiceLike>(
   tags: readonly string[],
   voices: readonly T[],
 ): T | null {
   const sorted = [...voices].sort((a, b) => rank(b) - rank(a) || a.name.localeCompare(b.name));
-  for (const tag of tags) {
-    const want = normaliseTag(tag);
-    const exact = sorted.find((v) => normaliseTag(v.lang) === want);
-    if (exact) return exact;
-  }
   const primaries = new Set(tags.map(primary));
-  return sorted.find((v) => primaries.has(primary(v.lang))) ?? null;
+  for (const local of [true, false]) {
+    const pool = sorted.filter((v) => v.localService === local);
+    for (const tag of tags) {
+      const want = normaliseTag(tag);
+      const exact = pool.find((v) => normaliseTag(v.lang) === want);
+      if (exact) return exact;
+    }
+    const related = pool.find((v) => primaries.has(primary(v.lang)));
+    if (related) return related;
+  }
+  return null;
+}
+
+/**
+ * Online voices send the text to the browser maker's servers, so they count only after the reader
+ * has allowed them in the menu (PRIVACY.md); by default only on-device voices are used.
+ */
+export function usableVoices<T extends VoiceLike>(voices: readonly T[], allowOnline: boolean): T[] {
+  return voices.filter((v) => allowOnline || v.localService);
 }
 
 type Snapshot = { ready: boolean; voices: SpeechSynthesisVoice[] };

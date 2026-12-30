@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import type { Kural, Meaning } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
-import { getLanguage } from "@/lib/languages";
 import { bell } from "@/lib/sound/engine";
+import { LabelledMeaning } from "@/components/kural/MeaningText";
 import { ReadAcross } from "./ReadAcross";
 
 /** Bind (கட்டு): the restored leaf is tied to its meaning with a cord, and a small bell rings. */
@@ -22,7 +22,6 @@ export function BindCard({
   last: boolean;
 }) {
   const { t } = useT();
-  const language = getLanguage(lang);
   useEffect(() => bell(), []);
   return (
     <div className="rise grid gap-5">
@@ -55,14 +54,9 @@ export function BindCard({
         <p className="mb-1 font-semibold text-ink-muted">
           {t("kural.label", { n: kural.n })} · {t("meaning.title")}
         </p>
-        <p
-          lang={meaning?.src.endsWith("-en") ? "en" : lang}
-          dir={language?.dir}
-          className="text-ink"
-          style={{ fontSize: "var(--step-1)" }}
-        >
-          {meaning?.text}
-        </p>
+        {meaning ? (
+          <LabelledMeaning meaning={meaning} lang={lang} className="text-[length:var(--step-1)]" />
+        ) : null}
       </section>
       <ReadAcross kural={kural} lang={lang} />
       <button

@@ -6,6 +6,7 @@ import type { Meaning, Source } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
 import { getLanguage } from "@/lib/languages";
 import { MeaningAudioButton } from "@/components/audio/MeaningAudioButton";
+import { MeaningText } from "./MeaningText";
 import { SourceBadge } from "./SourceBadge";
 
 type State =
@@ -70,14 +71,7 @@ export function MeaningBlock({
   if (state.status === "ready") {
     return (
       <div>
-        <p
-          lang={lang}
-          dir={language?.dir ?? "ltr"}
-          className="text-ink"
-          style={{ fontSize: "var(--step-1)", lineHeight: language?.dir === "rtl" ? 1.9 : 1.7 }}
-        >
-          {state.meaning.text}
-        </p>
+        <MeaningText meaning={state.meaning} lang={lang} className="text-[length:var(--step-1)]" />
         <MeaningAudioButton n={n} text={state.meaning.text} lang={lang} />
         <SourceBadge
           source={sources.find((s) => s.id === state.meaning.src)}
@@ -90,9 +84,7 @@ export function MeaningBlock({
 
   const fallback = english ? (
     <div className="mt-2">
-      <p lang="en" className="text-ink" style={{ fontSize: "var(--step-1)" }}>
-        {english.text}
-      </p>
+      <MeaningText meaning={english} lang="en" className="text-[length:var(--step-1)]" />
       <SourceBadge
         source={sources.find((s) => s.id === english.src)}
         language={getLanguage("en")}

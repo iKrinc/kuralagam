@@ -3,17 +3,19 @@
 import { Sheet } from "./Sheet";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { MessageKey } from "@/lib/i18n/strings";
 import { useT } from "@/lib/i18n/use-t";
 
 const isTyping = (el: Element | null) =>
-  !!el && el.matches("input, textarea, select, [contenteditable='true']");
+  !!document.querySelector("dialog[open]") ||
+  (!!el && el.matches("input, textarea, select, [contenteditable='true']"));
 
-const SHORTCUTS: [string, string][] = [
-  ["/", "Focus search"],
-  ["← →", "Previous / next kural"],
-  ["Space", "Play or pause (on an audio button)"],
-  ["?", "Show this help"],
-  ["Esc", "Close dialogs and menus"],
+const SHORTCUTS: [string, MessageKey][] = [
+  ["/", "shortcuts.search"],
+  ["← →", "shortcuts.pager"],
+  ["Space", "shortcuts.audio"],
+  ["?", "shortcuts.help"],
+  ["Esc", "shortcuts.esc"],
 ];
 
 /** Global keys (CLAUDE.md §9.3): "/" focuses search (or opens it), "?" shows this help. */
@@ -58,7 +60,7 @@ export function KeyboardShortcuts() {
                     {key}
                   </kbd>
                 </dt>
-                <dd lang="en">{label}</dd>
+                <dd>{t(label)}</dd>
               </div>
             ))}
           </dl>

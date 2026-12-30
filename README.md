@@ -13,7 +13,7 @@ A free, open web app (installable PWA) for reading, hearing and learning the **T
 
 ## Features
 
-- **The Tamil text, verified.** Rebuilt from three independent witnesses (tk120404, Project Madurai, Tamil Wikisource) by majority vote; every disagreement is published. Checksummed; CI fails if it changes without a recorded decision.
+- **The Tamil text, verified.** Rebuilt from three sources (tk120404, Project Madurai, Tamil Wikisource) by majority vote, with the independent one, Wikisource, breaking ties; every disagreement is published. Checksummed; CI fails if it changes without a recorded decision.
 - **Meanings** — the _Kuralagam Plain Meaning_ (short, modern, original; written with Claude and labelled as AI-written) in **Tamil and English**, and machine translations in **Hindi, Telugu, Malayalam, Kannada, Marathi, Nepali, Bengali, Sanskrit, Gujarati, Punjabi, Assamese, Sinhala, Urdu, Odia, Spanish, French, Arabic, Chinese (Simplified), Portuguese, Japanese, German, Russian, Korean and Indonesian** for all 1,330 kurals, with more languages in progress. Up to three languages side by side. Every meaning shows its source, method and licence, with a one-click "report an issue".
 - **G. U. Pope's English verse (1886)** under every kural, in Pope's own lines — a public-domain human translation, checked word by word against three scans of the printed book before it was allowed to ship.
 - **Read-aloud on the device** (Web Speech API): whole kural, single word, word by word with highlighting, the meaning, or everything. Controls appear only when the device can actually speak that language.

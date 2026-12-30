@@ -1,13 +1,12 @@
 "use client";
 
 import { echoSources, echoVoiceFor } from "@/lib/audio/echo";
-import { loadMeanings } from "@/lib/data/client";
+import { loadChapterKurals, loadMeanings } from "@/lib/data/client";
 import { CHAPTER_COUNT, chapterOf, chapterRange } from "@/lib/data/constants";
 import { kuralOfTheDay } from "@/lib/data/kural-of-day";
 import type { Kural, Meaning } from "@/lib/data/schema";
 import { epochDay, isDue, pickLeaves, type LeafState } from "@/lib/game/rules";
 import { gameStore } from "@/lib/game/store";
-import { loadChapterKurals } from "@/lib/search/client";
 import type { EchoVoice } from "./EchoCraft";
 
 export type Mode = { kind: "bundle"; bundle: number } | { kind: "review" } | { kind: "daily" };

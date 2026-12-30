@@ -1,7 +1,7 @@
 "use client";
 
-import { MeaningIndexRT, MeaningsRT, SourcesRT } from "./runtime-schemas";
-import type { Meaning, Source } from "./schema";
+import { KuralsRT, MeaningIndexRT, MeaningsRT, SourcesRT } from "./runtime-schemas";
+import type { Kural, Meaning, Source } from "./schema";
 import type { Parser } from "@/lib/zod-mini";
 
 function parseOrThrow<T>(schema: Parser<T>, json: unknown): T {
@@ -16,7 +16,7 @@ function parseOrThrow<T>(schema: Parser<T>, json: unknown): T {
  */
 const cache = new Map<string, Promise<unknown>>();
 
-async function fetchWithRetry(url: string, tries = 3): Promise<unknown> {
+export async function fetchWithRetry(url: string, tries = 3): Promise<unknown> {
   let lastError: unknown;
   for (let attempt = 0; attempt < tries; attempt++) {
     try {
@@ -47,6 +47,13 @@ function load<T>(url: string, schema: Parser<T>): Promise<T | null> {
 /** Meanings for one language and chapter; null when that language has no data for the chapter. */
 export function loadMeanings(lang: string, chapter: number): Promise<Meaning[] | null> {
   return load(`/data/meaning/${encodeURIComponent(lang)}/${chapter}.json`, MeaningsRT);
+}
+
+/** The ten Tamil couplets of a chapter. */
+export async function loadChapterKurals(chapter: number): Promise<Kural[]> {
+  const kurals = await load(`/data/ta/${chapter}.json`, KuralsRT);
+  if (!kurals) throw new Error(`no Tamil data for chapter ${chapter}`);
+  return kurals;
 }
 
 export function loadMeaningIndex(): Promise<Record<string, { chapters: number[] }> | null> {

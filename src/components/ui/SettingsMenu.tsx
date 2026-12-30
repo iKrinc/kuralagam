@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { voiceStore } from "@/lib/audio/voices";
 import { useT } from "@/lib/i18n/use-t";
 import {
   THEMES,
@@ -22,7 +23,13 @@ const THEME_SWATCH: Record<Theme, string> = { light: "#fbfcff", sepia: "#f8f3e8"
 
 /** Theme and interface-language settings; keeps <html data-theme lang> in sync. */
 export function SettingsMenu() {
-  const { theme, uiLang } = usePrefs();
+  const { theme, uiLang, onlineVoices } = usePrefs();
+  const { voices } = useSyncExternalStore(
+    voiceStore.subscribe,
+    voiceStore.get,
+    voiceStore.getServer,
+  );
+  const hasOnlineVoices = voices.some((v) => !v.localService);
   const { t } = useT();
 
   useEffect(() => {
@@ -96,6 +103,23 @@ export function SettingsMenu() {
               ))}
             </div>
           </fieldset>
+          {hasOnlineVoices ? (
+            <div className="mt-4">
+              <label className="tap flex cursor-pointer items-center gap-3 rounded-lg px-2 font-semibold hover:bg-sky/60">
+                <input
+                  type="checkbox"
+                  checked={onlineVoices}
+                  aria-describedby="online-voices-help"
+                  onChange={(e) => updatePrefs({ onlineVoices: e.target.checked })}
+                  className="size-4 shrink-0 accent-[var(--ring)]"
+                />
+                {t("settings.onlineVoices")}
+              </label>
+              <p id="online-voices-help" className="px-2 text-ink-muted">
+                {t("settings.onlineVoicesHelp")}
+              </p>
+            </div>
+          ) : null}
           <button
             type="button"
             onClick={close}

@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useDeferredValue, useEffect, useState, useSyncExternalStore } from "react";
 import { useT } from "@/lib/i18n/use-t";
 import { asKuralNumber, cleanQuery, loadSearchIndex, search, type Hit } from "@/lib/search/client";
+import { LoadFailed } from "@/components/ui/LoadFailed";
 import { SearchForm } from "./SearchForm";
 
 const noop = () => () => undefined;
+const onClient = () => true;
+const onServer = () => false;
 
 function Highlighted({ text, terms }: { text: string; terms: string[] }) {
   return (
@@ -24,8 +27,6 @@ function Highlighted({ text, terms }: { text: string; terms: string[] }) {
   );
 }
 
-type Status = "idle" | "loading" | "ready" | "failed";
-
 export function SearchView() {
   const { t } = useT();
   const initial = useSyncExternalStore(
@@ -33,22 +34,20 @@ export function SearchView() {
     () => new URLSearchParams(window.location.search).get("q") ?? "",
     () => "",
   );
+  const hydrated = useSyncExternalStore(noop, onClient, onServer);
   const [query, setQuery] = useState<string | null>(null);
   const q = cleanQuery(query ?? initial);
   const deferred = useDeferredValue(q);
   // Results are keyed by the query they answer; anything else is "loading" (no setState in effect bodies).
   const [result, setResult] = useState<{ q: string; hits: Hit[]; failed: boolean } | null>(null);
-  const [indexFailed, setIndexFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    loadSearchIndex().catch(() => setIndexFailed(true));
+    // Warm the index; a failure is reported (and retried) when a search needs it.
+    loadSearchIndex().catch(() => undefined);
   }, []);
 
   useEffect(() => {
-    const url = new URL(window.location.href);
-    if (deferred) url.searchParams.set("q", deferred);
-    else url.searchParams.delete("q");
-    window.history.replaceState(null, "", url);
     if (!deferred) return;
     let live = true;
     search(deferred)
@@ -57,12 +56,24 @@ export function SearchView() {
     return () => {
       live = false;
     };
-  }, [deferred]);
+  }, [deferred, attempt]);
+
+  // Keep the address shareable, but only once the reader types: ?q= must survive the first render.
+  useEffect(() => {
+    if (query === null) return;
+    const url = new URL(window.location.href);
+    if (deferred) url.searchParams.set("q", deferred);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+  }, [query, deferred]);
 
   const current = result && result.q === deferred ? result : null;
   const hits = deferred && current ? current.hits : [];
-  const status: Status =
-    indexFailed || current?.failed ? "failed" : !deferred ? "idle" : current ? "ready" : "loading";
+  const failed = !!deferred && !!current?.failed;
+  const retry = () => {
+    setResult(null);
+    setAttempt((n) => n + 1);
+  };
 
   const direct = asKuralNumber(q);
   return (
@@ -70,7 +81,13 @@ export function SearchView() {
       <h1 className="font-semibold" style={{ fontSize: "var(--step-3)" }}>
         {t("search.title")}
       </h1>
-      <SearchForm key={initial} defaultValue={initial} focusOnLoad onInput={setQuery} />
+      {/* Remounted once, to take ?q= from the URL; never while the reader is typing. */}
+      <SearchForm
+        key={hydrated ? "client" : "server"}
+        defaultValue={initial}
+        focusOnLoad
+        onInput={setQuery}
+      />
       {direct ? (
         <Link
           href={`/kural/${direct}`}
@@ -80,18 +97,19 @@ export function SearchView() {
         </Link>
       ) : null}
       <p role="status" className="text-ink-muted">
-        {status === "failed"
-          ? t("search.failed")
-          : status === "loading"
-            ? t("search.loading")
-            : !q
-              ? t("search.empty")
+        {!q
+          ? t("search.empty")
+          : failed
+            ? ""
+            : !current
+              ? t("search.loading")
               : hits.length
                 ? t("search.results", { count: hits.length })
                 : direct
                   ? ""
                   : t("search.noResults", { query: q })}
       </p>
+      {failed ? <LoadFailed onRetry={retry} /> : null}
       <ol className="grid gap-3">
         {hits.map(({ kural, terms }) => (
           <li key={kural.n}>

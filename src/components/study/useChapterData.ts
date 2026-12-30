@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadMeanings } from "@/lib/data/client";
+import { loadChapterKurals, loadMeanings } from "@/lib/data/client";
 import type { Kural, Meaning } from "@/lib/data/schema";
-import { loadChapterKurals } from "@/lib/search/client";
 
 export type ChapterData = { kurals: Kural[]; meanings: Map<number, Meaning> };
 
 /** Tamil + meaning (primary language, falling back to English) for one chapter. */
-export function useChapterData(chapter: number, lang: string): ChapterData | null {
-  const key = `${chapter}:${lang}`;
-  const [data, setData] = useState<{ key: string; value: ChapterData } | null>(null);
+export function useChapterData(
+  chapter: number,
+  lang: string,
+): { data: ChapterData | null; failed: boolean; retry: () => void } {
+  const [attempt, setAttempt] = useState(0);
+  const key = `${chapter}:${lang}:${attempt}`;
+  // null value = the Tamil text could not be loaded.
+  const [result, setResult] = useState<{ key: string; value: ChapterData | null } | null>(null);
   useEffect(() => {
     let live = true;
     Promise.all([
@@ -19,16 +23,20 @@ export function useChapterData(chapter: number, lang: string): ChapterData | nul
       loadMeanings("en", chapter).catch(() => null),
     ])
       .then(([kurals, primary, english]) => {
-        if (!live) return;
         const meanings = new Map((primary ?? english ?? []).map((m) => [m.n, m]));
-        setData({ key, value: { kurals, meanings } });
+        if (live) setResult({ key, value: { kurals, meanings } });
       })
-      .catch(() => undefined);
+      .catch(() => live && setResult({ key, value: null }));
     return () => {
       live = false;
     };
   }, [chapter, lang, key]);
-  return data?.key === key ? data.value : null;
+  const current = result?.key === key ? result : null;
+  return {
+    data: current?.value ?? null,
+    failed: current?.value === null,
+    retry: () => setAttempt((n) => n + 1),
+  };
 }
 
 /** Deterministic pseudo-random choice so a card's hidden word is stable across re-renders. */

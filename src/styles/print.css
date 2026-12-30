@@ -6,13 +6,16 @@
     --ink: #000;
     --ink-muted: #222;
   }
-  header,
   nav,
   footer,
   .no-print,
   [data-audio],
-  button {
+  button:not(.poem-word) {
     display: none !important;
+  }
+  .poem-word {
+    color: inherit;
+    text-decoration: none !important;
   }
   .leaf {
     box-shadow: none !important;

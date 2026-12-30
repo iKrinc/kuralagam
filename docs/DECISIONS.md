@@ -235,3 +235,14 @@ The open Dependabot updates were applied together, tested as one change, instead
 - **The Thirukkural's files did not move** to `data/works/thirukkural/`, which PLAN-v2 proposed. Its manifest points at them and an adapter reads them in the shared shape. Moving them would rewrite the checksummed paths of the base text and every script and URL that uses them, for no gain to a reader.
 - **No generic reading pages yet.** Next's static export fails on a dynamic route with no entries, and pages designed without a real second book would be guesses. They come with the first work added.
 - **No second work was added:** its text needs its own sources, cross-check and licence record, as the Thirukkural's did.
+
+## 2026-12-30 — Fresh-context review before release
+
+A reviewer that had not seen the code being written reported 15 problems; all are fixed, most with a test (`tests/e2e/review-fixes.spec.ts`, `offline.spec.ts`, `tests/unit/meaning.test.ts`). Choices made on the way:
+
+- **Online voices are off by default.** Chrome and Edge list voices that send the text to Google or Microsoft, while the privacy page promised on-device audio. Only on-device voices are now used; "Allow online voices" in the menu (shown only where such voices exist) turns the others on. The cost: a desktop with only an online Tamil voice shows no Tamil audio until the reader opts in. Rejected: using them silently, or dropping them altogether.
+- **AI label everywhere.** Every place that shows a meaning, and copied text and image cards, now says "Written with AI". Pages without the source list decide by the source id (`kuralagam-…`); a unit test compares that rule with each source's recorded method.
+- **Offline pages.** Links inside the app fetch route data, not HTML, so the page tells the worker its address and the worker stores the HTML once. It costs about 10 KB compressed per page read.
+- **`?lang=`** is removed from the address as soon as the reader picks languages; before, the linked language could not be removed.
+- **`_headers`** no longer repeats `Cache-Control` for all files, because Cloudflare Pages and Netlify join the values of every matching rule. `vercel.json` is unchanged.
+- **Poem words** are 44 px high but not 44 px wide: padding short words would break the verse's spacing, and WCAG 2.2 AA asks for 24 px.

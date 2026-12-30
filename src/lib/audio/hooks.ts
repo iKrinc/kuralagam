@@ -2,9 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 import { getLanguage } from "@/lib/languages";
+import { usePrefs } from "@/lib/storage/prefs";
 import { audio, type AudioState } from "./controller";
 import { isMarkedUnavailable, unavailableStore } from "./unavailable";
-import { getVoiceFor, isSpeechSupported, voiceStore } from "./voices";
+import { getVoiceFor, isSpeechSupported, usableVoices, voiceStore } from "./voices";
 
 export type AudioSupport = "unknown" | "available" | "unavailable";
 
@@ -29,13 +30,14 @@ const noop = () => () => undefined;
 export function useAudioSupport(lang: string): AudioSupport {
   const voices = useSyncExternalStore(voiceStore.subscribe, voiceStore.get, voiceStore.getServer);
   useSyncExternalStore(unavailableStore.subscribe, unavailableStore.get, () => ({}));
+  const { onlineVoices } = usePrefs();
   const supported = useSyncExternalStore(noop, isSpeechSupported, () => false);
   if (!supported) return "unavailable";
   const tags = getLanguage(lang)?.ttsTags ?? [lang];
   return decideSupport(
     supported,
     voices.ready,
-    getVoiceFor(tags, voices.voices) !== null,
+    getVoiceFor(tags, usableVoices(voices.voices, onlineVoices)) !== null,
     isMarkedUnavailable(lang),
   );
 }

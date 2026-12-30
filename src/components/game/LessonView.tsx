@@ -16,6 +16,7 @@ import {
 } from "@/lib/game/store";
 import { useT } from "@/lib/i18n/use-t";
 import { bell } from "@/lib/sound/engine";
+import { LoadFailed } from "@/components/ui/LoadFailed";
 import { BindCard } from "./BindCard";
 import { CraftStage } from "./CraftStage";
 import type { CraftResult } from "./EtchCraft";
@@ -45,7 +46,8 @@ export function LessonView() {
   const mode = useMemo(() => parseMode(modeKey), [modeKey]);
   const [lang] = useMeaningLanguages();
   const [round, setRound] = useState(0);
-  const [data, setData] = useState<{ key: string; value: Loaded } | null>(null);
+  const [data, setData] = useState<{ key: string; value: Loaded | null } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState(0);
   const [binding, setBinding] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -64,20 +66,21 @@ export function LessonView() {
     setMood(m);
     setBeat((b) => b + 1);
   };
-  const key = `${modeKey}:${lang}:${round}`;
+  const key = `${modeKey}:${lang}:${round}:${attempt}`;
 
   useEffect(() => {
     if (!mode) return;
     let live = true;
     loadLesson(mode, lang ?? "en", round)
       .then((value) => live && setData({ key, value }))
-      .catch(() => undefined);
+      .catch(() => live && setData({ key, value: null }));
     return () => {
       live = false;
     };
   }, [mode, lang, round, key]);
 
   const loaded = data?.key === key ? data.value : null;
+  const failed = data?.key === key && data.value === null;
   const step = loaded?.steps[index];
   const kural = step ? loaded.kurals.get(step.n) : undefined;
   const daily = mode?.kind === "daily";
@@ -198,8 +201,10 @@ export function LessonView() {
           slips={slips}
           ritual={ritual}
         />
+      ) : failed ? (
+        <LoadFailed onRetry={() => setAttempt((n) => n + 1)} />
       ) : !loaded ? (
-        <p className="min-h-64 text-ink-muted">{t("search.loading")}</p>
+        <p className="min-h-64 text-ink-muted">{t("data.loading")}</p>
       ) : loaded.steps.length === 0 || !step ? (
         <p className="text-ink-muted">{t("game.reviewNone")}</p>
       ) : !kural ? null : intro ? (

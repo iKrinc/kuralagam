@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
+import { loadChapterKurals } from "@/lib/data/client";
 import { chapterOf } from "@/lib/data/constants";
 import type { Kural } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
-import { loadChapterKurals } from "@/lib/search/client";
 import {
   exportFavourites,
   favouritesStore,
@@ -14,6 +14,7 @@ import {
   useFavourites,
 } from "@/lib/storage/library";
 import { Icon } from "./Icon";
+import { LoadFailed } from "./LoadFailed";
 import { toast } from "./Toaster";
 
 const BTN =
@@ -23,18 +24,23 @@ export function FavouritesView() {
   const { t, lang } = useT();
   const list = useFavourites();
   const [kurals, setKurals] = useState<Map<number, Kural>>(new Map());
-  const fileId = useId();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let live = true;
     const chapters = [...new Set(list.map(chapterOf))];
     Promise.all(chapters.map(loadChapterKurals))
-      .then((all) => live && setKurals(new Map(all.flat().map((k) => [k.n, k]))))
-      .catch(() => undefined);
+      .then((all) => {
+        if (!live) return;
+        setKurals(new Map(all.flat().map((k) => [k.n, k])));
+        setFailed(false);
+      })
+      .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [list]);
+  }, [list, attempt]);
 
   const onExport = () => {
     const blob = new Blob([exportFavourites(list)], { type: "application/json" });
@@ -69,17 +75,19 @@ export function FavouritesView() {
           <Icon name="download" />
           {t("fav.export")}
         </button>
-        <label htmlFor={fileId} className={`${BTN} cursor-pointer`}>
+        <label
+          className={`${BTN} cursor-pointer focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring`}
+        >
           {t("fav.import")}
+          <input
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            onChange={(e) => void onImport(e.target.files?.[0])}
+          />
         </label>
-        <input
-          id={fileId}
-          type="file"
-          accept="application/json,.json"
-          className="sr-only"
-          onChange={(e) => void onImport(e.target.files?.[0])}
-        />
       </div>
+      {failed ? <LoadFailed onRetry={() => setAttempt((n) => n + 1)} /> : null}
       {list.length === 0 ? <p className="text-ink-muted">{t("fav.empty")}</p> : null}
       <ul className="grid gap-3">
         {list.map((n) => {

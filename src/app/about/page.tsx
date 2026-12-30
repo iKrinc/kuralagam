@@ -29,10 +29,11 @@ export default function AboutPage() {
         The Tamil text
       </h2>
       <p>
-        The text is in the public domain. It is rebuilt from three independent witnesses — the
-        tk120404 dataset, Project Madurai&rsquo;s e-text and Tamil Wikisource&rsquo;s proofread
-        edition — by majority vote, letter by letter. Every place where they differ is published
-        with the readings of all three. The text is never edited by hand or by AI.
+        The text is in the public domain. It is rebuilt from three sources — the tk120404 dataset,
+        Project Madurai&rsquo;s e-text and Tamil Wikisource&rsquo;s proofread edition — by majority
+        vote, letter by letter. The first two share some history, so Wikisource, the fully
+        independent one, breaks ties. Every place where they differ is published with the readings
+        of all three. The text is never edited by hand or by AI.
       </p>
 
       <h2 className="mt-4 font-semibold" style={{ fontSize: "var(--step-2)" }}>
@@ -101,16 +102,20 @@ export default function AboutPage() {
         Hearing the kurals
       </h2>
       <p>
-        Read-aloud uses the voices already on your device, so nothing is sent to a server. The
-        listen buttons for a language appear only when your device has a voice that can speak it;
-        when it has none, the buttons stay hidden rather than mispronounce the text. If the buttons
-        are missing for Tamil:
+        Read-aloud uses the voices already on your device, so nothing is sent to a server. Some
+        browsers also offer online voices, which send the text being read to the browser&rsquo;s
+        maker; those are used only if you allow them in the menu. The listen buttons for a language
+        appear only when there is a voice that can speak it; when it has none, the buttons stay
+        hidden rather than mispronounce the text. If the buttons are missing for Tamil:
       </p>
       <ul className="list-disc ps-6">
         <li>
           Android: install Tamil in Settings → Text-to-speech output (Google speech services).
         </li>
-        <li>Windows: add Tamil under Settings → Time &amp; language → Speech, or open Edge.</li>
+        <li>
+          Windows: add Tamil under Settings → Time &amp; language → Speech, or open Edge and allow
+          online voices in the Kuralagam menu.
+        </li>
         <li>iPhone and Mac: Settings → Accessibility → Spoken Content → Voices.</li>
       </ul>
       <p>

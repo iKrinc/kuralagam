@@ -1,9 +1,10 @@
 "use client";
 
 import { getLanguage } from "@/lib/languages";
+import { prefsStore } from "@/lib/storage/prefs";
 import { playableClips } from "./recitation";
 import { isMarkedUnavailable } from "./unavailable";
-import { getVoiceFor, isSpeechSupported, whenVoicesReady } from "./voices";
+import { getVoiceFor, isSpeechSupported, usableVoices, whenVoicesReady } from "./voices";
 
 export type EchoSources = { tts: boolean; clips: Set<number> };
 
@@ -14,7 +15,8 @@ export async function echoSources(): Promise<EchoSources> {
     playableClips(),
   ]);
   const tags = getLanguage("ta")?.ttsTags ?? ["ta"];
-  const tts = !isMarkedUnavailable("ta") && getVoiceFor(tags, voices) !== null;
+  const usable = usableVoices(voices, prefsStore.get().onlineVoices);
+  const tts = !isMarkedUnavailable("ta") && getVoiceFor(tags, usable) !== null;
   return { tts, clips };
 }
 

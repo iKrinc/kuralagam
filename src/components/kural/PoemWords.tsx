@@ -42,7 +42,7 @@ export function PoemWords({ kural }: { kural: Kural }) {
                       audio.setRate(rate);
                       audio.play(jobs.word(kural, w, li, wi));
                     }}
-                    className={`-mx-0.5 rounded-md px-0.5 underline decoration-leaf-edge decoration-dotted underline-offset-[0.35em] hover:bg-sky/70 ${lit ? "bg-lavender" : ""}`}
+                    className={`poem-word -mx-0.5 min-h-11 rounded-md px-0.5 underline decoration-leaf-edge decoration-dotted underline-offset-[0.35em] hover:bg-sky/70 ${lit ? "bg-lavender" : ""}`}
                   >
                     {w}
                   </button>

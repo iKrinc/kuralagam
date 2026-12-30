@@ -36,7 +36,7 @@ export default function HomePage() {
 
       <PlayInvite />
 
-      <KuralOfTheDay initial={{ kural, meaning: getMeaning("en", n, kural.ch)?.text, paal }} />
+      <KuralOfTheDay initial={{ kural, meaning: getMeaning("en", n, kural.ch), paal }} />
 
       <section aria-labelledby="books" className="reveal">
         <h2 id="books" className="mb-4 font-semibold" style={{ fontSize: "var(--step-2)" }}>

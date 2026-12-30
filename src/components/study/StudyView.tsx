@@ -6,6 +6,8 @@ import { useMeaningLanguages } from "@/lib/data/use-meaning-languages";
 import { useT } from "@/lib/i18n/use-t";
 import { markKnown, useProgress } from "@/lib/storage/progress";
 import { KuralLeaf } from "@/components/kural/KuralLeaf";
+import { LabelledMeaning } from "@/components/kural/MeaningText";
+import { LoadFailed } from "@/components/ui/LoadFailed";
 import { ChapterSelect } from "./ChapterSelect";
 import { pickIndex, useChapterData } from "./useChapterData";
 
@@ -19,13 +21,13 @@ export function StudyView({
 }: {
   chapters: { n: number; ta: string; en: string; paal: number }[];
 }) {
-  const { t } = useT();
+  const { t, lang: uiLang } = useT();
   const [lang] = useMeaningLanguages();
   const [chapter, setChapter] = useState(1);
   const [mode, setMode] = useState<Mode>("hideMeaning");
   const [card, setCard] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const data = useChapterData(chapter, lang ?? "en");
+  const { data, failed, retry } = useChapterData(chapter, lang ?? "en");
   const progress = useProgress();
   const known = progress[String(chapter)] ?? [];
   const kural = data?.kurals[card];
@@ -46,10 +48,11 @@ export function StudyView({
               <span key={wi}>
                 {wi > 0 ? " " : null}
                 {mode === "hideWord" && !revealed && offset + wi === hiddenWord ? (
-                  <span
-                    className="inline-block min-w-16 border-b-2 border-ink-muted"
-                    aria-label="hidden word"
-                  />
+                  <span className="inline-block min-w-16 border-b-2 border-ink-muted">
+                    <span lang={uiLang} className="sr-only">
+                      {t("study.hiddenWord")}
+                    </span>
+                  </span>
                 ) : (
                   w
                 )}
@@ -73,7 +76,10 @@ export function StudyView({
         <fieldset className="flex flex-wrap gap-2">
           <legend className="mb-1 font-semibold">{t("study.mode")}</legend>
           {MODES.map((m) => (
-            <label key={m} className={`${BTN} cursor-pointer has-[:checked]:bg-periwinkle`}>
+            <label
+              key={m}
+              className={`${BTN} cursor-pointer has-[:checked]:bg-periwinkle focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring`}
+            >
               <input
                 type="radio"
                 name="mode"
@@ -99,14 +105,23 @@ export function StudyView({
             style={{ fontSize: "var(--step-2)", lineHeight: 1.75 }}
           >
             {mode === "hideTamil" && !revealed ? (
-              <span className="block h-24 rounded-lg bg-surface/60" aria-label="hidden" />
+              <span className="block h-24 rounded-lg bg-surface/60">
+                <span lang={uiLang} className="sr-only">
+                  {t("study.hidden")}
+                </span>
+              </span>
             ) : (
               poem
             )}
           </div>
-          <p lang={meaning?.src.endsWith("-en") ? "en" : lang} className="mt-4 text-ink">
-            {mode === "hideMeaning" && !revealed ? "…" : meaning?.text}
-          </p>
+          {mode === "hideMeaning" && !revealed ? (
+            <p className="mt-4 text-ink">
+              <span aria-hidden="true">…</span>
+              <span className="sr-only">{t("study.hidden")}</span>
+            </p>
+          ) : meaning ? (
+            <LabelledMeaning meaning={meaning} lang={lang ?? "en"} className="mt-4" />
+          ) : null}
           <KuralLeaf.Footer>
             {!revealed ? (
               <button
@@ -139,8 +154,10 @@ export function StudyView({
             </button>
           </KuralLeaf.Footer>
         </KuralLeaf.Root>
+      ) : failed ? (
+        <LoadFailed onRetry={retry} />
       ) : (
-        <p className="min-h-48 text-ink-muted">{t("search.loading")}</p>
+        <p className="min-h-48 text-ink-muted">{t("data.loading")}</p>
       )}
     </div>
   );

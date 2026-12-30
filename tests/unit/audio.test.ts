@@ -1,6 +1,6 @@
 import { decideSupport } from "@/lib/audio/hooks";
 import { chunkText, prepareForSpeech } from "@/lib/audio/text";
-import { getVoiceFor, normaliseTag } from "@/lib/audio/voices";
+import { getVoiceFor, normaliseTag, usableVoices } from "@/lib/audio/voices";
 import { installSpeechMock, removeSpeech, voice } from "./speech-mock";
 
 describe("voice matching (strict, CLAUDE.md §8.2)", () => {
@@ -24,6 +24,21 @@ describe("voice matching (strict, CLAUDE.md §8.2)", () => {
       voice("ta-IN", "Natural Tamil", true),
     ];
     expect(getVoiceFor(["ta-IN"], voices)?.name).toBe("Natural Tamil");
+  });
+});
+
+describe("online voices send the text away, so they need consent", () => {
+  const online = voice("ta-IN", "Online Tamil", false);
+
+  it("ignores them until the reader allows them", () => {
+    expect(usableVoices([online], false)).toEqual([]);
+    expect(usableVoices([online], true)).toEqual([online]);
+  });
+
+  it("prefers an on-device voice of another region over an exact online match", () => {
+    expect(getVoiceFor(["ta-IN", "ta"], [online, voice("ta-LK", "Local LK")])?.name).toBe(
+      "Local LK",
+    );
   });
 });
 
@@ -129,6 +144,20 @@ describe("playback controller with mocked speechSynthesis", () => {
     await flush();
     expect(unavailable.isMarkedUnavailable("en")).toBe(true);
     expect(notices).toEqual(["unavailable:en"]);
+  });
+
+  it("gives up when a later voice never starts (Read all: couplet, then meaning)", async () => {
+    installSpeechMock([voice("ta-IN"), voice("en-US")], (u) =>
+      u.lang === "en-US" ? "silent" : "speak",
+    );
+    const { audio, jobs, unavailable } = await load();
+    vi.useFakeTimers();
+    audio.play(jobs.all(kural, { text: "Virtue first.", lang: "en" }));
+    await vi.advanceTimersByTimeAsync(6000);
+    vi.useRealTimers();
+    expect(audio.get().status).toBe("error");
+    expect(unavailable.isMarkedUnavailable("en")).toBe(true);
+    expect(unavailable.isMarkedUnavailable("ta")).toBe(false);
   });
 
   it("(c) not-allowed asks to tap again without hiding controls", async () => {

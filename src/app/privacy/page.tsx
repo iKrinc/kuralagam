@@ -24,8 +24,10 @@ export default function PrivacyPage() {
           them.
         </li>
         <li>
-          Read-aloud audio is produced on your device by your browser&rsquo;s speech engine. No text
-          or audio is sent to any server by Kuralagam.
+          Read-aloud audio is produced on your device by your browser&rsquo;s speech engine, and
+          Kuralagam sends no text or audio to any server. Some browsers also offer online voices,
+          which send the text being read to the browser&rsquo;s maker. These are off unless you
+          allow them in the menu.
         </li>
         <li>
           &ldquo;Report an issue&rdquo; links open GitHub in a new tab; only what you choose to

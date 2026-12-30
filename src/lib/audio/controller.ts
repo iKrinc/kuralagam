@@ -1,8 +1,9 @@
 "use client";
 
 import { getLanguage } from "@/lib/languages";
+import { prefsStore } from "@/lib/storage/prefs";
 import { clearUnavailable, markUnavailable } from "./unavailable";
-import { getVoiceFor, isSpeechSupported, voiceStore } from "./voices";
+import { getVoiceFor, isSpeechSupported, usableVoices, voiceStore } from "./voices";
 
 /**
  * The single global playback controller (CLAUDE.md §8.3). One job speaks at a time; every play
@@ -82,10 +83,15 @@ function speakItem(index: number) {
   }
   const gen = ++generation;
   const tags = getLanguage(item.lang)?.ttsTags ?? [item.lang];
-  const voice = getVoiceFor(tags, voiceStore.get().voices);
+  const voice = getVoiceFor(
+    tags,
+    usableVoices(voiceStore.get().voices, prefsStore.get().onlineVoices),
+  );
+  // Never let the browser choose: its default may be another language or an online voice.
+  if (!voice) return audio.stop();
   const u = new SpeechSynthesisUtterance(item.text);
-  u.lang = voice?.lang ?? tags[0]!;
-  if (voice) u.voice = voice;
+  u.lang = voice.lang;
+  u.voice = voice;
   u.rate = rate;
   u.pitch = 1;
   let boundarySeen = false;
@@ -128,13 +134,12 @@ function speakItem(index: number) {
     highlight: item.highlight ?? null,
   });
   window.clearTimeout(startTimer);
-  if (index === 0 || state.status === "starting") {
-    // Verify on first use: no `start` within 4 s means the voice cannot actually speak.
-    startTimer = window.setTimeout(
-      () => gen === generation && state.status === "starting" && fail(item.lang, "unavailable"),
-      START_TIMEOUT_MS,
-    );
-  }
+  // No `start` within 4 s means the voice cannot actually speak. Checked for every item, because
+  // "Read all" changes voice between the couplet and the meaning.
+  startTimer = window.setTimeout(
+    () => gen === generation && !started && fail(item.lang, "unavailable"),
+    START_TIMEOUT_MS,
+  );
   live.u = u;
   window.speechSynthesis.speak(u);
 }

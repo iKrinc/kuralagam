@@ -79,6 +79,13 @@ export function vercelConfig(): Record<string, unknown> {
   };
 }
 
+/**
+ * These hosts join a header that matches several rules instead of letting the last one win, so the
+ * site-wide Cache-Control is left out; "max-age=0, must-revalidate" is their default anyway.
+ */
+const netlifyEntries = (r: HeaderRule) =>
+  Object.entries(r.headers).filter(([k]) => !(r.source === "/(.*)" && k === "Cache-Control"));
+
 export function netlifyHeaders(): string {
-  return `${HEADER_RULES.map((r) => [toNetlifyPath(r.source), ...Object.entries(r.headers).map(([k, v]) => `  ${k}: ${v}`)].join("\n")).join("\n\n")}\n`;
+  return `${HEADER_RULES.map((r) => [toNetlifyPath(r.source), ...netlifyEntries(r).map(([k, v]) => `  ${k}: ${v}`)].join("\n")).join("\n\n")}\n`;
 }

@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { loadMeanings } from "@/lib/data/client";
+import { loadChapterKurals, loadMeanings } from "@/lib/data/client";
 import { kuralOfTheDay } from "@/lib/data/kural-of-day";
 import { chapterOf } from "@/lib/data/constants";
-import { KuralsRT } from "@/lib/data/runtime-schemas";
-import type { Kural } from "@/lib/data/schema";
+import type { Kural, Meaning } from "@/lib/data/schema";
 import { useT } from "@/lib/i18n/use-t";
 import { AudioSlot } from "@/components/audio/AudioSlot";
 import { KuralLeaf, type Tint } from "./KuralLeaf";
 import { KuralPoem } from "./KuralPoem";
+import { LabelledMeaning } from "./MeaningText";
 
-type Pick = { kural: Kural; meaning: string | undefined; paal: Tint };
+type Pick = { kural: Kural; meaning: Meaning | undefined; paal: Tint };
 
 const paalOf = (ch: number): Tint => (ch <= 38 ? 1 : ch <= 108 ? 2 : 3);
 
@@ -26,11 +26,11 @@ export function KuralOfTheDay({ initial }: { initial: Pick }) {
     if (n === initial.kural.n) return;
     const ch = chapterOf(n);
     let live = true;
-    Promise.all([fetch(`/data/ta/${ch}.json`).then((r) => r.json()), loadMeanings("en", ch)])
+    Promise.all([loadChapterKurals(ch), loadMeanings("en", ch).catch(() => null)])
       .then(([kurals, meanings]) => {
-        const kural = KuralsRT.parse(kurals).find((k) => k.n === n);
+        const kural = kurals.find((k) => k.n === n);
         if (live && kural)
-          setPick({ kural, meaning: meanings?.find((m) => m.n === n)?.text, paal: paalOf(ch) });
+          setPick({ kural, meaning: meanings?.find((m) => m.n === n), paal: paalOf(ch) });
       })
       .catch(() => undefined);
     return () => {
@@ -50,9 +50,11 @@ export function KuralOfTheDay({ initial }: { initial: Pick }) {
       <KuralLeaf.Root tint={pick.paal}>
         <KuralPoem kural={pick.kural} />
         {pick.meaning ? (
-          <p lang="en" className="mt-4 max-w-3xl text-ink" style={{ fontSize: "var(--step-1)" }}>
-            {pick.meaning}
-          </p>
+          <LabelledMeaning
+            meaning={pick.meaning}
+            lang="en"
+            className="mt-4 max-w-3xl text-[length:var(--step-1)]"
+          />
         ) : null}
         <KuralLeaf.Footer>
           <Link
@@ -63,7 +65,7 @@ export function KuralOfTheDay({ initial }: { initial: Pick }) {
           </Link>
           <AudioSlot
             kural={pick.kural}
-            meaning={pick.meaning ? { text: pick.meaning, lang: "en" } : null}
+            meaning={pick.meaning ? { text: pick.meaning.text, lang: "en" } : null}
           />
         </KuralLeaf.Footer>
       </KuralLeaf.Root>

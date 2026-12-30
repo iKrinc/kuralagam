@@ -38,9 +38,9 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 
 - [x] Glossary in TRANSLATION-GUIDE.md
 - [x] Tier 1 (ta, en, hi, te, ml, kn) complete
-- [ ] Tier 2 as far as possible
-- [ ] Tier 3 as far as possible
-- [ ] RTL / CJK / no-voice checks
+- [x] Tier 2: all ten standard-quality languages complete; the nine experimental ones not started (Phase F)
+- [x] Tier 3: ten languages complete; the rest not started (Phase F)
+- [x] RTL / CJK / no-voice checks (`tests/e2e/languages.spec.ts`: Urdu, Japanese, Russian; Chromium + WebKit, 2026-12-30)
 
 ## Phase 5 — Study, share, offline, SEO
 
@@ -54,7 +54,7 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Security (§10): CSP hashes, header generator, security CI, Dependabot, SBOM, tests
 - [x] AccessLint + web-design-guidelines full audit; keyboard, 200%, offline, slow-3G; Lighthouse CI
 - [x] README, CONTRIBUTING, ARCHITECTURE, ACCESSIBILITY, DEPLOY
-- [ ] Fresh-context review subagent; fix findings
+- [x] Fresh-context review subagent; all 15 findings fixed (DECISIONS.md, 2026-12-30)
 - [x] (Optional) pre-recorded Tamil audio: replaced by the human LibriVox recitation (Phase D), which needs a Tamil reader to approve clips
 - [x] Commit `chore: security hardening, docs and release readiness` (12ae728)
 - [ ] Final report
@@ -79,3 +79,30 @@ Checklist of phases from CLAUDE.md. Continue with the first unchecked item.
 - [x] Phase G: multi-book data model (`data/works/<id>/work.json`, generic groups and verse units, validation and tests); reading pages for another work come with the first one added (2026-12-30)
 - [x] e2e + axe coverage for /play and the lesson page (182/182 on Chromium + WebKit)
 - [x] Inbam hall arranged by tiṇai mood (done in Phase B part 2)
+
+## Final report — version 1 (2026-12-30)
+
+### What shipped
+
+- **Text:** all 1,330 kurals, rebuilt from three sources by majority vote, checksummed, with every disagreement published.
+- **Meanings:** 26 languages complete for every kural. Written for this project: English and Tamil. Machine-translated from them: Hindi, Telugu, Malayalam, Kannada, Marathi, Gujarati, Bengali, Punjabi, Odia, Assamese, Urdu, Nepali, Sinhala, Sanskrit, Spanish, French, Arabic, Chinese (Simplified), Portuguese, Japanese, German, Russian, Korean, Indonesian. All are labelled as AI wherever they appear.
+- **Verse:** G. U. Pope's 1886 English translation on every kural page, checked against scans of the printed book.
+- **App:** browse, search, kural and chapter pages, up to three languages side by side, read-aloud, favourites, share and image cards, study cards, quiz, offline packs, and the palm-leaf library game. Interface in English and Tamil.
+- **Foundations:** static site, no accounts, cookies, tracking or outside requests; strict security headers; unit, browser and accessibility tests; security scans on every push.
+
+### What is partial, and why
+
+- **No native speaker has reviewed the translations.** A 5% sample per language was checked by the same AI model that wrote them.
+- **LibriVox recitation:** the clips and the review page are ready, but 0 of 1,330 are approved. A Tamil reader has to listen to them, so the "Hear the recitation" button does not appear yet.
+- **Languages not started:** Italian, Turkish, Persian, Vietnamese, Malay, Thai and the other world languages; and the nine experimental Indian ones (Konkani, Maithili, Meitei, Sindhi, Kashmiri, Dogri, Bodo, Santali, Tulu).
+- **JavaScript size:** about 189 KB compressed on a kural page against a 130 KB goal. The framework alone is about 129 KB (DECISIONS.md, 2026-11-05).
+- **Not tested:** real screen readers and real phones.
+- **Kural 1301 of Pope's verse** still needs a look at the page image.
+- **A second book:** the data model is ready; reading pages come with the first book added.
+
+### What the owner must do
+
+1. Buy `kuralagam.app` if wanted, connect it in Vercel, then change `SITE_URL` (docs/DEPLOY.md).
+2. Ask a Tamil reader to run `pnpm audio:review` and approve clips.
+3. Ask native speakers to read samples of their language; the "Report an issue" link on each meaning opens a GitHub issue.
+4. Optional: add a `SNYK_TOKEN` secret on GitHub for one more security scan.

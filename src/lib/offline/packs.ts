@@ -18,7 +18,9 @@ export function packUrls(lang: string, chapters: number[]): string[] {
   ];
   const tamil = Array.from({ length: CHAPTER_COUNT }, (_, i) => `/data/ta/${i + 1}.json`);
   const meanings = chapters.map((c) => `/data/meaning/${encodeURIComponent(lang)}/${c}.json`);
-  return [...core, ...tamil, ...meanings];
+  // English is the fallback for anything missing, so every pack carries it.
+  const english = Array.from({ length: CHAPTER_COUNT }, (_, i) => `/data/meaning/en/${i + 1}.json`);
+  return [...new Set([...core, ...tamil, ...meanings, ...english])];
 }
 
 /** Downloads a language pack in small batches, reporting progress. Resolves false if interrupted. */
@@ -26,7 +28,8 @@ export async function downloadPack(
   urls: string[],
   onProgress: (done: number, total: number) => void,
 ): Promise<boolean> {
-  const cache = await caches.open(DATA_CACHE);
+  const cache = await caches.open(DATA_CACHE).catch(() => null);
+  if (!cache) return false;
   let done = 0;
   for (let i = 0; i < urls.length; i += 8) {
     const batch = urls.slice(i, i + 8);
@@ -47,11 +50,17 @@ export async function downloadPack(
   return true;
 }
 
-export async function isPackDownloaded(lang: string, chapters: number[]): Promise<boolean> {
-  if (!canDownload() || chapters.length === 0) return false;
+/**
+ * Languages whose whole pack is stored. Every file is checked: ordinary reading fills the same
+ * cache one chapter at a time, so a few files prove nothing.
+ */
+export async function downloadedPacks(
+  index: Record<string, { chapters: number[] }>,
+): Promise<string[]> {
+  if (!canDownload()) return [];
   const cache = await caches.open(DATA_CACHE);
-  const last = await cache.match(
-    `/data/meaning/${encodeURIComponent(lang)}/${chapters.at(-1)}.json`,
-  );
-  return !!last;
+  const stored = new Set((await cache.keys()).map((r) => new URL(r.url).pathname));
+  return Object.entries(index)
+    .filter(([lang, v]) => packUrls(lang, v.chapters).every((u) => stored.has(u)))
+    .map(([lang]) => lang);
 }

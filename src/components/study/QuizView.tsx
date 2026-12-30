@@ -1,17 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { Meaning } from "@/lib/data/schema";
 import { words } from "@/lib/data/text";
 import { useMeaningLanguages } from "@/lib/data/use-meaning-languages";
 import { useT } from "@/lib/i18n/use-t";
+import { LabelledMeaning } from "@/components/kural/MeaningText";
+import { LoadFailed } from "@/components/ui/LoadFailed";
 import { ChapterSelect } from "./ChapterSelect";
 import { pickIndex, useChapterData } from "./useChapterData";
 
 type Kind = "missingWord" | "matchMeaning";
 type Question = {
-  prompt: string;
-  promptLang: string;
-  promptTa?: string;
+  prompt: string | Meaning;
   options: { label: string; lang: string; correct: boolean }[];
 };
 const BTN =
@@ -25,7 +26,7 @@ export function QuizView({ chapters }: { chapters: { n: number; ta: string; en: 
   const [round, setRound] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [score, setScore] = useState({ score: 0, total: 0 });
-  const data = useChapterData(chapter, lang ?? "en");
+  const { data, failed, retry } = useChapterData(chapter, lang ?? "en");
 
   const question = useMemo<Question | null>(() => {
     if (!data || data.kurals.length < 4) return null;
@@ -51,22 +52,21 @@ export function QuizView({ chapters }: { chapters: { n: number; ta: string; en: 
       ];
       return {
         prompt,
-        promptLang: "ta",
         options: options.sort((a, b) => a.label.localeCompare(b.label, "ta")),
       };
     }
     const meaning = data.meanings.get(target.n);
+    if (!meaning) return null;
     const options = [target, ...distractors].map((k) => ({
       label: `${k.l1} ${k.l2}`,
       lang: "ta",
       correct: k.n === target.n,
     }));
     return {
-      prompt: meaning?.text ?? "",
-      promptLang: meaning?.src.endsWith("-en") ? "en" : (lang ?? "en"),
+      prompt: meaning,
       options: options.sort((a, b) => a.label.localeCompare(b.label, "ta")),
     };
-  }, [data, round, kind, chapter, lang]);
+  }, [data, round, kind, chapter]);
 
   const choose = (i: number) => {
     if (answer !== null || !question) return;
@@ -91,7 +91,10 @@ export function QuizView({ chapters }: { chapters: { n: number; ta: string; en: 
         <fieldset className="flex flex-wrap gap-2">
           <legend className="mb-1 font-semibold">{t("quiz.type")}</legend>
           {(["missingWord", "matchMeaning"] as const).map((k) => (
-            <label key={k} className={`${BTN} cursor-pointer has-[:checked]:bg-periwinkle`}>
+            <label
+              key={k}
+              className={`${BTN} cursor-pointer has-[:checked]:bg-periwinkle focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring`}
+            >
               <input
                 type="radio"
                 name="kind"
@@ -110,13 +113,19 @@ export function QuizView({ chapters }: { chapters: { n: number; ta: string; en: 
       {question ? (
         <section className="card grid gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-5">
           <h2 className="font-semibold">{t(`quiz.${kind}`)}</h2>
-          <p
-            lang={question.promptLang}
-            className={question.promptLang === "ta" ? "font-poem" : ""}
-            style={{ fontSize: "var(--step-1)" }}
-          >
-            {question.prompt}
-          </p>
+          {typeof question.prompt === "string" ? (
+            <p lang="ta" className="font-poem" style={{ fontSize: "var(--step-1)" }}>
+              {question.prompt}
+            </p>
+          ) : (
+            <div>
+              <LabelledMeaning
+                meaning={question.prompt}
+                lang={lang ?? "en"}
+                className="text-[length:var(--step-1)]"
+              />
+            </div>
+          )}
           <ul className="grid gap-2">
             {question.options.map((o, i) => {
               const state =
@@ -153,8 +162,10 @@ export function QuizView({ chapters }: { chapters: { n: number; ta: string; en: 
             </div>
           ) : null}
         </section>
+      ) : failed || data ? (
+        <LoadFailed onRetry={retry} />
       ) : (
-        <p className="min-h-48 text-ink-muted">{t("search.loading")}</p>
+        <p className="min-h-48 text-ink-muted">{t("data.loading")}</p>
       )}
     </div>
   );

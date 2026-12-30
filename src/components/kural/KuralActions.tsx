@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { Kural } from "@/lib/data/schema";
+import { isAiMeaning } from "@/lib/data/meaning";
+import type { Kural, Meaning } from "@/lib/data/schema";
+import { useShownMeaning } from "@/lib/data/use-shown-meaning";
 import { useT } from "@/lib/i18n/use-t";
 import { copyText, kuralAsText, shareLink } from "@/lib/share/clipboard";
 import { favouritesStore, toggleFavourite, useFavourites } from "@/lib/storage/library";
@@ -13,8 +15,12 @@ import { ShareImageButton } from "./ShareImageButton";
 const BUTTON =
   "tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-ink hover:bg-sky";
 
-export function KuralActions({ kural, meaning }: { kural: Kural; meaning: string | undefined }) {
+export function KuralActions({ kural, english }: { kural: Kural; english: Meaning | undefined }) {
   const { t, lang } = useT();
+  const shown = useShownMeaning(kural.n, english);
+  const quote = shown
+    ? { ...shown, note: isAiMeaning(shown) ? t("meaning.aiLabel") : undefined }
+    : undefined;
   const favourites = useFavourites();
   const saved = favourites.includes(kural.n);
   const [fallbackText, setFallbackText] = useState<string | null>(null);
@@ -25,7 +31,7 @@ export function KuralActions({ kural, meaning }: { kural: Kural; meaning: string
   };
 
   const onCopy = async () => {
-    const text = kuralAsText(kural, meaning);
+    const text = kuralAsText(kural, quote);
     if (await copyText(text)) toast(t("actions.copied"), lang);
     else setFallbackText(text);
   };
@@ -63,7 +69,7 @@ export function KuralActions({ kural, meaning }: { kural: Kural; meaning: string
         </button>
         <ShareImageButton
           kural={kural}
-          meaning={meaning}
+          quote={quote}
           className={BUTTON}
           onFail={(text) => setFallbackText(text)}
         />

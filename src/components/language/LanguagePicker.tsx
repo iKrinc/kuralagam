@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import { clearQueryLang } from "@/lib/data/use-meaning-languages";
 import { useT } from "@/lib/i18n/use-t";
 import { LANGUAGES, MAX_SIDE_BY_SIDE, getLanguage, type Language } from "@/lib/languages";
 import { updatePrefs, usePrefs } from "@/lib/storage/prefs";
@@ -46,6 +47,7 @@ export function LanguagePicker({
     const next = selected.includes(code) ? selected.filter((c) => c !== code) : [...selected, code];
     if (next.length === 0 || next.length > MAX_SIDE_BY_SIDE) return;
     updatePrefs({ langs: next });
+    clearQueryLang();
   };
 
   return (

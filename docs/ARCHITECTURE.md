@@ -43,4 +43,4 @@ Every failure path in CLAUDE.md §11 has a behaviour: missing meaning → Englis
 
 ## Bundle
 
-First-load JS on a kural page is ~176 KB gzip: ~129 KB is the Next.js/React runtime baseline and ~46 KB is app code (no UI library; native `<dialog>`; Zod Mini on the client). See DECISIONS.md for the §6.5 budget note.
+First-load JS on a kural page is ~189 KB gzip (2026-12-30; 176 KB at the first release): ~129 KB is the Next.js/React runtime baseline and ~60 KB is app code (no UI library; native `<dialog>`; Zod Mini on the client). See DECISIONS.md for the §6.5 budget note.

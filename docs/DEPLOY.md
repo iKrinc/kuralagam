@@ -33,7 +33,7 @@ Build command `corepack enable pnpm && pnpm install --frozen-lockfile && pnpm bu
 ## Rollback
 
 - **Vercel**: Deployments → pick the last good deployment → _Promote to Production_ (instant).
-- **Service worker kill-switch**: if a bad release left a broken service worker in visitors' browsers, deploy with `public/sw-kill.json` set to `{ "kill": true }`. On their next navigation (checked at most hourly) the worker deletes all Kuralagam caches and unregisters itself. Set it back to `false` in the following release.
+- **Service worker kill-switch**: if a bad release left a broken service worker in visitors' browsers, deploy with `public/sw-kill.json` set to `{ "kill": true }`. Each page checks that file before it registers the worker: with the switch on it removes the worker and all Kuralagam caches, and the worker refuses to install again. The worker also checks by itself, at most hourly. Set it back to `false` in the following release.
 - **Git**: `git revert <sha>` and push; never force-push `main`.
 
 ## Regenerating headers

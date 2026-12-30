@@ -12,7 +12,7 @@ export function SiteHeader() {
   const { t } = useT();
   const links = [...PRIMARY_NAV.slice(1), SECONDARY_NAV[0]!, SECONDARY_NAV[1]!];
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-bg/75">
+    <header className="no-print sticky top-0 z-30 border-b border-line bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur supports-[backdrop-filter]:bg-bg/75">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
         <Wordmark />
         <nav aria-label={t("nav.primary")} className="hidden md:block">

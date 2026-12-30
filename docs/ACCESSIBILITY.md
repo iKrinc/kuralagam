@@ -14,7 +14,7 @@ Target: **WCAG 2.2 AA**, keyboard-complete, screen-reader-correct.
 - Keyboard: `/` focus search, `←`/`→` previous/next kural, `?` shortcut help, `Esc` closes dialogs. All dialogs are native `<dialog>` (focus trap, Esc, focus return).
 - `lang` on every text run: the poem is always `lang="ta"`, transliteration `lang="ta-Latn"`, meanings carry their language, and RTL meanings set `dir="rtl"` on the meaning block only.
 - Audio: a polite `role="status"` live region announces playback; toggles expose `aria-pressed`; speak buttons on words have labels ("Hear “அகர”"). Audio controls that cannot work are removed, never shown disabled.
-- Touch targets ≥ 44×44 px; safe-area insets; pinch-zoom never disabled; Indic line-height ≥ 1.75.
+- Buttons, links in navigation and form controls are at least 44×44 px. Words in the poem are 44 px high and as wide as the word, so the verse keeps its natural spacing; safe-area insets; pinch-zoom never disabled; Indic line-height ≥ 1.75.
 - `prefers-reduced-motion` (all transitions off), `prefers-contrast: more` (muted text becomes full ink) and forced-colours mode (borders on leaves and cards) are respected.
 - No colour-only meaning: AI and experimental labels are text badges; quiz answers use text plus strike-through.
 
@@ -26,9 +26,10 @@ Target: **WCAG 2.2 AA**, keyboard-complete, screen-reader-correct.
 | 200% zoom / 320 px reflow                                                                  | No horizontal scroll (Playwright at 360 px; layout is single-column)                          |
 | Language with no voice                                                                     | Audio controls absent from the DOM (Playwright case b; real browser with English-only voices) |
 | Voice failing on first use                                                                 | Controls removed, one toast (Playwright case c)                                               |
+| RTL, CJK and Cyrillic meanings (Urdu, Japanese, Russian) at 320 and 1280 px                | Direction, layout and axe checked in Playwright (`languages.spec.ts`, 2026-12-30)             |
 | Offline                                                                                    | Offline banner; cached pages and downloaded packs work; `/offline` for uncached routes        |
 
-Not yet exercised: real screen readers (NVDA, JAWS, VoiceOver, TalkBack) — needs a human tester; RTL and CJK meanings (no Urdu or Japanese data shipped yet).
+Not yet exercised: real screen readers (NVDA, JAWS, VoiceOver, TalkBack) — needs a human tester.
 
 ## Reporting
 

@@ -1,8 +1,8 @@
 "use client";
 
-import MiniSearch, { type SearchResult } from "minisearch";
+import MiniSearch, { type AsPlainObject, type SearchResult } from "minisearch";
 import { KURAL_COUNT, chapterOf } from "@/lib/data/constants";
-import { KuralsRT } from "@/lib/data/runtime-schemas";
+import { fetchWithRetry, loadChapterKurals } from "@/lib/data/client";
 import type { Kural } from "@/lib/data/schema";
 import { SEARCH_OPTIONS, type SearchDoc } from "./options";
 
@@ -10,30 +10,15 @@ let index: Promise<MiniSearch<SearchDoc>> | null = null;
 
 export function loadSearchIndex(): Promise<MiniSearch<SearchDoc>> {
   if (!index) {
-    index = fetch("/data/search-index.json")
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.text();
-      })
-      .then((json) => MiniSearch.loadJSON<SearchDoc>(json, SEARCH_OPTIONS));
+    index = fetchWithRetry("/data/search-index.json").then((json) => {
+      if (!json) throw new Error("no search index");
+      return MiniSearch.loadJS<SearchDoc>(json as AsPlainObject, SEARCH_OPTIONS);
+    });
     index.catch(() => {
       index = null;
     });
   }
   return index;
-}
-
-const shards = new Map<number, Promise<Kural[]>>();
-export function loadChapterKurals(ch: number): Promise<Kural[]> {
-  let p = shards.get(ch);
-  if (!p) {
-    p = fetch(`/data/ta/${ch}.json`)
-      .then((r) => r.json())
-      .then((j) => KuralsRT.parse(j));
-    p.catch(() => shards.delete(ch));
-    shards.set(ch, p);
-  }
-  return p;
 }
 
 /** Queries are capped and cleaned before use (CLAUDE.md §10). */

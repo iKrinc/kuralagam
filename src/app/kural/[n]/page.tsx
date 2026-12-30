@@ -10,8 +10,9 @@ import { MeaningPanel } from "@/components/kural/MeaningPanel";
 import { ScriptView } from "@/components/kural/ScriptView";
 import { TranslationVerse } from "@/components/kural/TranslationVerse";
 import { TranslitToggle } from "@/components/kural/TranslitToggle";
-import { AudioSlot } from "@/components/audio/AudioSlot";
 import { HumanRecitation } from "@/components/audio/HumanRecitation";
+import { KuralAudio } from "@/components/audio/KuralAudio";
+import { LabelledAside } from "@/components/ui/Labelled";
 import { KURAL_COUNT, chapterOf } from "@/lib/data/schema";
 import {
   getChapterKurals,
@@ -100,10 +101,7 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
             <KuralPoem kural={kural} />
             <KuralLeaf.Footer>
               <TranslitToggle />
-              <AudioSlot
-                kural={kural}
-                meaning={english ? { text: english.text, lang: "en" } : null}
-              />
+              <KuralAudio kural={kural} english={english} />
               <HumanRecitation n={n} />
             </KuralLeaf.Footer>
           </KuralLeaf.Root>
@@ -117,12 +115,12 @@ export default async function KuralPage({ params }: { params: Promise<{ n: strin
         <KuralPager n={n} swipeTarget="poem-swipe" />
       </div>
 
-      <aside className="grid content-start gap-4" aria-label="Actions">
-        <KuralActions kural={kural} meaning={english?.text} />
+      <LabelledAside k="actions.group" className="grid content-start gap-4">
+        <KuralActions kural={kural} english={english} />
         <p className="text-ink-muted" style={{ fontSize: "var(--step--1)" }}>
           <Msg k="kural.keyboardHint" />
         </p>
-      </aside>
+      </LabelledAside>
     </div>
   );
 }
