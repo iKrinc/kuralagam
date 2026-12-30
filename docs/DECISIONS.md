@@ -222,3 +222,9 @@ The open Dependabot updates were applied together, tested as one change, instead
 - **Playwright stays at 1.64.1.** Windows Smart App Control blocks a file in 1.66's WebKit build on the development machine, and WebKit is checked locally before every release. Retry with a later version.
 - **`@types/node` stays on 24**, the Node version CI and the build use; Dependabot now ignores its major versions.
 - `E2E_PORT` lets a second checkout test its own build; without it Playwright silently reuses the server of the first one.
+
+## 2026-12-30 — Tier 3: order, terms and East Asian fonts
+
+- **Order:** world languages come before the experimental Tier 2 ones, because the model's output in them is more reliable and they reach more readers. First: Spanish, French, Arabic, Simplified Chinese. The process is the one of 2026-12-17; the glossaries are in `docs/glossaries/`.
+- **Neutral terms:** the Arabic uses الرب and avoids wording that echoes scripture; the Chinese avoids Confucian and Buddhist terms (君子, 业, 慈悲). Both would add a doctrine the Tamil does not state.
+- **Fonts:** Chinese (each form), Japanese and Korean now have their own system font lists. The shared list put a Japanese font before the Chinese one on Windows, so characters it lacked came from a second font and weights mixed inside a sentence.

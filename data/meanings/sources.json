@@ -202,5 +202,17 @@
     "url": "https://archive.org/details/tiruvalluvanayan00tiruuoft",
     "method": "human",
     "quality": "verified"
+  },
+  {
+    "id": "kuralagam-mt-es",
+    "lang": "es",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Spanish translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
   }
 ]

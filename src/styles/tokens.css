@@ -82,9 +82,13 @@
     "Noto Sans Tamil Variable", "Noto Sans Tamil", "Latha", "Tamil Sangam MN", sans-serif;
   --font-ta-serif: "Noto Serif Tamil Variable", "Noto Serif Tamil", "Latha", "Tamil MN", serif;
   --font-ui: var(--font-latin), var(--font-ta-sans);
-  --font-cjk:
-    "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei",
-    "Malgun Gothic", sans-serif;
+  /* One stack per language: a shared one draws the characters its first font lacks in the next
+     font, so weights and regional shapes mix within a sentence. */
+  --font-zh-hans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-zh-hant:
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", sans-serif;
+  --font-ja: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --font-ko: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
   --font-thai: "Noto Sans Thai", "Leelawadee UI", "Thonburi", sans-serif;
   --font-arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", "Tahoma", sans-serif;
 

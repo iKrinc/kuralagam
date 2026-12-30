@@ -71,10 +71,17 @@
   [lang="ta"] {
     font-family: var(--font-ta-sans);
   }
-  [lang|="zh"],
-  [lang|="ja"],
+  [lang|="zh"] {
+    font-family: var(--font-zh-hans);
+  }
+  [lang|="zh-Hant"] {
+    font-family: var(--font-zh-hant);
+  }
+  [lang|="ja"] {
+    font-family: var(--font-ja);
+  }
   [lang|="ko"] {
-    font-family: var(--font-cjk);
+    font-family: var(--font-ko);
   }
   [lang|="th"] {
     font-family: var(--font-thai);

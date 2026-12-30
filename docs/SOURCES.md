@@ -106,6 +106,14 @@ Each sampled translation is read back against the English plain meaning by Claud
 
 Fixed outside the samples: Odia 610 named "the Lord" where the text names no one, and 888 and 997 used a word for "file" that also means "that"; Urdu 1310 had "lust" for "craving", and 543 an unexplained Tamil word for "sages"; Assamese 375 had an added "because of fate"; Punjabi 901 had "pleasure" for "wealth"; the red-and-black kunri seed (277, 965) had two names in Nepali, Gujarati and Punjabi, and in Hindi 277 the name of a different plant; each language now uses its everyday name in both. Nepali 531–536 used a word that mainly means unconsciousness for "forgetfulness", and 763 had a garbled word for "cobra"; both corrected.
 
+### Tier 3 (world languages), same sample
+
+| Language     | OK  | Minor | Wrong | Notes |
+| ------------ | --- | ----- | ----- | ----- |
+| Spanish (es) | 67  | 0     | 0     |       |
+
+The check is by the same AI model that translated, not by a native reader.
+
 ## Human Tamil recitation (audio)
 
 | Field         | Value                                                                                                                                  |
