@@ -108,16 +108,18 @@ Fixed outside the samples: Odia 610 named "the Lord" where the text names no one
 
 ### Tier 3 (world languages), same sample
 
-| Language                      | OK  | Minor | Wrong | Notes                                                |
-| ----------------------------- | --- | ----- | ----- | ---------------------------------------------------- |
-| Spanish (es)                  | 67  | 0     | 0     |                                                      |
-| French (fr)                   | 66  | 1     | 0     | 887 (all of ch 89): "hidden" for "within"; corrected |
-| Arabic (ar)                   | 66  | 1     | 0     | 167: "goddess" added to misfortune; corrected        |
-| Chinese, Simplified (zh-Hans) | 66  | 1     | 0     | 1127: an eyebrow word for "kohl"; corrected          |
-| Portuguese (pt)               | 67  | 0     | 0     | Outside the sample, 254 and 1050 reworded            |
-| Japanese (ja)                 | 67  | 0     | 0     | Outside the sample, 336 and 1191 reworded            |
-| German (de)                   | 67  | 0     | 0     |                                                      |
-| Russian (ru)                  | 66  | 1     | 0     | 1087: "enraged" for "rutting"; corrected             |
+| Language                      | OK  | Minor | Wrong | Notes                                                                                                                   |
+| ----------------------------- | --- | ----- | ----- | ----------------------------------------------------------------------------------------------------------------------- |
+| Spanish (es)                  | 67  | 0     | 0     |                                                                                                                         |
+| French (fr)                   | 66  | 1     | 0     | 887 (all of ch 89): "hidden" for "within"; corrected                                                                    |
+| Arabic (ar)                   | 66  | 1     | 0     | 167: "goddess" added to misfortune; corrected                                                                           |
+| Chinese, Simplified (zh-Hans) | 66  | 1     | 0     | 1127: an eyebrow word for "kohl"; corrected                                                                             |
+| Portuguese (pt)               | 67  | 0     | 0     | Outside the sample, 254 and 1050 reworded                                                                               |
+| Japanese (ja)                 | 67  | 0     | 0     | Outside the sample, 336 and 1191 reworded                                                                               |
+| German (de)                   | 67  | 0     | 0     |                                                                                                                         |
+| Russian (ru)                  | 66  | 1     | 0     | 1087: "enraged" for "rutting"; corrected                                                                                |
+| Korean (ko)                   | 65  | 2     | 0     | 367: "good" had been added to "deeds"; 767 dropped "full weight"; both corrected                                        |
+| Indonesian (id)               | 65  | 2     | 0     | 967: "hate" for "despise"; 1087: a rampage had been added; both corrected. Outside the sample, 1034: "rice" for "grain" |
 
 The check is by the same AI model that translated, not by a native reader.
 

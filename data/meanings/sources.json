@@ -298,5 +298,29 @@
     "url": "https://kuralagam.app/about",
     "method": "ai",
     "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-ko",
+    "lang": "ko",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Korean translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
+  },
+  {
+    "id": "kuralagam-mt-id",
+    "lang": "id",
+    "kind": "translation",
+    "author": "Kuralagam contributors (machine translation with Claude, an AI model)",
+    "work": "Kuralagam Plain Meaning, Indonesian translation",
+    "year": 2026,
+    "license": "CC BY 4.0",
+    "url": "https://kuralagam.app/about",
+    "method": "ai",
+    "quality": "standard"
   }
 ]
