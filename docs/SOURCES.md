@@ -116,6 +116,8 @@ Fixed outside the samples: Odia 610 named "the Lord" where the text names no one
 | Chinese, Simplified (zh-Hans) | 66  | 1     | 0     | 1127: an eyebrow word for "kohl"; corrected          |
 | Portuguese (pt)               | 67  | 0     | 0     | Outside the sample, 254 and 1050 reworded            |
 | Japanese (ja)                 | 67  | 0     | 0     | Outside the sample, 336 and 1191 reworded            |
+| German (de)                   | 67  | 0     | 0     |                                                      |
+| Russian (ru)                  | 66  | 1     | 0     | 1087: "enraged" for "rutting"; corrected             |
 
 The check is by the same AI model that translated, not by a native reader.
 
