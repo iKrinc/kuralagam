@@ -24,6 +24,12 @@ export function LanguagePicker({
   const searchId = useId();
   const primary = getLanguage(selected[0] ?? "en");
 
+  // The visible text must be part of the button's name (WCAG 2.5.3), so voice control can use it.
+  const visibleName = `${primary?.nativeName}${selected.length > 1 ? ` +${selected.length - 1}` : ""}`;
+  const englishNames = selected.map((c) => getLanguage(c)?.englishName ?? c).join(", ");
+  const buttonName =
+    visibleName === englishNames ? visibleName : `${visibleName} (${englishNames})`;
+
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     const visible = LANGUAGES.filter(
@@ -50,12 +56,12 @@ export function LanguagePicker({
           type="button"
           onClick={open}
           className="tap inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 text-ink hover:bg-sky"
-          aria-label={`${t("meaning.language")}: ${selected.map((c) => getLanguage(c)?.englishName ?? c).join(", ")}`}
+          aria-label={`${t("meaning.language")}: ${buttonName}`}
         >
           <Icon name="globe" />
           <span lang={primary?.code}>{primary?.nativeName}</span>
           {selected.length > 1 ? (
-            <span className="text-ink-muted">+{selected.length - 1}</span>
+            <span className="text-ink-muted"> +{selected.length - 1}</span>
           ) : null}
         </button>
       )}
