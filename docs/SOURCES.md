@@ -108,9 +108,10 @@ Fixed outside the samples: Odia 610 named "the Lord" where the text names no one
 
 ### Tier 3 (world languages), same sample
 
-| Language     | OK  | Minor | Wrong | Notes |
-| ------------ | --- | ----- | ----- | ----- |
-| Spanish (es) | 67  | 0     | 0     |       |
+| Language     | OK  | Minor | Wrong | Notes                                                |
+| ------------ | --- | ----- | ----- | ---------------------------------------------------- |
+| Spanish (es) | 67  | 0     | 0     |                                                      |
+| French (fr)  | 66  | 1     | 0     | 887 (all of ch 89): "hidden" for "within"; corrected |
 
 The check is by the same AI model that translated, not by a native reader.
 
